@@ -59,13 +59,11 @@ public class KnifeItem extends DiggerItem
 
 	@Override
 	public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
-		if (player.isCreative()) return false;
+		if (player.isCreative())
+			return false;
 
-		if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST)) return true;
-
-		if (!player.isSecondaryUseActive() && BlockUtils.isValidCrop(level, pos, state)) {
-			return BlockUtils.isCropMature(level, pos, state);
-		}
+		if (!player.isSecondaryUseActive() && BlockUtils.isValidCrop(level, pos, state))
+			return !state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST) && BlockUtils.isCropMature(level, pos, state);
 
 		return true;
 	}
@@ -99,14 +97,13 @@ public class KnifeItem extends DiggerItem
 	public static class KnifeEvents
 	{
 		@SubscribeEvent
-		public static void onKnifeBreak(PlayerInteractEvent.LeftClickBlock event) {
+		public static void onKnifeAttack(PlayerInteractEvent.LeftClickBlock event) {
 			if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START)
 				return;
 
 			if (!(event.getItemStack().getItem() instanceof KnifeItem)) {
 				return;
 			}
-
 
 			Level level = event.getLevel();
 			BlockPos pos = event.getPos();

@@ -21,13 +21,13 @@ public class BlockUtils
 			return true;
 		}
 
-		if (state.getCollisionShape(level, pos).isEmpty() && state.getBlock().defaultDestroyTime() == 0.0F) {
+		if (state.getCollisionShape(level, pos).isEmpty()) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty))
 					continue;
-				if (property.equals(BlockStateProperties.AGE_25) || property.equals(BlockStateProperties.AGE_15))
-					continue;
 				if (!property.getName().equals(BlockStateProperties.AGE_1.getName()))
+					continue;
+				if (property.equals(BlockStateProperties.AGE_25) || property.equals(BlockStateProperties.AGE_15))
 					continue;
 				return true;
 			}
@@ -64,7 +64,7 @@ public class BlockUtils
 		return false;
 	}
 
-	public static BlockState getHarvestedCropState(Level world, BlockPos pos, BlockState state) {
+	public static BlockState getHarvestedCropState(Level level, BlockPos pos, BlockState state) {
 		Block block = state.getBlock();
 		if (block instanceof CropBlock crop) {
 			BlockState newState = crop.getStateForAge(0);
@@ -73,18 +73,18 @@ public class BlockUtils
 			IntegerProperty ageProperty = ((CropBlockAccessor) crop).fd$getAgeProperty();
 			return state.setValue(ageProperty, 0);
 		}
-		if (block == Blocks.SWEET_BERRY_BUSH) {
-			return state.setValue(BlockStateProperties.AGE_3, 1);
+		if (block instanceof SweetBerryBushBlock) {
+			return state.setValue(SweetBerryBushBlock.AGE, 1);
 		}
-		if (state.getCollisionShape(world, pos)
+		if (state.getCollisionShape(level, pos)
 			.isEmpty() || block instanceof CocoaBlock) {
 			for (Property<?> property : state.getProperties()) {
-				if (!(property instanceof IntegerProperty))
+				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
 				if (!property.getName()
 					.equals(BlockStateProperties.AGE_1.getName()))
 					continue;
-				return state.setValue((IntegerProperty) property, 0);
+				return state.setValue(ageProperty, 0);
 			}
 		}
 
