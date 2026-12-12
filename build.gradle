@@ -1,239 +1,257 @@
 plugins {
-    id 'fabric-loom' version '1.16-SNAPSHOT'
+    id 'idea'
+    id 'eclipse'
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
-    id "me.modmuss50.mod-publish-plugin" version "2.0.0-beta.1"
 }
 
-version = mod_version + "+refabricated"
-group = mod_group_id
+version = "${mc_version}-${mod_version}"
+group = "${mod_group}"
 
 base {
-    archivesName = "FarmersDelight"
+    archivesName = archives_base_name
 }
 
-allprojects {
-    gradle.projectsEvaluated {
-        tasks.withType(JavaCompile) {
-            options.compilerArgs << "-Xmaxerrs" << "1000"
-            options.compilerArgs << "-Xmaxwarns" << "1000"
-        }
+idea {
+    module {
+        downloadJavadoc = autoJavadocSources
+        downloadSources = autoJavadocSources
     }
 }
 
-fabricApi {
-    configureDataGeneration {
-        outputDirectory = file("src/generated/resources")
-        strictValidation = false
-        createSourceSet = true
-        modId = project.mod_id
+eclipse {
+    classpath {
+        downloadJavadoc = autoJavadocSources
+        downloadSources = autoJavadocSources
+    }
+}
+
+sourceSets {
+    main {
+        resources {
+            exclude ".cache"
+            srcDirs += "src/main/generated"
+        }
     }
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/farmersdelight.classtweaker")
+    // accessWidenerPath = file("src/main/resources/${mod_id}.accesswidener")
+
+    runs {
+        client {
+            client()
+            runDirectory = file("runs/client")
+        }
+
+        server {
+            server()
+            runDirectory = file("runs/server")
+        }
+
+        datagen {
+            client()
+            runDirectory = file("runs/datagen")
+
+            name "Data Generation"
+            vmArg "-Dfabric-api.datagen"
+            vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
+            vmArg "-Dfabric-api.datagen.modid=${mod_id}"
+
+            // Duh
+            property "porting_lib.datagen.existing_resources", file("src/main/resources").absolutePath
+        }
+    }
 }
 
 repositories {
-
-    flatDir {
-        dirs 'mods'
-    }
-
-    maven { url "https://maven.parchmentmc.org" }
-
     maven {
-        url = "https://www.cursemaven.com"
-        allowInsecureProtocol = true
+        // Parchment Mappings
+        url = "https://maven.parchmentmc.org"
     }
-
     maven {
-        url "https://maven.firstdarkdev.xyz/snapshots"
+        url = "https://mvn.devos.one/snapshots/"
+        content {
+            [
+                "com.simibubi.create", // Create
+                "com.tterrag.registrate_fabric", // Registrate
+                "io.github.fabricators_of_create", // Porting Lib
+                "io.github.tropheusj", // Milk Lib, Dripstone Fluid Lib, Serialization Hooks
+                "me.alphamode", // Forge Tags
+                "slimeknights.tconstruct", // Hephaestus
+                "slimeknights.mantle", // Mantle
+            ].each { includeGroup(it) }
+        }
     }
-
     maven {
-        name = 'Ladysnake Mods'
-        url = 'https://maven.ladysnake.org/releases'
+        url = "https://modmaven.dev"
+        content {
+            includeGroup "com.jozufozu.flywheel" // Flywheel
+        }
     }
-
     maven {
+        url = "https://maven.wispforest.io/releases/"
+        content {
+            includeGroup "me.alphamode" // Star Fluid
+        }
+    }
+    maven {
+        url = "https://maven.shedaniel.me/"
+        content {
+            [
+                "dev.architectury", // Architectury
+                "me.shedaniel.cloth", // Cloth Config
+                "me.shedaniel", // REI
+            ].each { includeGroup(it) }
+        }
+    }
+    maven {
+        url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
+        content {
+            includeGroup "net.minecraftforge" // Forge Config API Port
+        }
+    }
+    maven {
+        url = "https://maven.ladysnake.org/releases"
+        content {
+            [
+                "com.github.Chocohead", // Fabric ASM
+                "dev.onyxstudios.cardinal-components-api", // Cardinal Components
+                "io.github.ladysnake", // Satin
+                "com.github.AlphaMode", // Fake Config
+            ].each { includeGroup(it) }
+        }
+    }
+    maven {
+        url = "https://maven.jamieswhiteshirt.com/libs-release"
+        content {
+            includeGroup "com.jamieswhiteshirt" // Reach Entity Attributes
+        }
+    }
+    maven {
+        url = "https://maven.terraformersmc.com/releases/"
+        content {
+            [
+                "dev.emi", // Trinkets, EMI
+                "com.terraformersmc", // Mod Menu
+            ].each { includeGroup(it) }
+        }
+    }
+    maven {
+        // Mainly Farmer's Delight, Ad Astra, Another Furniture, C:C&A, KubeJS, Shader ID Dual-Patcher, with other mods for testing.
         url = "https://api.modrinth.com/maven"
     }
-
     maven {
-        // CraftTweaker, JEI
-        name = "BlameJared"
-        url = "https://maven.blamejared.com/"
+        url = "https://maven.bawnorton.com/releases"
+        content {
+            includeGroup "com.github.bawnorton.mixinsquared" // Mixin Squared
+        }
     }
-    maven { url "https://maven.ryanliptak.com/" } // AppleSkin
-    maven { url = "https://maven.parchmentmc.org" } // Parchment
-    maven { url = "https://maven.fabricmc.net/" } // FAPI, Loader
-    maven { url = "https://maven.architectury.dev/" } // REI and deps
-    maven { url = "https://maven.shedaniel.me/" } // REI and deps
-    maven { url = "https://maven.terraformersmc.com/" } // Mod Menu, EMI
-    mavenCentral() // Mixin Extras
+    maven {
+        url = "https://maven.blamejared.com/"
+        content {
+            includeGroup "mezz.jei" // JEI
+        }
+    }
+    flatDir {
+        // Quick access to some random mods to test (had this in a few other projects too).
+        dirs 'libs'
+    }
 }
 
 dependencies {
-    // To change the versions see the gradle.properties file
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    minecraft "com.mojang:minecraft:${mc_version}"
+    mappings(loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${mc_version}:${parchment_version}@zip")
+    })
 
-    mappings loom.layered() {
-        it.officialMojangMappings {
-            setNameSyntheticMembers(false)
-        }
-        it.parchment("org.parchmentmc.data:parchment-${project.parchment_version}")
-    }
+    modImplementation("net.fabricmc:fabric-loader:${loader_version}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}")
 
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // API? What is that, only know the whole mod.
+    modImplementation("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    modImplementation("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
+    modImplementation("io.github.tropheusj:serialization-hooks:${serialization_hooks_version}")
+    modImplementation("net.minecraftforge:forgeconfigapiport-fabric:${forge_config_api_port_version}")
 
-    //config stuff. optional
-    modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${cloth_version}")
-    modCompileOnly("curse.maven:yacl-667299:5424169")
-    modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
-    modLocalRuntime("com.terraformersmc:modmenu:${project.modmenu_version}")
-    modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${cloth_version}")
+    modImplementation("com.simibubi.create:create-fabric-${mc_version}:${create_version}")
 
-    modCompileOnly("com.blamejared.crafttweaker:CraftTweaker-fabric-${minecraft_version}:${crafttweaker_version}")
-    // Uncomment the below to test CraftTweaker.
-    // modLocalRuntime("com.blamejared.crafttweaker:CraftTweaker-fabric-${minecraft_version}:${crafttweaker_version}")
+    // In-dev QoL
 
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}")
-    // Uncomment the below to test JEI.
-    // modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+    modLocalRuntime("com.terraformersmc:modmenu:${modmenu_version}")
+    modLocalRuntime("maven.modrinth:mouse-tweaks:${mouse_tweaks_version}")
+    modLocalRuntime("maven.modrinth:lazydfu:${lazydfu_version}")
+    modLocalRuntime("maven.modrinth:dcwa:${dcwa_version}")
 
-    modCompileOnly("me.shedaniel.cloth:basic-math:0.6.1")
-    modCompileOnly("dev.architectury:architectury-fabric:16.1.4")
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}"
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}"
-//     Uncomment the below to test REI.
-//      modRuntimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+    modImplementation(fileTree(dir: 'libs', include: ['*.jar']))
 
-    modCompileOnly("dev.emi:emi-fabric:${emi_version}:api") {
-        exclude(group: "net.fabricmc.fabric-api")
-    }
-    // Uncomment the below to test EMI.
-//    modLocalRuntime("dev.emi:emi-fabric:${emi_version}") {
-//        exclude(group: "net.fabricmc.fabric-api")
-//    }
+    // JiJ
+
+    implementation(include("blue.endless:jankson:${jankson_version}"))
 }
 
-var changelogFile = rootProject.file("changelog.md")
-var changelogText = changelogFile.exists() ? changelogFile.text : ""
-
-publishMods {
-    file = remapJar.archiveFile
-    changelog = changelogText
-    type = STABLE
-    displayName = "Farmer's Delight Refabricated ${mod_version.split("-")[1]} - ${minecraft_version}"
-    version = mod_version
-
-    modLoaders.add("fabric")
-
-    curseforge {
-        projectId = curseforge_project_id
-
-        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-
-        minecraftVersions.addAll(minecraft_supported_versions.split(","))
-        javaVersions.add(JavaVersion.VERSION_21)
-
-        clientRequired = true
-        serverRequired = true
-
-        requires("fabric-api")
-//        optional("crafttweaker")
-        optional("jei")
-        optional("roughly-enough-items")
-        optional("emi")
-//        optional("rrv")
-    }
-
-    modrinth {
-        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        projectId = modrinth_project_id
-
-        minecraftVersions.addAll(minecraft_supported_versions.split(","))
-
-        requires("fabric-api")
-//        optional("crafttweaker")
-        optional("jei")
-        optional("rei")
-        optional("emi")
-//        optional("rrv")
+configurations.all {
+    exclude(group: "com.github.LlamaLad7")
+    resolutionStrategy {
+        force("net.fabricmc:fabric-loader:${loader_version}")
+        force("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
     }
 }
 
 processResources {
+
+    // Stolen from NeoForge ModDevGradle
     var replaceProperties = [
-            minecraft_version    : minecraft_version,
-            minecraft_min_version: minecraft_min_version,
-            minecraft_max_version: minecraft_max_version,
-
-            mod_id               : mod_id,
-            mod_name             : mod_name,
-            mod_version          : version,
-            mod_license          : mod_license,
-            mod_authors          : mod_authors,
-            mod_description      : mod_description,
-            mod_credits          : mod_credits,
-            mod_homepage         : mod_homepage,
-            mod_github           : mod_github,
-            fabric_loader_version: fabric_loader_version,
-            fabric_api_version   : fabric_api_version
+            mc_version         : mc_version,
+            java_version       : java_version,
+            loader_version     : loader_version,
+            fabric_api_version : fabric_api_version,
+            mod_id             : mod_id,
+            mod_name           : mod_name,
+            mod_version        : mod_version,
+            mod_authors        : mod_authors,
+            mod_credits        : mod_credits,
+            mod_license        : mod_license,
+            mod_group          : mod_group,
+            mod_main_class     : mod_main_class,
+            mod_description    : mod_description,
+            mod_homepage       : mod_homepage,
+            mod_sources        : mod_sources,
     ]
-    // setting them as input
-    inputs.properties replaceProperties
 
-    filesMatching("fabric.mod.json") {
-        expand replaceProperties + [project: project]
+    inputs.properties replaceProperties
+    filesMatching([ "fabric.mod.json", ]) {
+        expand replaceProperties
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 21
+    // The newer versions
+    options.release = java_version.toInteger()
+    options.encoding = 'UTF-8'
 }
 
 java {
-    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-    // if it is present.
-    // If you remove this line, sources will not be generated.
     withSourcesJar()
-
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.toVersion(java_version.toInteger())
+    targetCompatibility = JavaVersion.toVersion(java_version.toInteger())
 }
 
-jar {
-    from("LICENSE") {
-        rename { "${it}_${project.base.archivesName.get()}"}
-    }
-}
-
-// configure the maven publication
+// Configure the maven publication
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            groupId project.group
-            artifactId project.base.archivesName.get()
-            version project.version
+        create("mavenJava", MavenPublication) {
             from components.java
         }
     }
 
+    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
     repositories {
-        maven {
-            name "greenhouse"
-            url "https://maven.greenhouse.lgbt/releases"
-            credentials {
-                username System.getenv('MAVEN_USERNAME')
-                password System.getenv('MAVEN_PASSWORD')
-            }
-            authentication {
-                create("basic", BasicAuthentication)
-            }
-        }
+        // Add repositories to publish to here.
+        // Notice: This block does NOT have the same function as the block in the top level.
+        // The repositories here will be used for publishing your artifact, not for
+        // retrieving dependencies.
     }
 }

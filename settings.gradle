@@ -1,9 +1,14 @@
 pluginManagement {
     repositories {
-        maven { url "https://maven.fabricmc.net/" }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
         mavenCentral()
         gradlePluginPortal()
     }
 }
 
-rootProject.name = "FarmersDelight"
+// Hmm should I add a loader name property?
+// I feel like I'd just be copy-pasting across different versions from another branch of the same loader anyways :P
+rootProject.name = "$mod_name - Fabric $mc_version"
