@@ -1,5 +1,7 @@
 package vectorwing.farmersdelight.common.mixin.refabricated;
 
+import com.google.common.collect.ImmutableList;
+
 import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.item.ItemStack;
@@ -17,14 +19,14 @@ import java.util.List;
 
 @Mixin(RecipeBookCategories.class)
 public enum RecipeBookCategoriesMixin {
-	FARMERSDELIGHT_COOKING_SEARCH(new ItemStack(Items.COMPASS)),
-	FARMERSDELIGHT_COOKING_MEALS(new ItemStack(ModItems.VEGETABLE_NOODLES.get())),
-	FARMERSDELIGHT_COOKING_DRINKS(new ItemStack(ModItems.APPLE_CIDER.get())),
-	FARMERSDELIGHT_COOKING_MISC(new ItemStack(ModItems.DUMPLINGS.get()), new ItemStack(ModItems.TOMATO_SAUCE.get()));
+
+	FD_COOKING_SEARCH(new ItemStack(Items.COMPASS)),
+	FD_COOKING_MEALS(new ItemStack(ModItems.VEGETABLE_NOODLES.get())),
+	FD_COOKING_DRINKS(new ItemStack(ModItems.APPLE_CIDER.get())),
+	FD_COOKING_MISC(new ItemStack(ModItems.DUMPLINGS.get()), new ItemStack(ModItems.TOMATO_SAUCE.get()));
 
 	@Shadow
-	RecipeBookCategoriesMixin(ItemStack... itemIcons) {
-	}
+	RecipeBookCategoriesMixin(ItemStack... itemIcons) {}
 
 	@Inject(method = "getCategories", at = @At("HEAD"), cancellable = true)
 	private static void fdrf$getCustomCategories(RecipeBookType recipeBookType, CallbackInfoReturnable<List<RecipeBookCategories>> cir) {

@@ -19,8 +19,7 @@ import net.minecraft.world.item.Item;
  *
  * @param remainderItem The item to be left behind after use (example: Bowl, Glass Bottle etc)
  */
-public record CraftRemainderOverride(Item remainderItem)
-{
+public record CraftRemainderOverride(Item remainderItem) {
 	public static final Codec<CraftRemainderOverride> CRAFT_REMAINDER_CODEC = BuiltInRegistries.ITEM.byNameCodec()
 		.xmap(CraftRemainderOverride::new, CraftRemainderOverride::remainderItem);
 	public static final Codec<CraftRemainderOverride> CODEC = Codec.withAlternative(

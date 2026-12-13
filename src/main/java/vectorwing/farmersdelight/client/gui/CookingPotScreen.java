@@ -1,6 +1,7 @@
 package vectorwing.farmersdelight.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
@@ -25,9 +26,11 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> implements RecipeUpdateListener {
 	private static final WidgetSprites RECIPE_BUTTON = new WidgetSprites(ResourceLocation.withDefaultNamespace("recipe_book/button"), ResourceLocation.withDefaultNamespace("recipe_book/button"));
-	private static final ResourceLocation BACKGROUND_TEXTURE = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "textures/gui/cooking_pot.png");
+	private static final ResourceLocation BACKGROUND_TEXTURE = FARMERS_DELIGHT.path("textures/gui/cooking_pot.png");
 	private static final Rectangle HEAT_ICON = new Rectangle(47, 55, 17, 15);
 	private static final Rectangle PROGRESS_ARROW = new Rectangle(89, 25, 0, 17);
 
@@ -46,8 +49,7 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> im
 		this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
 		this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
 		if (Configuration.ENABLE_COOKING_POT_RECIPE_BOOK.get()) {
-			this.addRenderableWidget(new ImageButton(this.leftPos + 5, this.height / 2 - 49, 20, 18, RECIPE_BUTTON, (button) ->
-			{
+			this.addRenderableWidget(new ImageButton(this.leftPos + 5, this.height / 2 - 49, 20, 18, RECIPE_BUTTON, (button) -> {
 				this.recipeBookComponent.toggleVisibility();
 				this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
 				button.setPosition(this.leftPos + 5, this.height / 2 - 49);
@@ -67,19 +69,19 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> im
 	}
 
 	@Override
-	public void render(GuiGraphics gui, final int mouseX, final int mouseY, float partialTicks) {
+	public void render(PoseStack pose, int mouseX, int mouseY, float partialTick) {
 		if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-			this.renderBackground(gui, mouseX, mouseY, partialTicks);
-			this.recipeBookComponent.render(gui, mouseX, mouseY, partialTicks);
+			this.renderBackground(pose, mouseX, mouseY, partialTick);
+			this.recipeBookComponent.render(pose, mouseX, mouseY, partialTick);
 		} else {
-			super.render(gui, mouseX, mouseY, partialTicks);
-			this.recipeBookComponent.render(gui, mouseX, mouseY, partialTicks);
-			this.recipeBookComponent.renderGhostRecipe(gui, this.leftPos, this.topPos, false, partialTicks);
+			super.render(pose, mouseX, mouseY, partialTick);
+			this.recipeBookComponent.render(pose, mouseX, mouseY, partialTick);
+			this.recipeBookComponent.renderGhostRecipe(pose, this.leftPos, this.topPos, false, partialTick);
 		}
 
-		this.renderMealDisplayTooltip(gui, mouseX, mouseY);
-		this.renderHeatIndicatorTooltip(gui, mouseX, mouseY);
-		this.recipeBookComponent.renderTooltip(gui, this.leftPos, this.topPos, mouseX, mouseY);
+		this.renderMealDisplayTooltip(pose, mouseX, mouseY);
+		this.renderHeatIndicatorTooltip(pose, mouseX, mouseY);
+		this.recipeBookComponent.renderTooltip(pose, this.leftPos, this.topPos, mouseX, mouseY);
 	}
 
 	private void renderHeatIndicatorTooltip(GuiGraphics gui, int mouseX, int mouseY) {

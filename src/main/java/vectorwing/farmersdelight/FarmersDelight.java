@@ -32,10 +32,6 @@ public class FarmersDelight implements ModInitializer {
 	public static final String MOD_ID = "farmersdelight";
 	public static final Logger LOGGER = LogManager.getLogger();
 
-	public static ResourceLocation res(String name) {
-		return new ResourceLocation(MOD_ID, name);
-	}
-
 	@Override
 	public void onInitialize() {
 		Configuration.touch();

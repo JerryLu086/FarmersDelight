@@ -27,11 +27,6 @@ public class GuiMixin {
         farmersdelightrefabricated$deltaTracker = null;
     }
 
-    @Inject(method = "renderHearts", at = @At("TAIL"))
-    private void farmersdelightrefabricated$renderHearts(GuiGraphics guiGraphics, Player player, int x, int y, int height, int offsetHeartIndex, float maxHealth, int currentHealth, int displayHealth, int absorptionAmount, boolean renderHighlight, CallbackInfo ci) {
-        HUDOverlays.ComfortOverlay.INSTANCE.render(guiGraphics, farmersdelightrefabricated$deltaTracker);
-    }
-
     @Inject(method = "renderFood", at = @At("TAIL"))
     private void farmersdelightrefabricated$renderNourishment(GuiGraphics guiGraphics, Player player, int y, int x, CallbackInfo ci) {
         HUDOverlays.NourishmentOverlay.INSTANCE.render(guiGraphics, farmersdelightrefabricated$deltaTracker);

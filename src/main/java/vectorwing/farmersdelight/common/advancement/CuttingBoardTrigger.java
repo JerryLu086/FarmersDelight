@@ -22,9 +22,8 @@ public class CuttingBoardTrigger extends SimpleCriterionTrigger<CuttingBoardTrig
 		this.trigger(player, TriggerInstance::test);
 	}
 
-	public static record TriggerInstance(
-			Optional<ContextAwarePredicate> player) implements SimpleCriterionTrigger.SimpleInstance
-	{
+	public record TriggerInstance(
+			Optional<ContextAwarePredicate> player) implements SimpleCriterionTrigger.SimpleInstance {
 		public static final Codec<CuttingBoardTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
 				builder -> builder.group(
 								EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(CuttingBoardTrigger.TriggerInstance::player))

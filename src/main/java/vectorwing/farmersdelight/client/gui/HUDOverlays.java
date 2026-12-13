@@ -1,45 +1,30 @@
 package vectorwing.farmersdelight.client.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.GameRules;
-import org.jetbrains.annotations.NotNull;
-import vectorwing.farmersdelight.FarmersDelight;
+import com.mojang.blaze3d.systems.RenderSystem;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
+import org.jetbrains.annotations.NotNull;
 import java.util.Random;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 
 /**
  * Credits to squeek502 (AppleSkin) for the implementation reference!
  * <a href="https://www.curseforge.com/minecraft/mc-mods/appleskin">...</a>
  */
-
-public class HUDOverlays
-{
-	public static int healthIconsOffset = 39;
+public class HUDOverlays {
 	public static int foodIconsOffset = 39;
-	private static final ResourceLocation MOD_ICONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "textures/gui/fd_icons.png");
-
-	/**
-	 * Moved to GuiMixin.
-	 */
-	@Deprecated
-	public static void register() {
-//		HudRenderCallback.EVENT.register(ComfortOverlay.INSTANCE::render);
-//		HudRenderCallback.EVENT.register(NourishmentOverlay.INSTANCE::render);
-	}
+	private static final ResourceLocation MOD_ICONS_TEXTURE = FARMERS_DELIGHT.path("textures/gui/fd_icons.png");
 
 	public static abstract class BaseOverlay implements LayeredDraw.Layer
 	{
@@ -63,9 +48,8 @@ public class HUDOverlays
 		}
 	}
 
-	public static class NourishmentOverlay extends BaseOverlay
-	{
-		public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "nourishment");
+	public static class NourishmentOverlay extends BaseOverlay {
+		public static final ResourceLocation ID = FARMERS_DELIGHT.path("nourishment");
 
 		// Refabricated
 		public static final NourishmentOverlay INSTANCE = new NourishmentOverlay();
@@ -75,11 +59,10 @@ public class HUDOverlays
 			FoodData stats = player.getFoodData();
 
 			boolean isPlayerHealingWithSaturation =
-					player.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)
-							&& player.isHurt()
-							&& stats.getSaturationLevel() > 0.0;
+				player.level.getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)
+					&& player.isHurt() && stats.getSaturationLevel() > 0.0;
 
-			if (player.getEffect(ModEffects.NOURISHMENT) != null) {
+			if (player.getEffect(ModEffects.NOURISHMENT.value()) != null) {
 				drawNourishmentOverlay(stats, minecraft, guiGraphics, right, top - foodIconsOffset, isPlayerHealingWithSaturation);
 			}
 		}
@@ -93,41 +76,12 @@ public class HUDOverlays
 		}
 	}
 
-	public static class ComfortOverlay extends BaseOverlay
-	{
-		public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "comfort");
-
-		// Refabricated
-		public static final ComfortOverlay INSTANCE = new ComfortOverlay();
-
-		@Override
-		public void render(Minecraft minecraft, Player player, GuiGraphics guiGraphics, int left, int right, int top, int guiTicks) {
-			FoodData stats = player.getFoodData();
-
-			boolean isPlayerEligibleForComfort = stats.getSaturationLevel() == 0.0F
-					&& player.isHurt()
-					&& !player.hasEffect(MobEffects.REGENERATION);
-
-			if (player.getEffect(ModEffects.COMFORT) != null && isPlayerEligibleForComfort) {
-				drawComfortOverlay(player, minecraft, guiGraphics, left, top - healthIconsOffset);
-			}
-		}
-
-		@Override
-		public boolean shouldRenderOverlay(Minecraft mc, Player player, GuiGraphics guiGraphics, int guiTicks) {
-			if (!super.shouldRenderOverlay(mc, player, guiGraphics, guiTicks))
-				return false;
-
-			return Configuration.ENABLE_COMFORT_HEALTH_OVERLAY.get();
-		}
-	}
-
 	public static void drawNourishmentOverlay(FoodData foodData, Minecraft minecraft, GuiGraphics graphics, int right, int top, boolean naturalHealing) {
 		float saturation = foodData.getSaturationLevel();
 		int foodLevel = foodData.getFoodLevel();
 		int ticks = minecraft.gui.getGuiTicks();
 		Random rand = new Random();
-		rand.setSeed(ticks * 312871);
+		rand.setSeed(ticks * 312871L);
 
 		RenderSystem.enableBlend();
 
@@ -150,50 +104,6 @@ public class HUDOverlays
 				graphics.blit(MOD_ICONS_TEXTURE, x, y, 18 + naturalHealingOffset, 0, 9, 9);
 			else if (effectiveHungerOfBar >= .5)
 				graphics.blit(MOD_ICONS_TEXTURE, x, y, 9 + naturalHealingOffset, 0, 9, 9);
-		}
-
-		RenderSystem.disableBlend();
-	}
-
-	public static void drawComfortOverlay(Player player, Minecraft minecraft, GuiGraphics graphics, int left, int top) {
-		int ticks = minecraft.gui.getGuiTicks();
-		Random rand = new Random();
-		rand.setSeed((long) (ticks * 312871));
-
-		int health = Mth.ceil(player.getHealth());
-		float absorb = Mth.ceil(player.getAbsorptionAmount());
-		AttributeInstance attrMaxHealth = player.getAttribute(Attributes.MAX_HEALTH);
-		float healthMax = (float) attrMaxHealth.getValue();
-
-		int regen = -1;
-		if (player.hasEffect(MobEffects.REGENERATION)) regen = ticks % 25;
-
-		int healthRows = Mth.ceil((healthMax + absorb) / 2.0F / 10.0F);
-		int rowHeight = Math.max(10 - (healthRows - 2), 3);
-
-		int comfortSheen = ticks % 50;
-		int comfortHeartFrame = comfortSheen % 2;
-		int[] textureWidth = {5, 9};
-
-		RenderSystem.enableBlend();
-
-		int healthMaxSingleRow = Mth.ceil(Math.min(healthMax, 20) / 2.0F);
-		int leftHeightOffset = ((healthRows - 1) * rowHeight); // This keeps the overlay on the bottommost row of hearts
-
-		for (int i = 0; i < healthMaxSingleRow; ++i) {
-			int column = i % 10;
-			int x = left + column * 8;
-			int y = top + leftHeightOffset;
-
-			if (health <= 4) y += rand.nextInt(2);
-			if (i == regen) y -= 2;
-
-			if (column == comfortSheen / 2) {
-				graphics.blit(MOD_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9);
-			}
-			if (column == (comfortSheen / 2) - 1 && comfortHeartFrame == 0) {
-				graphics.blit(MOD_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9);
-			}
 		}
 
 		RenderSystem.disableBlend();
