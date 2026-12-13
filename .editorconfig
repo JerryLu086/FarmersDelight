@@ -13,7 +13,7 @@ indent_size = 2
 
 [*.java]
 indent_style = tab
-ij_java_imports_layout = net.minecraft.**, com.mojang.**, net.fabricmc.**, |, com.jerrylu086.**, *, |, org.spongepowered.**, com.llamalad7.mixinextras.**, com.bawnorton.mixinsquared.**, |, org.**, com.google.**, it.unimi.dsi.fastutil.**, |, java.**, javax.**, |, $*
+ij_java_imports_layout = net.minecraft.**, com.mojang.**, net.fabricmc.**, vectorwing.farmersdelight.**, *, org.spongepowered.**, com.llamalad7.mixinextras.**, com.bawnorton.mixinsquared.**, |, org.**, com.google.**, it.unimi.dsi.fastutil.**, java.**, javax.**, |, $*
 ij_java_insert_inner_class_imports = true
 ij_java_align_multiline_chained_methods = true
 ij_java_space_after_type_cast = true

@@ -13,9 +13,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.refabricated.ItemAbility;
+import vectorwing.farmersdelight.lib.ItemAbility;
 
 import java.util.List;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 /**
  * Ingredient that checks if the given stack can perform a ItemAbility from Forge.
@@ -24,7 +26,7 @@ import java.util.List;
 public class ItemAbilityIngredient implements CustomIngredient
 {
 	public static final Serializer SERIALIZER = new Serializer();
-	public static final ResourceLocation SERIALIZER_ID = FarmersDelight.res("item_ability");
+	public static final ResourceLocation SERIALIZER_ID = FARMERS_DELIGHT.path("item_ability");
 
 	protected final ItemAbility itemAbility;
 	protected List<ItemStack> itemStacks;

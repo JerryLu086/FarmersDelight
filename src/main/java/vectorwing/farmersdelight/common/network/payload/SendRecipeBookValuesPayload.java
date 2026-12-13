@@ -9,10 +9,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.refabricated.FDRecipeBookTypes;
+import vectorwing.farmersdelight.lib.FDRecipeBookTypes;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 public record SendRecipeBookValuesPayload(boolean open, boolean filtering) implements CustomPacketPayload {
-	public static final ResourceLocation ID = FarmersDelight.res("send_recipe_book_values");
+	public static final ResourceLocation ID = FARMERS_DELIGHT.path("send_recipe_book_values");
 	public static final Type<SendRecipeBookValuesPayload> TYPE = new Type<>(ID);
 	public static final StreamCodec<RegistryFriendlyByteBuf, SendRecipeBookValuesPayload> STREAM_CODEC = StreamCodec.of(SendRecipeBookValuesPayload::write, SendRecipeBookValuesPayload::new);
 

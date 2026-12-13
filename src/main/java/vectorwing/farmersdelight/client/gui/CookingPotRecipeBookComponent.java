@@ -18,10 +18,10 @@ import java.util.List;
 public class CookingPotRecipeBookComponent extends RecipeBookComponent
 {
 	protected static final WidgetSprites RECIPE_BOOK_BUTTONS = new WidgetSprites(
-			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_enabled"),
-			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_disabled"),
-			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_enabled_highlighted"),
-			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_disabled_highlighted"));
+			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "recipe_book/cooking_pot_enabled"),
+			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "recipe_book/cooking_pot_disabled"),
+			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "recipe_book/cooking_pot_enabled_highlighted"),
+			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "recipe_book/cooking_pot_disabled_highlighted"));
 
 	@Override
 	protected void initFilterButtonTextures() {

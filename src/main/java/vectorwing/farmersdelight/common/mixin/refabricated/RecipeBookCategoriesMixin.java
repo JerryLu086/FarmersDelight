@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.registry.ModItems;
-import vectorwing.farmersdelight.refabricated.FDRecipeBookTypes;
-import vectorwing.farmersdelight.refabricated.client.FDRecipeCategories;
+import vectorwing.farmersdelight.lib.FDRecipeBookTypes;
+import vectorwing.farmersdelight.lib.client.FDRecipeCategories;
 
 import java.util.List;
 

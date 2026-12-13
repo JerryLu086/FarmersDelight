@@ -22,7 +22,7 @@ import vectorwing.farmersdelight.common.BlockShapes;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
-import static vectorwing.farmersdelight.refabricated.RegUtils.regBlock;
+import static vectorwing.farmersdelight.lib.RegUtils.regBlock;
 
 public class ModBlocks
 {

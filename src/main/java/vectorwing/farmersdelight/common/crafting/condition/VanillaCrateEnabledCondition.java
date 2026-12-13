@@ -9,11 +9,13 @@ import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.Configuration;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class VanillaCrateEnabledCondition implements ResourceCondition
 {
 	public static final MapCodec<VanillaCrateEnabledCondition> CODEC = MapCodec.unit(new VanillaCrateEnabledCondition());
 	public static final VanillaCrateEnabledCondition INSTANCE = new VanillaCrateEnabledCondition();
-	public static final ResourceConditionType<VanillaCrateEnabledCondition> TYPE = ResourceConditionType.create(FarmersDelight.res("vanilla_crates_enabled"), CODEC);
+	public static final ResourceConditionType<VanillaCrateEnabledCondition> TYPE = ResourceConditionType.create(FARMERS_DELIGHT.path("vanilla_crates_enabled"), CODEC);
 
 	public VanillaCrateEnabledCondition() {
 	}

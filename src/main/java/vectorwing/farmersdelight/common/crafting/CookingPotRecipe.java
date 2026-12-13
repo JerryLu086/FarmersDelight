@@ -1,12 +1,9 @@
 package vectorwing.farmersdelight.common.crafting;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -14,17 +11,21 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
-import vectorwing.farmersdelight.refabricated.inventory.RecipeWrapper;
+import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
-public class CookingPotRecipe implements Recipe<RecipeWrapper>
-{
+import org.jetbrains.annotations.Nullable;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+
+public class CookingPotRecipe implements Recipe<RecipeWrapper> {
 	public static final int INPUT_SLOTS = 6;
 
+	private final ResourceLocation id;
 	private final String group;
 	private final CookingPotRecipeBookTab tab;
 	private final NonNullList<Ingredient> inputItems;
@@ -34,7 +35,8 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper>
 	private final float experience;
 	private final int cookTime;
 
-	public CookingPotRecipe(String group, @Nullable CookingPotRecipeBookTab tab, NonNullList<Ingredient> inputItems, ItemStack output, ItemStack container, float experience, int cookTime) {
+	public CookingPotRecipe(ResourceLocation id, String group, @Nullable CookingPotRecipeBookTab tab, NonNullList<Ingredient> inputItems, ItemStack output, ItemStack container, float experience, int cookTime) {
+		this.id = id;
 		this.group = group;
 		this.tab = tab;
 		this.inputItems = inputItems;
@@ -69,7 +71,7 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper>
 	}
 
 	@Override
-	public ItemStack getResultItem(HolderLookup.Provider provider) {
+	public ItemStack getResultItem() {
 		return this.output;
 	}
 
@@ -82,7 +84,7 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper>
 	}
 
 	@Override
-	public ItemStack assemble(RecipeWrapper inv, HolderLookup.Provider provider) {
+	public ItemStack assemble(RecipeWrapper inv) {
 		return this.output.copy();
 	}
 
@@ -130,6 +132,11 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper>
 	}
 
 	@Override
+	public ResourceLocation getId() {
+		return this.id;
+	}
+
+	@Override
 	public boolean equals(Object o) {
 		if (this == o) return true;
 		if (o == null || getClass() != o.getClass()) return false;
@@ -157,65 +164,74 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper>
 		return result;
 	}
 
-	public static class Serializer implements RecipeSerializer<CookingPotRecipe>
-	{
-		private static final MapCodec<CookingPotRecipe> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-				Codec.STRING.optionalFieldOf("group", "").forGetter(CookingPotRecipe::getGroup),
-				CookingPotRecipeBookTab.CODEC.optionalFieldOf("recipe_book_tab", CookingPotRecipeBookTab.MISC).forGetter(CookingPotRecipe::getRecipeBookTab),
-				Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").xmap(ingredients -> {
-					NonNullList<Ingredient> nonNullList = NonNullList.create();
-					nonNullList.addAll(ingredients);
-					return nonNullList;
-				}, ingredients -> ingredients).forGetter(CookingPotRecipe::getIngredients),
-				ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.output),
-				ItemStack.STRICT_CODEC.optionalFieldOf("container", ItemStack.EMPTY).forGetter(CookingPotRecipe::getContainerOverride),
-				Codec.FLOAT.optionalFieldOf("experience", 0.0F).forGetter(CookingPotRecipe::getExperience),
-				Codec.INT.optionalFieldOf("cookingtime", 200).forGetter(CookingPotRecipe::getCookTime)
-		).apply(inst, CookingPotRecipe::new));
+	public static class Serializer implements RecipeSerializer<CookingPotRecipe> {
 
-		public static final StreamCodec<RegistryFriendlyByteBuf, CookingPotRecipe> STREAM_CODEC = StreamCodec.of(CookingPotRecipe.Serializer::toNetwork, CookingPotRecipe.Serializer::fromNetwork);
+		@Override
+		public CookingPotRecipe fromJson(ResourceLocation id, JsonObject json) {
+			String group = GsonHelper.getAsString(json, "group", "");
+			CookingPotRecipeBookTab tab = CookingPotRecipeBookTab.findByName(GsonHelper.getAsString(json, "tab", ""));
+			NonNullList<Ingredient> inputItems = readIngredients(GsonHelper.getAsJsonArray(json, "ingredients"));
+			if (inputItems.size() > CookingPotRecipe.INPUT_SLOTS) {
+				throw new JsonParseException("Too many ingredients for cooking recipe! The max is " + CookingPotRecipe.INPUT_SLOTS);
+			} else {
+				JsonObject jsonResult = GsonHelper.getAsJsonObject(json, "result");
+				ItemStack output = new ItemStack(GsonHelper.getAsItem(jsonResult, "item"), GsonHelper.getAsInt(jsonResult, "count", 1));
+				ItemStack container = ItemStack.EMPTY;
+				if (GsonHelper.isValidNode(json, "container")) {
+					JsonObject jsonContainer = GsonHelper.getAsJsonObject(json, "container");
+					container = new ItemStack(GsonHelper.getAsItem(jsonContainer, "item"), GsonHelper.getAsInt(jsonContainer, "count", 1));
+				}
+				float experience = GsonHelper.getAsFloat(json, "experience", .0f);
+				int cookTime = GsonHelper.getAsInt(json, "cookingtime", 200);
 
-		public Serializer() {
+				return new CookingPotRecipe(id, group, tab, inputItems, output, container, experience, cookTime);
+			}
 		}
 
 		@Override
-		public MapCodec<CookingPotRecipe> codec() {
-			return CODEC;
+		public CookingPotRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+			String group = buf.readUtf();
+			CookingPotRecipeBookTab tab = CookingPotRecipeBookTab.findByName(buf.readUtf());
+
+			int ingredientSize = buf.readVarInt();
+			NonNullList<Ingredient> inputItems = NonNullList.withSize(ingredientSize, Ingredient.EMPTY);
+			inputItems.replaceAll(ignored -> Ingredient.fromNetwork(buf));
+
+			ItemStack output = buf.readItem();
+			ItemStack container = buf.readItem();
+			float experience = buf.readFloat();
+			int cookTime = buf.readVarInt();
+
+			return new CookingPotRecipe(id, group, tab, inputItems, output, container, experience, cookTime);
 		}
 
 		@Override
-		public StreamCodec<RegistryFriendlyByteBuf, CookingPotRecipe> streamCodec() {
-			return STREAM_CODEC;
-		}
+		public void toNetwork(FriendlyByteBuf buf, CookingPotRecipe recipe) {
+			buf.writeUtf(recipe.getGroup());
+			buf.writeUtf(recipe.getRecipeBookTab() != null ? recipe.getRecipeBookTab().toString() : "");
+			buf.writeVarInt(recipe.getIngredients().size());
 
-		private static CookingPotRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
-			String group = buffer.readUtf();
-			CookingPotRecipeBookTab tab = CookingPotRecipeBookTab.findByName(buffer.readUtf());
-			int i = buffer.readVarInt();
-			NonNullList<Ingredient> inputItems = NonNullList.withSize(i, Ingredient.EMPTY);
-
-			inputItems.replaceAll(ignored -> Ingredient.CONTENTS_STREAM_CODEC.decode(buffer));
-
-			ItemStack output = ItemStack.STREAM_CODEC.decode(buffer);
-			ItemStack container = ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer);
-			float experience = buffer.readFloat();
-			int cookTime = buffer.readVarInt();
-			return new CookingPotRecipe(group, tab, inputItems, output, container, experience, cookTime);
-		}
-
-		private static void toNetwork(RegistryFriendlyByteBuf buffer, CookingPotRecipe recipe) {
-			buffer.writeUtf(recipe.group);
-			buffer.writeUtf(recipe.tab != null ? recipe.tab.toString() : "");
-			buffer.writeVarInt(recipe.inputItems.size());
-
-			for (Ingredient ingredient : recipe.inputItems) {
-				Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, ingredient);
+			for (Ingredient ingredient : recipe.getIngredients()) {
+				ingredient.toNetwork(buf);
 			}
 
-			ItemStack.STREAM_CODEC.encode(buffer, recipe.output);
-			ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, recipe.container);
-			buffer.writeFloat(recipe.experience);
-			buffer.writeVarInt(recipe.cookTime);
+			buf.writeItem(recipe.getResultItem());
+			buf.writeItem(recipe.getOutputContainer());
+			buf.writeFloat(recipe.getExperience());
+			buf.writeVarInt(recipe.getCookTime());
+		}
+
+		private static NonNullList<Ingredient> readIngredients(JsonArray ingredientArray) {
+			NonNullList<Ingredient> nonnulllist = NonNullList.create();
+
+			for (int i = 0; i < ingredientArray.size(); ++i) {
+				Ingredient ingredient = Ingredient.fromJson(ingredientArray.get(i));
+				if (!ingredient.isEmpty()) {
+					nonnulllist.add(ingredient);
+				}
+			}
+
+			return nonnulllist;
 		}
 	}
 }

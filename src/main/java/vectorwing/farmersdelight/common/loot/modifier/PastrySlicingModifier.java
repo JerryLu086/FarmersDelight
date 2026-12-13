@@ -1,8 +1,5 @@
 package vectorwing.farmersdelight.common.loot.modifier;
 
-import com.google.common.base.Suppliers;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -15,9 +12,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.PieBlock;
-import vectorwing.farmersdelight.refabricated.LootModifier;
-
-import java.util.function.Supplier;
+import vectorwing.farmersdelight.lib.LootModifier;
 
 public class PastrySlicingModifier extends LootModifier
 {

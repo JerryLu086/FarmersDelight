@@ -36,8 +36,8 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.ModTags;
-import vectorwing.farmersdelight.refabricated.CanItemPerformAbility;
-import vectorwing.farmersdelight.refabricated.ItemAbility;
+import vectorwing.farmersdelight.lib.CanItemPerformAbility;
+import vectorwing.farmersdelight.lib.ItemAbility;
 
 import java.util.concurrent.CompletableFuture;
 

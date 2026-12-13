@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.refabricated.inventory.ItemHandler;
+import vectorwing.farmersdelight.lib.inventory.ItemHandler;
 import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;

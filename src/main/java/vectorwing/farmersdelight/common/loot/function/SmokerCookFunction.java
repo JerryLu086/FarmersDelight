@@ -21,7 +21,7 @@ import java.util.Optional;
 @MethodsReturnNonnullByDefault
 public class SmokerCookFunction extends LootItemConditionalFunction
 {
-	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "smoker_cook");
+	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "smoker_cook");
 	public static final MapCodec<SmokerCookFunction> CODEC = RecordCodecBuilder.mapCodec(
 			p_298131_ -> commonFields(p_298131_).apply(p_298131_, SmokerCookFunction::new)
 	);

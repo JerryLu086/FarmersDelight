@@ -44,8 +44,8 @@ public class CraftingRecipes extends FabricRecipeProvider {
 		recipesFoodstuffs(output);
 		recipesFoodBlocks(output);
 		recipesCraftedMeals(output);
-		SpecialRecipeBuilder.special(FoodServingRecipe::new).save(output, FarmersDelight.MODID + ":food_serving");
-		SpecialRecipeBuilder.special(DoughRecipe::new).save(output, FarmersDelight.MODID + ":wheat_dough_from_water");
+		SpecialRecipeBuilder.special(FoodServingRecipe::new).save(output, FarmersDelight.MOD_ID + ":food_serving");
+		SpecialRecipeBuilder.special(DoughRecipe::new).save(output, FarmersDelight.MOD_ID + ":wheat_dough_from_water");
 	}
 
 	public static void canvasSignDyeing(RecipeOutput output, ItemLike canvasSign, ItemLike hangingCanvasSign, TagKey<Item> dyeTag) {
@@ -501,7 +501,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.save(output);
 		SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(ModItems.DIAMOND_KNIFE.get()), Ingredient.of(Items.NETHERITE_INGOT), RecipeCategory.COMBAT, ModItems.NETHERITE_KNIFE.get())
 			.unlocks("has_netherite_ingot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.NETHERITE_INGOT))
-			.save(output, FarmersDelight.MODID + ":netherite_knife_smithing");
+			.save(output, FarmersDelight.MOD_ID + ":netherite_knife_smithing");
 	}
 
 	private static void recipesMaterials(RecipeOutput output) {

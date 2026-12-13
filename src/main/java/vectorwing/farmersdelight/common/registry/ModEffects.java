@@ -8,10 +8,12 @@ import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.effect.NourishmentEffect;
 import vectorwing.farmersdelight.common.effect.ComfortEffect;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class ModEffects
 {
-	public static final Holder<MobEffect> NOURISHMENT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, FarmersDelight.res("nourishment"), new NourishmentEffect());
-	public static final Holder<MobEffect> COMFORT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, FarmersDelight.res("comfort"), new ComfortEffect());
+	public static final Holder<MobEffect> NOURISHMENT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, FARMERS_DELIGHT.path("nourishment"), new NourishmentEffect());
+	public static final Holder<MobEffect> COMFORT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, FARMERS_DELIGHT.path("comfort"), new ComfortEffect());
 
 	public static void register() {
 	}

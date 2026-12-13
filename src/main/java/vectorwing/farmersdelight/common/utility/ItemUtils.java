@@ -14,9 +14,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.refabricated.ItemAbility;
-import vectorwing.farmersdelight.refabricated.inventory.ItemHandler;
-import vectorwing.farmersdelight.refabricated.inventory.ItemStackHandler;
+import vectorwing.farmersdelight.lib.ItemAbility;
+import vectorwing.farmersdelight.lib.inventory.ItemHandler;
+import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.tag.ModTags;
 

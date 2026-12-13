@@ -10,7 +10,7 @@ import vectorwing.farmersdelight.FarmersDelight;
 
 public record RichSoilBoostParticlesPayload(BlockPos pos) implements CustomPacketPayload
 {
-	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "rich_soil_boost_particles");
+	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "rich_soil_boost_particles");
 	public static final Type<RichSoilBoostParticlesPayload> TYPE = new Type<>(ID);
 	public static final StreamCodec<RegistryFriendlyByteBuf, RichSoilBoostParticlesPayload> STREAM_CODEC = StreamCodec.composite(
 			BlockPos.STREAM_CODEC,

@@ -7,9 +7,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.Configuration;
-import vectorwing.farmersdelight.refabricated.LootModifier;
+import vectorwing.farmersdelight.lib.LootModifier;
 
 /**
  * Credits to Commoble for this implementation!

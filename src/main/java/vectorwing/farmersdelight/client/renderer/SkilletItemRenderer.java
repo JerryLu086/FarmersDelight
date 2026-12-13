@@ -1,83 +1,78 @@
 package vectorwing.farmersdelight.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.block.model.ItemTransforms.TransformType;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Vector3f;
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.DynamicItemRenderer;
 import vectorwing.farmersdelight.common.item.SkilletItem;
-import vectorwing.farmersdelight.common.item.SkilletItem;
-import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 
-public class SkilletItemRenderer implements BuiltinItemRendererRegistry.DynamicItemRenderer {
-    public SkilletItemRenderer() {
-    }
+public class SkilletItemRenderer implements DynamicItemRenderer {
 
-    @Override
-    public void render(ItemStack stack, ItemDisplayContext mode, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
-		//render block
-		BlockItem item = ((BlockItem) stack.getItem());
-		BlockState state = item.getBlock().defaultBlockState();
+    public SkilletItemRenderer() {}
 
-		Minecraft mc = Minecraft.getInstance();
+	@Override
+	public void render(ItemStack stack, TransformType mode, PoseStack pose, MultiBufferSource buffer, int packedLight, int packedOverlay) {
 
-		ItemStackWrapper stackWrapper = stack.getOrDefault(ModDataComponents.SKILLET_INGREDIENT.get(), ItemStackWrapper.EMPTY);
-		ItemStack ingredientStack = stackWrapper.getStack();
+		var item = (BlockItem) stack.getItem();
+		var state = item.getBlock().defaultBlockState();
+		var mc = Minecraft.getInstance();
+		CompoundTag tag = stack.getOrCreateTag();
+		ItemStack cookingStack = ItemStack.of(tag.getCompound(SkilletItem.TAG_KEY_SKILLET_COOKING));
 
 		float animation = 0;
 
-		if (!ingredientStack.isEmpty()) {
-			poseStack.pushPose();
-			poseStack.translate(0.5, 1 / 16f, 0.5);
+		if (!cookingStack.isEmpty()) {
+			pose.pushPose();
+			pose.translate(0.5, 1 / 16f, 0.5);
 
 			long gameTime = mc.level.getGameTime();
-			if (stack.has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) && mode != ItemDisplayContext.GUI) {
-				long time = stack.get(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
-				float partialTicks = mc.getTimer().getGameTimeDeltaPartialTick(false);
+			if (tag.contains(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) && mode != TransformType.GUI) {
+				long time = tag.get(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
+				float partialTicks = mc.getFrameTime();
 				animation = ((gameTime - time) + partialTicks) / SkilletItem.FLIP_TIME;
 				animation = Mth.clamp(animation, 0, 1);
 				float maxH = 0.4F;
-				poseStack.translate(0, maxH * Mth.sin(animation * Mth.PI), 0);
-				float rotationAnimation = stack.getOrDefault(ModDataComponents.SKILLET_FLIPPED.get(), false) ? animation + 1.0F : animation;
-				poseStack.mulPose(Axis.XP.rotationDegrees(180 * rotationAnimation));
+				pose.translate(0, maxH * Mth.sin(animation * Mth.PI), 0);
+				float rotationAnimation = tag.getBoolean(ModDataComponents.SKILLET_FLIPPED.get(), false) ? animation + 1.0F : animation;
+				pose.mulPose(Vector3f.XP.rotationDegrees(180 * rotationAnimation));
 			} else {
-				poseStack.mulPose(Axis.XP.rotationDegrees(stack.getOrDefault(ModDataComponents.SKILLET_FLIPPED.get(), false) ? 180 : 0));
+				pose.mulPose(Vector3f.XP.rotationDegrees(tag.getBoolean(ModDataComponents.SKILLET_FLIPPED.get(), false) ? 180 : 0));
 			}
 
-			poseStack.mulPose(Axis.XP.rotationDegrees(90));
-			poseStack.scale(0.5F, 0.5F, 0.5F);
+			pose.mulPose(Vector3f.XP.rotationDegrees(90));
+			pose.scale(0.5F, 0.5F, 0.5F);
 
-			if (mode != ItemDisplayContext.GUI) {
-				var itemRenderer = mc.getItemRenderer();
-				itemRenderer.renderStatic(ingredientStack, ItemDisplayContext.FIXED, packedLight,
-					packedOverlay, poseStack, buffer, null, 0);
-			}
+			if (mode != TransformType.GUI)
+				mc.getItemRenderer()
+				  .renderStatic(
+					  cookingStack,
+					  TransformType.FIXED,
+					  packedLight,
+					  packedOverlay,
+					  pose,
+					  buffer,
+					  0);
 
-			poseStack.popPose();
+			pose.popPose();
 		}
 
-		poseStack.pushPose();
+		pose.pushPose();
 
 		if (animation != 0 && mode.firstPerson()) {
-			poseStack.translate(0, 0, 1);
-			poseStack.mulPose(Axis.XN.rotationDegrees(Mth.sin(animation * Mth.TWO_PI) * 15));
-			poseStack.translate(0F, 0, -1);
-			poseStack.translate(0, 0, -Mth.sin(animation * Mth.PI) * 0.2);
+			pose.translate(0, 0, 1);
+			pose.mulPose(Vector3f.XN.rotationDegrees(Mth.sin(animation * Mth.TWO_PI) * 15));
+			pose.translate(0F, 0, -1);
+			pose.translate(0, 0, -Mth.sin(animation * Mth.PI) * 0.2);
 		}
-		mc.getBlockRenderer().renderSingleBlock(state, poseStack, buffer, packedLight, packedOverlay);
+		mc.getBlockRenderer().renderSingleBlock(state, pose, buffer, packedLight, packedOverlay);
 
-		poseStack.popPose();
+		pose.popPose();
 	}
 }

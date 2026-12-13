@@ -10,9 +10,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import vectorwing.farmersdelight.common.network.ModNetworking;
 import vectorwing.farmersdelight.common.network.payload.SendRecipeBookValuesPayload;
-import vectorwing.farmersdelight.refabricated.FDRecipeBookTypes;
+import vectorwing.farmersdelight.lib.FDRecipeBookTypes;
 
 import java.util.List;
 

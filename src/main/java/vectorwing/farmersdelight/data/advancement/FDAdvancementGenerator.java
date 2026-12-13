@@ -218,6 +218,6 @@ public class FDAdvancementGenerator extends FabricAdvancementProvider {
 	}
 
 	private String getNameId(String id) {
-		return FarmersDelight.MODID + ":" + id;
+		return FarmersDelight.MOD_ID + ":" + id;
 	}
 }

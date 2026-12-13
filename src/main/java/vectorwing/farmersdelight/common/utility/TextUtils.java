@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
@@ -34,7 +35,7 @@ public class TextUtils
 	 * Syntactic sugar for custom translation keys. Always prefixed with the mod's ID in lang files (e.g. farmersdelight.your.key.here).
 	 */
 	public static MutableComponent getTranslation(String key, Object... args) {
-		return Component.translatable(FarmersDelight.MODID + "." + key, args);
+		return TextComponent.tr(FarmersDelight.MOD_ID + "." + key, args);
 	}
 
 	/**
@@ -46,7 +47,7 @@ public class TextUtils
 	 * @param args            Additional values to be keyed into the text, through markers such as %s
 	 */
 	public static MutableComponent getTextWithType(String translationType, String translationKey, Object... args) {
-		return Component.translatable(translationType + "." + FarmersDelight.MODID + "." + translationKey, args);
+		return Component.translatable(translationType + "." + FarmersDelight.MOD_ID + "." + translationKey, args);
 	}
 
 	public static MutableComponent block(String key, Object... args) {

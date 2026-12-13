@@ -34,6 +34,7 @@
   ],
   "client": [
     "CanvasSignEditScreenMixin",
+    "SignEditScreenMixin",
     "HideBlockBreakProgressMixin",
     "refabricated.ArmPoseMixin",
     "refabricated.AvatarRendererMixin",

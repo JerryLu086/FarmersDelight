@@ -85,7 +85,7 @@ public class ClientREIPlugin implements REIClientPlugin {
     }
 
     public RecipeHolder<ShapelessRecipe> getSpecialWheatDoughRecipe(RecipeManager recipeManager) {
-        Optional<RecipeHolder<?>> specialRecipe = recipeManager.byKey(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "wheat_dough_from_water"));
+        Optional<RecipeHolder<?>> specialRecipe = recipeManager.byKey(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "wheat_dough_from_water"));
 
         return specialRecipe.map((recipe) -> {
             NonNullList<Ingredient> inputs = NonNullList.of(

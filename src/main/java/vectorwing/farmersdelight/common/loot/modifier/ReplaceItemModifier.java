@@ -1,13 +1,12 @@
 package vectorwing.farmersdelight.common.loot.modifier;
 
-import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
-import vectorwing.farmersdelight.refabricated.LootModifier;
+import vectorwing.farmersdelight.lib.LootModifier;
 
 public class ReplaceItemModifier extends LootModifier
 {

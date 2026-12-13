@@ -9,11 +9,10 @@ import net.minecraft.world.item.ItemStack;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 
-public class ModArmPoses
-{
-	//FIXME USAGES
-	public static class HandCookingArmPose
-	{
+public class ModArmPoses {
+
+	public static class HandCookingArmPose {
+
 		public static void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
 			ItemStack stack = entity.getUseItem();
 			if (!stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
@@ -28,8 +27,8 @@ public class ModArmPoses
 		}
 	}
 
-	public static class SkilletArmPose
-	{
+	public static class SkilletArmPose {
+
 		public static void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
 			ItemStack stack = entity.getUseItem();
 			if (!stack.has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get())) {

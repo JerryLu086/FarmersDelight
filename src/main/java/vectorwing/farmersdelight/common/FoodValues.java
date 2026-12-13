@@ -2,6 +2,10 @@ package vectorwing.farmersdelight.common;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+
+import com.google.common.collect.Lists;
+
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodConstants;
@@ -12,6 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -194,7 +199,7 @@ public class FoodValues
 
 	public static FoodBuilder meal(int nourishmentDuration) {
 		return food().usingConvertsTo(Items.BOWL)
-			.effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, nourishmentDuration, 0, false, false), 1.0F);
+			.effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.value(), nourishmentDuration, 0, false, false), 1.0F);
 	}
 
 	public static FoodBuilder crudeMeal() {
@@ -210,7 +215,7 @@ public class FoodValues
 	}
 
 	public static MobEffectInstance nourishment(int duration) {
-		return new MobEffectInstance(ModEffects.NOURISHMENT, duration, 0, false, false);
+		return new MobEffectInstance(ModEffects.NOURISHMENT.value(), duration, 0, false, false);
 	}
 
 	/**
@@ -223,7 +228,7 @@ public class FoodValues
 		private boolean canAlwaysEat;
 		private float eatSeconds = 1.6F;
 		private ItemStack usingConvertsTo = ItemStack.EMPTY;
-		private final ImmutableList.Builder<FoodProperties.PossibleEffect> effects = ImmutableList.builder();
+		private final List<Pair<MobEffectInstance, Float>> effects = Lists.newArrayList();
 
 		public FoodBuilder nutrition(int nutrition) {
 			this.nutrition = nutrition;
@@ -262,7 +267,7 @@ public class FoodValues
 		}
 
 		public FoodBuilder effect(java.util.function.Supplier<MobEffectInstance> effect, float probability) {
-			this.effects.add(new FoodProperties.PossibleEffect(effect.get(), probability));
+			this.effects.add(Pair.of(effect.get(), probability));
 			return this;
 		}
 

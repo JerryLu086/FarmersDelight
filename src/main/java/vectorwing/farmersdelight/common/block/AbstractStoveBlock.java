@@ -41,7 +41,7 @@ import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModDamageTypes;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.MathUtils;
-import vectorwing.farmersdelight.refabricated.ItemAbility;
+import vectorwing.farmersdelight.lib.ItemAbility;
 
 @SuppressWarnings("deprecation")
 public abstract class AbstractStoveBlock extends BaseEntityBlock {

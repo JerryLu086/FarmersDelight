@@ -2,6 +2,7 @@ package vectorwing.farmersdelight.common.world;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.Registry;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import net.minecraft.world.level.levelgen.placement.*;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
 import vectorwing.farmersdelight.common.registry.ModBiomeFeatures;
@@ -32,6 +32,7 @@ import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguration;
 import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
 
+import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 @SuppressWarnings("SameParameterValue")
@@ -59,11 +60,11 @@ public class WildCropGeneration
 	public static ResourceKey<PlacedFeature> PATCH_RED_MUSHROOM_COLONIES = registerPlacedFeatureKey("patch_red_mushroom_colony");
 
 	private static ResourceKey<ConfiguredFeature<?, ?>> registerConfiguredFeatureKey(String name) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, name));
+		return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, name));
 	}
 
 	private static ResourceKey<PlacedFeature> registerPlacedFeatureKey(String name) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, name));
+		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, name));
 	}
 
 	public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
@@ -84,7 +85,7 @@ public class WildCropGeneration
 		));
 		context.register(FEATURE_PATCH_WILD_CARROTS, wildCropConfiguredFeature(
 				ModBlocks.WILD_CARROTS.get(),
-				Blocks.SHORT_GRASS,
+				Blocks.GRASS,
 				Blocks.COARSE_DIRT,
 				BlockTags.DIRT
 		));
@@ -203,15 +204,15 @@ public class WildCropGeneration
 
 	private static List<PlacementModifier> placeOnTopOfModifier(Block blockToPlaceOn) {
 		return List.of(BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
-				BlockPredicate.matchesBlocks(Blocks.AIR),
-				BlockPredicate.matchesBlocks(new Vec3i(0, -1, 0), blockToPlaceOn)
+			BlockPredicate.matchesBlocks(List.of(Blocks.AIR)),
+				BlockPredicate.matchesBlocks(blockToPlaceOn, new Vec3i(0, -1, 0))
 		)));
 	}
 
 	private static List<PlacementModifier> placeOnTopOfModifier(TagKey<Block> blocksToPlaceOn) {
 		return List.of(BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
-				BlockPredicate.matchesBlocks(Blocks.AIR),
-				BlockPredicate.matchesTag(new Vec3i(0, -1, 0), blocksToPlaceOn)
+				BlockPredicate.matchesBlocks(List.of(Blocks.AIR)),
+				BlockPredicate.matchesTag(blocksToPlaceOn, new Vec3i(0, -1, 0))
 		)));
 	}
 

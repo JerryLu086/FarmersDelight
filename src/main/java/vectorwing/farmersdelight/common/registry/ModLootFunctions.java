@@ -6,7 +6,7 @@ import vectorwing.farmersdelight.common.loot.function.SmokerCookFunction;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.refabricated.RegUtils.regLootFunc;
+import static vectorwing.farmersdelight.lib.RegUtils.regLootFunc;
 
 public class ModLootFunctions
 {

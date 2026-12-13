@@ -11,8 +11,10 @@ import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class FlipSkilletPayload implements CustomPacketPayload {
-	public static final ResourceLocation ID = FarmersDelight.res("flip_skillet");
+	public static final ResourceLocation ID = FARMERS_DELIGHT.path("flip_skillet");
 	public static final FlipSkilletPayload INSTANCE = new FlipSkilletPayload();
 	public static final Type<FlipSkilletPayload> TYPE = new Type<>(ID);
 	public static final StreamCodec<RegistryFriendlyByteBuf, FlipSkilletPayload> STREAM_CODEC = StreamCodec.unit(INSTANCE);

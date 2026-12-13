@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.common.registry;
 
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
@@ -13,9 +14,9 @@ import vectorwing.farmersdelight.FarmersDelight;
 
 public class ModDamageTypes
 {
-	public static final ResourceKey<DamageType> STOVE_BURN = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "stove_burn"));
+	public static final ResourceKey<DamageSource> STOVE_BURN = ResourceKey.create(Registry., ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "stove_burn"));
 
-	public static DamageSource getSimpleDamageSource(Level level, ResourceKey<DamageType> type) {
+	public static DamageSource getSimpleDamageSource(Level level, ResourceKey<DamageSource> type) {
 		return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(type));
 	}
 

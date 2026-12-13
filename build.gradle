@@ -171,6 +171,7 @@ dependencies {
 
     // API? What is that, only know the whole mod.
     modImplementation("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
+    modImplementation("com.terraformersmc:modmenu:${modmenu_version}")
 
     modImplementation("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
     modImplementation("io.github.tropheusj:serialization-hooks:${serialization_hooks_version}")
@@ -180,7 +181,6 @@ dependencies {
 
     // In-dev QoL
 
-    modLocalRuntime("com.terraformersmc:modmenu:${modmenu_version}")
     modLocalRuntime("maven.modrinth:mouse-tweaks:${mouse_tweaks_version}")
     modLocalRuntime("maven.modrinth:lazydfu:${lazydfu_version}")
     modLocalRuntime("maven.modrinth:dcwa:${dcwa_version}")

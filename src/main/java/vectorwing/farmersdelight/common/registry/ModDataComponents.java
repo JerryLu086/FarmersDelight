@@ -7,14 +7,13 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.refabricated.RegUtils.regComponent;
-import static vectorwing.farmersdelight.refabricated.RegUtils.regEnchComponent;
+import static vectorwing.farmersdelight.lib.RegUtils.regComponent;
+import static vectorwing.farmersdelight.lib.RegUtils.regEnchComponent;
 
 public class ModDataComponents
 {

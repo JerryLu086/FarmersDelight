@@ -4,9 +4,9 @@ import com.google.common.collect.ImmutableList;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.refabricated.mlconfigs.ConfigBuilder;
-import vectorwing.farmersdelight.refabricated.mlconfigs.ConfigType;
-import vectorwing.farmersdelight.refabricated.mlconfigs.ModConfigHolder;
+import vectorwing.farmersdelight.lib.mlconfigs.ConfigBuilder;
+import vectorwing.farmersdelight.lib.mlconfigs.ConfigType;
+import vectorwing.farmersdelight.lib.mlconfigs.ModConfigHolder;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -57,7 +57,7 @@ public class Configuration
 	public static Supplier<Boolean> ENABLE_FOOD_EFFECT_TOOLTIP;
 
 	static {
-		ConfigBuilder COMMON_BUILDER = ConfigBuilder.create(FarmersDelight.MODID, ConfigType.COMMON);
+		ConfigBuilder COMMON_BUILDER = ConfigBuilder.create(FarmersDelight.MOD_ID, ConfigType.COMMON);
 
 		COMMON_BUILDER.push(CATEGORY_SETTINGS);
 		ENABLE_FARMERS_BUY_FD_CROPS = COMMON_BUILDER.comment("If enabled, Novice and Apprentice Farmer villagers will have a chance to buy crops from this mod.")
@@ -130,7 +130,7 @@ public class Configuration
 		COMMON_CONFIG.forceLoad(); //need for data component event that's fired very early
 
 		if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
-			ConfigBuilder CLIENT_BUILDER = ConfigBuilder.create(FarmersDelight.MODID, ConfigType.CLIENT);
+			ConfigBuilder CLIENT_BUILDER = ConfigBuilder.create(FarmersDelight.MOD_ID, ConfigType.CLIENT);
 			CLIENT_BUILDER.comment("Client settings").push("client");
 
 			ENABLE_NOURISHMENT_HUNGER_OVERLAY = CLIENT_BUILDER.comment("If enabled, a gilded overlay will be shown over the food meter when the player has the Nourishment effect.")

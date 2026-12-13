@@ -26,7 +26,6 @@ import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 @MethodsReturnNonnullByDefault
 public class CookingPotRecipeBuilder implements RecipeBuilder
@@ -135,7 +134,7 @@ public class CookingPotRecipeBuilder implements RecipeBuilder
 	 * Shorthand for saving recipes in the FD namespace.
 	 */
 	public void saveToFD(RecipeOutput output) {
-		this.setNamespace(FarmersDelight.MODID).save(output);
+		this.setNamespace(FarmersDelight.MOD_ID).save(output);
 	}
 
 	public void save(RecipeOutput output) {

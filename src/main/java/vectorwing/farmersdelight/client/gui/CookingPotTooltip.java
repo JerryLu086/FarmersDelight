@@ -3,17 +3,17 @@ package vectorwing.farmersdelight.client.gui;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Matrix4f;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Matrix4f;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
-public class CookingPotTooltip implements ClientTooltipComponent
-{
+public class CookingPotTooltip implements ClientTooltipComponent {
 	private static final int ITEM_SIZE = 16;
 	private static final int MARGIN = 4;
 
@@ -42,9 +42,9 @@ public class CookingPotTooltip implements ClientTooltipComponent
 	}
 
 	@Override
-	public void renderImage(Font font, int mouseX, int mouseY, GuiGraphics gui) {
+	public void renderImage(Font font, int mouseX, int mouseY, PoseStack poseStack, ItemRenderer itemRenderer, int blitOffset) {
 		if (mealStack.isEmpty()) return;
-		gui.renderItem(mealStack, mouseX, mouseY + textSpacing, 0);
+		itemRenderer.renderAndDecorateItem(mealStack, mouseX, mouseY + textSpacing, 0);
 	}
 
 	@Override
@@ -53,19 +53,15 @@ public class CookingPotTooltip implements ClientTooltipComponent
 		int gray = color == null ? -1 : color;
 
 		if (!mealStack.isEmpty()) {
-			MutableComponent textServingsOf = mealStack.getCount() == 1
-					? TextUtils.tooltip("cooking_pot.single_serving")
-					: TextUtils.tooltip("cooking_pot.many_servings", mealStack.getCount());
+			MutableComponent textServingsOf = mealStack.getCount() == 1 ? TextUtils.tooltip("cooking_pot.single_serving") : TextUtils.tooltip("cooking_pot.many_servings", mealStack.getCount());
 
-			font.drawInBatch(textServingsOf, (float) x, (float) y, gray, true, matrix4f, bufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
-			font.drawInBatch(mealStack.getHoverName(), x + ITEM_SIZE + MARGIN, y + textSpacing + MARGIN, -1, true, matrix4f, bufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
+			font.drawInBatch(textServingsOf, (float) x, (float) y, gray, true, matrix4f, bufferSource, false, 0, 15728880);
+			font.drawInBatch(mealStack.getHoverName(), x + ITEM_SIZE + MARGIN, y + textSpacing + MARGIN, -1, true, matrix4f, bufferSource, false, 0, 15728880);
 		} else {
 			MutableComponent textEmpty = TextUtils.tooltip("cooking_pot.empty");
-			font.drawInBatch(textEmpty, x, y, gray, true, matrix4f, bufferSource, Font.DisplayMode.NORMAL, 0, 15728880);
+			font.drawInBatch(textEmpty, x, y, gray, true, matrix4f, bufferSource, false, 0, 15728880);
 		}
 	}
 
-	public record CookingPotTooltipComponent(ItemStack mealStack) implements TooltipComponent
-	{
-	}
+	public record CookingPotTooltipComponent(ItemStack mealStack) implements TooltipComponent {}
 }

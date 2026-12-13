@@ -12,10 +12,11 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.common.tag.ModTags;
-import vectorwing.farmersdelight.refabricated.FDRefabricatedTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
 import java.util.function.Predicate;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class ModBiomeModifiers {
 
@@ -31,7 +32,7 @@ public class ModBiomeModifiers {
 
 	@NotNull
 	private static ResourceKey<PlacedFeature> modFeature(String red_colony) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, FarmersDelight.res(red_colony));
+		return ResourceKey.create(Registries.PLACED_FEATURE, FARMERS_DELIGHT.path(red_colony));
 
 	}
 

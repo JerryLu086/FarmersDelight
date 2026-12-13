@@ -1,15 +1,13 @@
 package vectorwing.farmersdelight.client.event;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.effect.MobEffectUtil;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.FoodValues;
@@ -17,9 +15,9 @@ import vectorwing.farmersdelight.common.utility.TextUtils;
 
 import java.util.List;
 
-public class TooltipEvents
-{
-	public static void addTooltipToVanillaSoups(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipType, List<Component> lines) {
+public class TooltipEvents {
+
+	public static void addTooltipToVanillaSoups(ItemStack stack, TooltipFlag context, List<Component> lines) {
 		Item food = stack.getItem();
 
 		if (food.equals(Items.PUMPKIN_PIE)) {
@@ -33,14 +31,12 @@ public class TooltipEvents
 		FoodProperties soupEffects = FoodValues.VANILLA_SOUP_EFFECTS.get(food);
 
 		if (soupEffects != null) {
-			for (FoodProperties.PossibleEffect effect : soupEffects.effects()) {
-				MobEffectInstance effectInstance = effect.effect();
-				MutableComponent effectText = Component.translatable(effectInstance.getDescriptionId());
-				Player player = Minecraft.getInstance().player;
-				if (effectInstance.getDuration() > 20) {
-					effectText = Component.translatable("potion.withDuration", effectText, MobEffectUtil.formatDuration(effectInstance, 1, player == null ? 20 : player.level().tickRateManager().tickrate()));
-				}
-				lines.add(effectText.withStyle(effectInstance.getEffect().value().getCategory().getTooltipFormatting()));
+			for (var effect : soupEffects.getEffects()) {
+				var instance = effect.getFirst();
+				MutableComponent effectText = new TranslatableComponent(instance.getDescriptionId());
+				if (instance.getDuration() > 20)
+					effectText = new TranslatableComponent("potion.withDuration", effectText, MobEffectUtil.formatDuration(instance, 1));
+				lines.add(effectText.withStyle(instance.getEffect().getCategory().getTooltipFormatting()));
 			}
 		}
 	}

@@ -32,11 +32,11 @@ public class VillageStructures
             Registry<StructureTemplatePool> templatePools = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
             Registry<StructureProcessorList> processorLists = server.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
 
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/plains/houses"), FarmersDelight.MODID + ":village/houses/plains_compost_pile", 5);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/snowy/houses"), FarmersDelight.MODID + ":village/houses/snowy_compost_pile", 3);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/savanna/houses"), FarmersDelight.MODID + ":village/houses/savanna_compost_pile", 4);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/desert/houses"), FarmersDelight.MODID + ":village/houses/desert_compost_pile", 3);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/taiga/houses"), FarmersDelight.MODID + ":village/houses/taiga_compost_pile", 4);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/plains/houses"), FarmersDelight.MOD_ID + ":village/houses/plains_compost_pile", 5);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/snowy/houses"), FarmersDelight.MOD_ID + ":village/houses/snowy_compost_pile", 3);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/savanna/houses"), FarmersDelight.MOD_ID + ":village/houses/savanna_compost_pile", 4);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/desert/houses"), FarmersDelight.MOD_ID + ":village/houses/desert_compost_pile", 3);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/taiga/houses"), FarmersDelight.MOD_ID + ":village/houses/taiga_compost_pile", 4);
         }
 
         if (Configuration.GENERATE_VILLAGE_FARM_FD_CROPS.get()) {

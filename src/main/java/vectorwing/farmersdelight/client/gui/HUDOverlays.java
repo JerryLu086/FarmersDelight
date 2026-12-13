@@ -1,7 +1,6 @@
 package vectorwing.farmersdelight.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -31,7 +30,7 @@ public class HUDOverlays
 {
 	public static int healthIconsOffset = 39;
 	public static int foodIconsOffset = 39;
-	private static final ResourceLocation MOD_ICONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "textures/gui/fd_icons.png");
+	private static final ResourceLocation MOD_ICONS_TEXTURE = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "textures/gui/fd_icons.png");
 
 	/**
 	 * Moved to GuiMixin.
@@ -66,7 +65,7 @@ public class HUDOverlays
 
 	public static class NourishmentOverlay extends BaseOverlay
 	{
-		public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "nourishment");
+		public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "nourishment");
 
 		// Refabricated
 		public static final NourishmentOverlay INSTANCE = new NourishmentOverlay();
@@ -96,7 +95,7 @@ public class HUDOverlays
 
 	public static class ComfortOverlay extends BaseOverlay
 	{
-		public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "comfort");
+		public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "comfort");
 
 		// Refabricated
 		public static final ComfortOverlay INSTANCE = new ComfortOverlay();

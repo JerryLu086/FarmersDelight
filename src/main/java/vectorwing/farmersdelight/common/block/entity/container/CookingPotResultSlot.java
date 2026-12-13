@@ -4,8 +4,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
-import vectorwing.farmersdelight.refabricated.inventory.ItemHandlerSlot;
-import vectorwing.farmersdelight.refabricated.inventory.ItemStackHandler;
+import vectorwing.farmersdelight.lib.inventory.ItemHandlerSlot;
+import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
 public class CookingPotResultSlot extends ItemHandlerSlot
 {

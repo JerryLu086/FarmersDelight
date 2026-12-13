@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.crafting.ingredient.ChanceResult;
 import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
-import vectorwing.farmersdelight.refabricated.inventory.RecipeWrapper;
+import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
 import java.util.ArrayList;
 import java.util.List;

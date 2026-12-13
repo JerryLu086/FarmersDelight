@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.common.tag;
 
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -9,7 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.refabricated.FDRefabricatedTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
 /**
  * References to tags under the Farmer's Delight namespace.
@@ -17,10 +18,9 @@ import vectorwing.farmersdelight.refabricated.FDRefabricatedTags;
  * <p>
  * For add-ons: I recommend copying these as local tag references in your code, as these are not actual registries. The tags below are subject to changes which may break add-ons referencing them.
  */
-public class ModTags
-{
-	public static class Blocks
-	{
+public class ModTags {
+
+	public static class Blocks {
 		// Blocks which cause Campfires to emit signal smoke when placed underneath them.
 		public static final TagKey<Block> CAMPFIRE_SIGNAL_SMOKE = modBlockTag("campfire_signal_smoke");
 
@@ -73,8 +73,7 @@ public class ModTags
 		public static final TagKey<Block> WILD_CROPS = modBlockTag("wild_crops");
 	}
 
-	public static class Items
-	{
+	public static class Items {
 		// Items which are compatible with the Backstabbing enchantment. Populated by #tools/knives.
 		public static final TagKey<Item> KNIFE_ENCHANTABLE = modItemTag("enchantable/knife");
 
@@ -121,8 +120,7 @@ public class ModTags
 		public static final TagKey<Item> WILD_CROPS = modItemTag("wild_crops");
 	}
 
-	public static class EntityTypes
-	{
+	public static class EntityTypes {
 		// Entities which should be able to eat Dog Food when tame. Defaults to tamed Wolves.
 		public static final TagKey<EntityType<?>> DOG_FOOD_USERS = modEntityTag("dog_food_users");
 
@@ -134,19 +132,19 @@ public class ModTags
 	}
 
 	private static TagKey<Item> modItemTag(String path) {
-		return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, path));
+		return TagKey.create(Registry.ITEM, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
 	}
 
 	private static TagKey<Block> modBlockTag(String path) {
-		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, path));
+		return TagKey.create(Registry.BLOCK, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
 	}
 
 	private static TagKey<EntityType<?>> modEntityTag(String path) {
-		return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, path));
+		return TagKey.create(Registry.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
 	}
 
 	private static TagKey<MobEffect> modEffectTag(String path) {
-		return TagKey.create(Registries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, path));
+		return TagKey.create(Registry.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
 	}
 
 	/**

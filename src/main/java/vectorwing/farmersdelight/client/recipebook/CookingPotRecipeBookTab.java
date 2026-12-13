@@ -8,8 +8,7 @@ import java.util.EnumSet;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
-public enum CookingPotRecipeBookTab implements StringRepresentable
-{
+public enum CookingPotRecipeBookTab implements StringRepresentable {
 	MEALS("meals"),
 	DRINKS("drinks"),
 	MISC("misc");

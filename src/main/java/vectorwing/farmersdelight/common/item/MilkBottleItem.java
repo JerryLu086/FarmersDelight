@@ -6,8 +6,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.common.tag.ModTags;
-import vectorwing.farmersdelight.refabricated.FDRefabricatedTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
 import java.util.ArrayList;
 import java.util.Iterator;

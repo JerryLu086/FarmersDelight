@@ -1,9 +1,7 @@
 package vectorwing.farmersdelight;
 
-import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import net.fabricmc.api.ModInitializer;
 import vectorwing.farmersdelight.common.CommonSetup;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
@@ -21,17 +19,21 @@ import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.network.ModNetworking;
 import vectorwing.farmersdelight.common.registry.*;
 import vectorwing.farmersdelight.common.world.VillageStructures;
-import vectorwing.farmersdelight.refabricated.CanItemPerformAbility;
-import vectorwing.farmersdelight.refabricated.CompostableHelper;
-import vectorwing.farmersdelight.refabricated.LootModificationEvents;
-import vectorwing.farmersdelight.refabricated.datamap.RefabricatedDataMapReloadListener;
+import vectorwing.farmersdelight.lib.CanItemPerformAbility;
+import vectorwing.farmersdelight.lib.CompostableHelper;
+import vectorwing.farmersdelight.lib.LootModificationEvents;
+import vectorwing.farmersdelight.lib.datamap.RefabricatedDataMapReloadListener;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class FarmersDelight implements ModInitializer {
-	public static final String MODID = "farmersdelight";
+
+	public static final String MOD_ID = "farmersdelight";
 	public static final Logger LOGGER = LogManager.getLogger();
 
 	public static ResourceLocation res(String name) {
-		return ResourceLocation.fromNamespaceAndPath(MODID, name);
+		return new ResourceLocation(MOD_ID, name);
 	}
 
 	@Override
@@ -60,8 +62,6 @@ public class FarmersDelight implements ModInitializer {
 		VillagerEvents.init();
 
 		RegistryAliases.addRegistryAliases();
-
-
 
 		CommonSetup.init();
 

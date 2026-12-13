@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
-import vectorwing.farmersdelight.refabricated.client.FDRecipeCategories;
+import vectorwing.farmersdelight.lib.client.FDRecipeCategories;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 
 import java.util.List;

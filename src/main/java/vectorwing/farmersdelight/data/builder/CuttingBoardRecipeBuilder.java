@@ -118,7 +118,7 @@ public class CuttingBoardRecipeBuilder implements RecipeBuilder
 	 * Shorthand for saving recipes in the FD namespace.
 	 */
 	public void saveToFD(RecipeOutput output) {
-		this.setNamespace(FarmersDelight.MODID).save(output);
+		this.setNamespace(FarmersDelight.MOD_ID).save(output);
 	}
 
 	public void save(RecipeOutput output) {

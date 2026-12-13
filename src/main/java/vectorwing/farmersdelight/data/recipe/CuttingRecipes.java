@@ -20,7 +20,7 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.utility.RecipeUtils;
 import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
-import vectorwing.farmersdelight.refabricated.ItemAbility;
+import vectorwing.farmersdelight.lib.ItemAbility;
 
 public class CuttingRecipes
 {
@@ -369,6 +369,6 @@ public class CuttingRecipes
 	}
 
 	private static ResourceLocation salvagingRecipe(String name) {
-		return ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "salvaging/" + name);
+		return ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "salvaging/" + name);
 	}
 }

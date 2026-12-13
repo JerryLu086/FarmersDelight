@@ -1,6 +1,7 @@
 package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
@@ -16,6 +17,8 @@ import vectorwing.farmersdelight.common.registry.ModParticleTypes;
 
 import java.util.function.Supplier;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class GleamingSaladBlock extends FeastBlock
 {
 	protected static final VoxelShape SHAPE = Shapes.or(
@@ -28,7 +31,7 @@ public class GleamingSaladBlock extends FeastBlock
 	}
 
 	public GleamingSaladBlock(Properties properties, String servingItem, boolean hasLeftovers) {
-		this(properties, ()-> BuiltInRegistries.ITEM.get(FarmersDelight.res(servingItem)), hasLeftovers);
+		this(properties, ()-> Registry.ITEM.get(FARMERS_DELIGHT.path(servingItem)), hasLeftovers);
 	}
 
 	@Override

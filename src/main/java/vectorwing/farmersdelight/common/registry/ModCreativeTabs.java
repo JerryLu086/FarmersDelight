@@ -8,10 +8,10 @@ import vectorwing.farmersdelight.FarmersDelight;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.refabricated.RegUtils.regTab;
+import static vectorwing.farmersdelight.lib.RegUtils.regTab;
 
 public class ModCreativeTabs {
-    public static final Supplier<CreativeModeTab> TAB_FARMERS_DELIGHT = regTab(FarmersDelight.MODID,
+    public static final Supplier<CreativeModeTab> TAB_FARMERS_DELIGHT = regTab(FarmersDelight.MOD_ID,
             () -> FabricItemGroup.builder()
                     .title(Component.translatable("itemGroup.farmersdelight"))
                     .icon(() -> new ItemStack(ModBlocks.STOVE.get()))

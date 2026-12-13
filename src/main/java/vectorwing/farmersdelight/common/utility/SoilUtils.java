@@ -6,8 +6,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.PitcherCropBlock;
 import net.minecraft.world.level.block.WaterlilyBlock;
-import vectorwing.farmersdelight.common.tag.ModTags;
-import vectorwing.farmersdelight.refabricated.FDRefabricatedTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
 public class SoilUtils {
     public static boolean isAbleToPlaceRichSoil(Block block) {
