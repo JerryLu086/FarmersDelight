@@ -36,7 +36,7 @@ sourceSets {
 }
 
 loom {
-    // accessWidenerPath = file("src/main/resources/${mod_id}.accesswidener")
+    accessWidenerPath = file("src/main/resources/${mod_id}.classtweaker")
 
     runs {
         client {

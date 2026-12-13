@@ -31,8 +31,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput>
-{
+public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	public static final int MAX_RESULTS = 4;
 
 	private final String group;
