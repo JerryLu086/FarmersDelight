@@ -34,13 +34,11 @@ public class BackstabbingEnchantment
 		return amount * multiplier;
 	}
 
-	public static class BackstabbingEvent
-	{
+	public static class BackstabbingEvent {
 		/*
 		 * Moved impl to LivingEntityMixin because PortingLib does not support
 		 * stacking values within their LivingHurtEvent equivalent.
 		 */
-		@SuppressWarnings("unused")
 		public static float onKnifeBackstab(LivingEntity entity, DamageSource source, float amount) {
 			Entity attacker = source.getEntity();
 			if (attacker instanceof LivingEntity living && isLookingBehindTarget(entity, source.getSourcePosition())) {

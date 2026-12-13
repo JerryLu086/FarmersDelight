@@ -1,6 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
-
-import com.google.common.collect.ImmutableList;
+package vectorwing.farmersdelight.common.mixin.enums;
 
 import net.minecraft.client.RecipeBookCategories;
 import net.minecraft.world.inventory.RecipeBookType;
@@ -23,7 +21,9 @@ public enum RecipeBookCategoriesMixin {
 	FD_COOKING_SEARCH(new ItemStack(Items.COMPASS)),
 	FD_COOKING_MEALS(new ItemStack(ModItems.VEGETABLE_NOODLES.get())),
 	FD_COOKING_DRINKS(new ItemStack(ModItems.APPLE_CIDER.get())),
-	FD_COOKING_MISC(new ItemStack(ModItems.DUMPLINGS.get()), new ItemStack(ModItems.TOMATO_SAUCE.get()));
+	FD_COOKING_MISC(new ItemStack(ModItems.DUMPLINGS.get()), new ItemStack(ModItems.TOMATO_SAUCE.get())),
+
+	;
 
 	@Shadow
 	RecipeBookCategoriesMixin(ItemStack... itemIcons) {}
