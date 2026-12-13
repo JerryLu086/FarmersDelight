@@ -12,6 +12,7 @@ import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -34,7 +35,7 @@ public class CuttingCategory implements DisplayCategory<CuttingDisplay> {
 
     @Override
     public Component getTitle() {
-        return Component.translatable("farmersdelight.jei.cutting");
+        return new TranslatableComponent("farmersdelight.jei.cutting");
     }
 
     @Override

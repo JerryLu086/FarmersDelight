@@ -11,6 +11,7 @@ import me.shedaniel.rei.api.common.util.EntryIngredients;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.FarmersDelight;
@@ -34,7 +35,7 @@ public class DecompositionCategory implements DisplayCategory<DecompositionDispl
 
     @Override
     public Component getTitle() {
-        return Component.translatable("farmersdelight.jei.decomposition");
+        return new TranslatableComponent("farmersdelight.jei.decomposition");
     }
 
     @Override
@@ -73,7 +74,7 @@ public class DecompositionCategory implements DisplayCategory<DecompositionDispl
     }
 
     private static MutableComponent translateKey(@NotNull String suffix) {
-        return Component.translatable(FarmersDelight.MOD_ID + ".jei.decomposition" + suffix);
+        return new TranslatableComponent(FarmersDelight.MOD_ID + ".jei.decomposition" + suffix);
     }
 
     @Override

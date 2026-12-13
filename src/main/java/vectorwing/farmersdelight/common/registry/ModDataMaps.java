@@ -8,8 +8,7 @@ import vectorwing.farmersdelight.common.datamap.MushroomColony;
 import vectorwing.farmersdelight.common.utility.RecipeUtils;
 import vectorwing.farmersdelight.lib.datamap.RefabricatedDataMapType;
 
-public class ModDataMaps
-{
+public class ModDataMaps {
 	public static final RefabricatedDataMapType<Block, MushroomColony> MUSHROOM_COLONIES = new RefabricatedDataMapType<>(
 		RecipeUtils.FDLocation("mushroom_colonies"), Registry.BLOCK_REGISTRY, MushroomColony.CODEC, MushroomColony.MUSHROOM_COLONY_CODEC, false);
 	public static final RefabricatedDataMapType<Item, CraftRemainderOverride> CRAFT_REMAINDER_OVERRIDES = new RefabricatedDataMapType<>(

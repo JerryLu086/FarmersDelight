@@ -11,8 +11,7 @@ import vectorwing.farmersdelight.common.registry.ModAdvancements;
 
 import java.util.Optional;
 
-public class CuttingBoardTrigger extends SimpleCriterionTrigger<CuttingBoardTrigger.TriggerInstance>
-{
+public class CuttingBoardTrigger extends SimpleCriterionTrigger<CuttingBoardTrigger.TriggerInstance> {
 	@Override
 	public Codec<TriggerInstance> codec() {
 		return CuttingBoardTrigger.TriggerInstance.CODEC;

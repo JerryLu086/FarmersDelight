@@ -30,9 +30,9 @@ public class RefabricatedDataMapReloadListener extends SimpleJsonResourceReloadL
 	@Override
 	protected void apply(Map<ResourceLocation, JsonElement> preparations, ResourceManager resourceManager, ProfilerFiller profiler) {
 		ModDataMaps.MUSHROOM_COLONIES.map.clear();
-		preparations.forEach((id, je) -> {
+		preparations.forEach((id, element) -> {
 			if (id.equals(ModDataMaps.MUSHROOM_COLONIES.id())) {
-				ModDataMaps.MUSHROOM_COLONIES.map.putAll(ModDataMaps.MUSHROOM_COLONIES.blockCodec().parse(JsonOps.INSTANCE, je).getOrThrow());
+				ModDataMaps.MUSHROOM_COLONIES.map.putAll(ModDataMaps.MUSHROOM_COLONIES.blockCodec().parse(JsonOps.INSTANCE, element).getOrThrow());
 			}
 		});
 	}

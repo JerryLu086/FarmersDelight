@@ -11,7 +11,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-
 public class InvWrapper extends FabricWrappedInventory {
     private final Container inv;
 
@@ -58,7 +57,7 @@ public class InvWrapper extends FabricWrappedInventory {
         ItemStack stackInSlot = inv.getItem(slot);
         if (!stackInSlot.isEmpty()) {
             if (stackInSlot.getCount() >= Math.min(stackInSlot.getMaxStackSize(), getSlotLimit(slot)) ||
-                    ItemStack.isSameItemSameComponents(stack, stackInSlot) ||
+                    ItemStack.isSameItemSameTags(stack, stackInSlot) ||
                     !inv.canPlaceItem(slot, stack))
                 return stack;
 

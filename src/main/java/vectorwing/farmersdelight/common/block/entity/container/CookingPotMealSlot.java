@@ -5,8 +5,7 @@ import net.minecraft.world.item.ItemStack;
 import vectorwing.farmersdelight.lib.inventory.ItemHandlerSlot;
 import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
-public class CookingPotMealSlot extends ItemHandlerSlot
-{
+public class CookingPotMealSlot extends ItemHandlerSlot {
 	public CookingPotMealSlot(ItemStackHandler inventoryIn, int index, int xPosition, int yPosition) {
 		super(inventoryIn, index, xPosition, yPosition);
 	}

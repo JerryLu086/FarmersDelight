@@ -12,6 +12,7 @@ import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -31,7 +32,7 @@ public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
 
     @Override
     public Component getTitle() {
-        return Component.translatable("farmersdelight.jei.cooking");
+        return new TranslatableComponent("farmersdelight.jei.cooking");
     }
 
     @Override
@@ -105,11 +106,11 @@ public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
         int cookTime = display.getCookTime();
         if (cookTime > 0) {
             int cookTimeSeconds = cookTime / 20;
-            tooltipStrings.add(Component.translatable("category.rei.campfire.time", cookTimeSeconds));
+            tooltipStrings.add(new TranslatableComponent("category.rei.campfire.time", cookTimeSeconds));
         }
         float experience = display.getExperience();
         if (experience > 0) {
-            tooltipStrings.add(Component.translatable("category.rei.cooking.xp", experience));
+            tooltipStrings.add(new TranslatableComponent("category.rei.cooking.xp", experience));
         }
 
         return tooltipStrings;

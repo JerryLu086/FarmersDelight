@@ -30,7 +30,7 @@ public class FlipSkilletPayload implements CustomPacketPayload {
 	public void handle(MinecraftServer server, ServerPlayer player) {
 		ItemStack stack = player.getUseItem();
 		if (stack.getItem() instanceof SkilletItem) {
-			stack.set(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get(), player.level().getGameTime());
+			stack.getOrCreateTag.(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get(), player.level().getGameTime());
 		}
 	}
 }
