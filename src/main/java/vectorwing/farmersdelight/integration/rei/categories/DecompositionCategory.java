@@ -23,8 +23,10 @@ import vectorwing.farmersdelight.integration.rei.display.DecompositionDisplay;
 import java.util.ArrayList;
 import java.util.List;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class DecompositionCategory implements DisplayCategory<DecompositionDisplay> {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "textures/gui/jei/decomposition.png");
+    private static final ResourceLocation BACKGROUND = FARMERS_DELIGHT.path("textures/gui/jei/decomposition.png");
     public static final int OUTPUT_GRID_X = 76;
     public static final int OUTPUT_GRID_Y = 10;
 

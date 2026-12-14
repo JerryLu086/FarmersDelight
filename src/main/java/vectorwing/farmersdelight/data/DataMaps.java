@@ -1,18 +1,24 @@
 package vectorwing.farmersdelight.data;
 
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.minecraft.commands.synchronization.ArgumentTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
+import net.minecraft.data.HashCache;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 
@@ -28,10 +34,11 @@ import vectorwing.farmersdelight.common.registry.ModDataMaps;
 
 /// There's something deeply funny about using Fabric's data generator for NeoForge data.
 public class DataMaps implements DataProvider {
-	private final FabricDataOutput output;
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+	private final FabricDataGenerator gen;
 
-	public DataMaps(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
-		this.output = output;
+	public DataMaps(FabricDataGenerator gen) {
+		this.gen = gen;
 	}
 
 	private static final List<Consumer<BiConsumer<String, JsonElement>>> SUBMITTERS = List.of(
@@ -43,7 +50,7 @@ public class DataMaps implements DataProvider {
 		var map = new HashMap<Holder<Block>, MushroomColony>();
 		map.put(Blocks.BROWN_MUSHROOM.builtInRegistryHolder(), new MushroomColony(ModBlocks.BROWN_MUSHROOM_COLONY.get()));
 		map.put(Blocks.RED_MUSHROOM.builtInRegistryHolder(), new MushroomColony(ModBlocks.RED_MUSHROOM_COLONY.get()));
-        consumer.accept("block/" + ModDataMaps.MUSHROOM_COLONIES.id().getPath(), ModDataMaps.MUSHROOM_COLONIES.blockCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow());
+        consumer.accept("block/" + ModDataMaps.MUSHROOM_COLONIES.id().getPath(), ModDataMaps.MUSHROOM_COLONIES.blockCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow(false, IllegalStateException::new));
 	}
 
 	private static void craftRemainderOverrides(BiConsumer<String, JsonElement> consumer) {
@@ -62,7 +69,7 @@ public class DataMaps implements DataProvider {
 		map.put(item(Items.SPLASH_POTION), new CraftRemainderOverride(Items.GLASS_BOTTLE));
 		map.put(item(Items.LINGERING_POTION), new CraftRemainderOverride(Items.GLASS_BOTTLE));
 		map.put(item(Items.EXPERIENCE_BOTTLE), new CraftRemainderOverride(Items.GLASS_BOTTLE));
-		consumer.accept("item/" + ModDataMaps.CRAFT_REMAINDER_OVERRIDES.id().getPath(), ModDataMaps.CRAFT_REMAINDER_OVERRIDES.itemCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow());
+		consumer.accept("item/" + ModDataMaps.CRAFT_REMAINDER_OVERRIDES.id().getPath(), ModDataMaps.CRAFT_REMAINDER_OVERRIDES.itemCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow(false, IllegalStateException::new));
 	}
 
 	private static Holder<Item> item(Item item) {
@@ -76,7 +83,7 @@ public class DataMaps implements DataProvider {
 	}
 
 	@Override
-	public CompletableFuture<?> run(CachedOutput cache) {
+	public void run(HashCache cache) {
 		final var elements = new HashMap<String, JsonElement>();
 
 		collect((name, elem) -> {
@@ -97,6 +104,9 @@ public class DataMaps implements DataProvider {
 				)
 				.toArray(CompletableFuture[]::new)
 		);
+
+		Path path = this.gen.getOutputFolder().resolve("reports/commands.json");
+		DataProvider.save(GSON, cache, ArgumentTypes.serializeNodeToJson(commandDispatcher, commandDispatcher.getRoot()), path);
 	}
 
 	@Override

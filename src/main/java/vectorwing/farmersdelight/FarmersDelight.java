@@ -1,6 +1,5 @@
 package vectorwing.farmersdelight;
 
-import net.minecraft.resources.ResourceLocation;
 import net.fabricmc.api.ModInitializer;
 import vectorwing.farmersdelight.common.CommonSetup;
 import vectorwing.farmersdelight.common.Configuration;

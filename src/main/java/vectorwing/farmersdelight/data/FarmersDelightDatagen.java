@@ -20,23 +20,22 @@ import vectorwing.farmersdelight.data.loot.FDChestLoot;
 
 import java.util.concurrent.CompletableFuture;
 
-public class DataGenerators implements DataGeneratorEntrypoint
-{
-	@Override
-	public void onInitializeDataGenerator(FabricDataGenerator generator) {
-		FabricDataGenerator.Pack pack = generator.createPack();
+public class FarmersDelightDatagen implements DataGeneratorEntrypoint {
 
-		pack.addProvider(DynamicRegistryProvider::new);
+	@Override
+	public void onInitializeDataGenerator(FabricDataGenerator gen) {
+
+		gen.addProvider(DynamicRegistryProvider::new);
 		BlockTags blockTags = pack.addProvider(BlockTags::new);
-		pack.addProvider((output, registriesFuture) -> new ItemTags(output, registriesFuture, blockTags));
-		pack.addProvider(EntityTags::new);
-		pack.addProvider(DamageTypeTags::new);
-		pack.addProvider(EnchantmentTags::new);
-		pack.addProvider(Recipes::new);
-		pack.addProvider(FDAdvancementGenerator::new);
-		pack.addProvider(FDBlockLoot::new);
-		pack.addProvider(DataMaps::new);
-		pack.addProvider(FDChestLoot::new);
+		gen.addProvider((output, registriesFuture) -> new ItemTagsGen(output, registriesFuture, blockTags));
+		gen.addProvider(EntityTags::new);
+		gen.addProvider(DamageTypeTags::new);
+		gen.addProvider(EnchantmentTags::new);
+		gen.addProvider(Recipes::new);
+		gen.addProvider(FDAdvancementGenerator::new);
+		gen.addProvider(FDBlockLoot::new);
+		gen.addProvider(DataMaps::new);
+		gen.addProvider(FDChestLoot::new);
 //		pack.addProvider((output, registriesFuture) -> new StructureUpdater(output, "structures/village/houses", FarmersDelight.MODID));
 	}
 

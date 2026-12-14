@@ -12,15 +12,19 @@ import net.minecraft.world.level.block.FarmBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+// TODO: Tags in newer versions? If so, backport.
 /**
  * Thanks to MehVahdJukaar for the mixin implementation!
  */
 @Mixin(SecondaryPoiSensor.class)
-public class VillagersTargetRichSoilMixin
-{
-	@WrapOperation(method = "doTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/Villager;)V",
-			at = @At(value = "INVOKE", target = "Lcom/google/common/collect/ImmutableSet;contains(Ljava/lang/Object;)Z"))
-	public boolean detectModdedFarmland(ImmutableSet<Block> instance, Object o, Operation<Boolean> original, @Local(argsOnly = true) Villager villager) {
+public abstract class SecondaryPoiSensorMixin {
+	@WrapOperation(
+		method = "doTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/Villager;)V",
+		at = @At(
+			value = "INVOKE",
+			target = "Lcom/google/common/collect/ImmutableSet;contains(Ljava/lang/Object;)Z"))
+	public boolean detectModdedFarmland(ImmutableSet<Block> instance, Object o, Operation<Boolean> original,
+										@Local(argsOnly = true) Villager villager) {
 		if (villager.getVillagerData().getProfession() == VillagerProfession.FARMER) {
 			return original.call(instance, o) || o instanceof FarmBlock;
 		} else {

@@ -1,8 +1,10 @@
 package vectorwing.farmersdelight.integration.rei.categories;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.Renderer;
+import me.shedaniel.rei.api.client.gui.widgets.Arrow;
 import me.shedaniel.rei.api.client.gui.widgets.Slot;
 import me.shedaniel.rei.api.client.gui.widgets.Widget;
 import me.shedaniel.rei.api.client.gui.widgets.Widgets;
@@ -11,6 +13,7 @@ import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -22,8 +25,10 @@ import vectorwing.farmersdelight.integration.rei.display.CookingPotDisplay;
 import java.util.ArrayList;
 import java.util.List;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "textures/gui/cooking_pot.png");
+    private static final ResourceLocation BACKGROUND = FARMERS_DELIGHT.path("textures/gui/cooking_pot.png");
 
     @Override
     public CategoryIdentifier<? extends CookingPotDisplay> getCategoryIdentifier() {
@@ -83,12 +88,16 @@ public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
 
         widgets.add(Widgets.createSlot(new Point(startPoint.x + 95, startPoint.y + 39)).entries(resultStack.get(0)));
 
+		// FIXME: This does not look right enough to me.
         // Arrow
         int startTime = Minecraft.getInstance().player.tickCount;
-        widgets.add(Widgets.createDrawableWidget((graphics, mouseX, mouseY, delta) -> {
+        widgets.add(Widgets.createDrawableWidget((graphics, matrices, mouseX, mouseY, delta) -> {
+			RenderSystem.setShader(GameRenderer::getPositionTexShader);
+			RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+			RenderSystem.setShaderTexture(0, BACKGROUND);
             int ticksPassed = (Minecraft.getInstance().player.tickCount - startTime) % 200;
             int arrowAnimationWidth = Math.floorDiv(ticksPassed * (24 + 1), 200);
-            graphics.blit(BACKGROUND, startPoint.x + 60, startPoint.y + 9,176, 15, arrowAnimationWidth, 17);
+            graphics.blit(matrices, startPoint.x + 60, startPoint.y + 9, 176, 15, arrowAnimationWidth, 17);
         }));
         // Heat Indicator
         widgets.add(Widgets.createTexturedWidget(BACKGROUND, startPoint.x + 18, startPoint.y + 39,176, 0, 17, 15));

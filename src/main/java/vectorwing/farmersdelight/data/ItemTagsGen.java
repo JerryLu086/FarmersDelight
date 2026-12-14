@@ -1,7 +1,9 @@
 package vectorwing.farmersdelight.data;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider.ItemTagProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
@@ -10,24 +12,25 @@ import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import org.jetbrains.annotations.NotNull;
+
+import org.jetbrains.annotations.Nullable;
+
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.tag.CompatibilityTags;
 import vectorwing.farmersdelight.common.tag.ConventionalTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
-public class ItemTags extends FabricTagProvider.ItemTagProvider
-{
-	public ItemTags(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> provider, FabricTagProvider.BlockTagProvider blockTagProvider) {
-		super(output, provider, blockTagProvider);
+public class ItemTagsGen extends ItemTagProvider {
+
+	public ItemTagsGen(FabricDataGenerator dataGenerator, @Nullable BlockTagProvider blockTagProvider) {
+		super(dataGenerator, blockTagProvider);
 	}
 
 	@Override
-	protected void addTags(HolderLookup.@NotNull Provider provider) {
+	protected void generateTags() {
 		copy(ModTags.Blocks.WILD_CROPS, ModTags.Items.WILD_CROPS);
 		copy(BlockTags.SMALL_FLOWERS, net.minecraft.tags.ItemTags.SMALL_FLOWERS);
 
@@ -39,11 +42,9 @@ public class ItemTags extends FabricTagProvider.ItemTagProvider
 	}
 
 	private void registerMinecraftTags() {
-		tag(net.minecraft.tags.ItemTags.BREAKS_DECORATED_POTS).addTag(ModTags.Items.KNIVES);
 		tagBuilder(net.minecraft.tags.ItemTags.TALL_FLOWERS).add(ModItems.WILD_RICE.get());
         tagBuilder(net.minecraft.tags.ItemTags.PIGLIN_LOVED).add(ModItems.GOLDEN_KNIFE.get());
 		tag(net.minecraft.tags.ItemTags.SIGNS).addTag(ModTags.Items.CANVAS_SIGNS);
-		tag(net.minecraft.tags.ItemTags.HANGING_SIGNS).addTag(ModTags.Items.HANGING_CANVAS_SIGNS);
         tagBuilder(net.minecraft.tags.ItemTags.VILLAGER_PLANTABLE_SEEDS)
 			.add(ModItems.CABBAGE_SEEDS.get())
 			.add(ModItems.TOMATO_SEEDS.get())
@@ -87,7 +88,6 @@ public class ItemTags extends FabricTagProvider.ItemTagProvider
 		tagBuilder(net.minecraft.tags.ItemTags.HORSE_TEMPT_ITEMS)
 			.add(ModItems.HORSE_FEED.get());
 	}
-
 
 	private void registerModTags() {
 		tagBuilder(ModTags.Items.SNACKS).add(

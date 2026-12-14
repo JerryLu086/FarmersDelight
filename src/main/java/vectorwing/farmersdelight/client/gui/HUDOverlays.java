@@ -17,7 +17,6 @@ import java.util.Random;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
 
-
 /**
  * Credits to squeek502 (AppleSkin) for the implementation reference!
  * <a href="https://www.curseforge.com/minecraft/mc-mods/appleskin">...</a>

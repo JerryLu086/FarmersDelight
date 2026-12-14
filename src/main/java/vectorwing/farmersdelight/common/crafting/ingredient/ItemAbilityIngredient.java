@@ -50,7 +50,7 @@ public class ItemAbilityIngredient implements CustomIngredient
 
 	@Override
 	public boolean test(@Nullable ItemStack stack) {
-		return stack != null &&  itemAbility.canPerformAction(stack);
+		return stack != null && itemAbility.canPerformAction(stack);
 	}
 
 	public ItemAbility getItemAbility() {

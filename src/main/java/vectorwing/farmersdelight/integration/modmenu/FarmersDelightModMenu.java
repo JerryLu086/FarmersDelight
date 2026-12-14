@@ -8,7 +8,7 @@ import vectorwing.farmersdelight.lib.mlconfigs.fabric.FabricConfigListScreen;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 
-public class ModMenuCompat implements ModMenuApi {
+public class FarmersDelightModMenu implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
         return parent -> new FabricConfigListScreen(FarmersDelight.MOD_ID, ModItems.STOVE.get().getDefaultInstance(),

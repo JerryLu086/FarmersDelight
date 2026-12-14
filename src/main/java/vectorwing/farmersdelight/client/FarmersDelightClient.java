@@ -8,14 +8,28 @@ import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectUtil;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import vectorwing.farmersdelight.client.event.ClientSetupEvents;
 import vectorwing.farmersdelight.client.event.TooltipEvents;
 import vectorwing.farmersdelight.client.gui.CookingPotScreen;
+import vectorwing.farmersdelight.client.gui.CookingPotTooltip;
 import vectorwing.farmersdelight.client.gui.HUDOverlays;
 import vectorwing.farmersdelight.client.renderer.SkilletItemRenderer;
+import vectorwing.farmersdelight.common.Configuration;
+import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 import vectorwing.farmersdelight.common.network.ModNetworking;
@@ -24,13 +38,16 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModMenuTypes;
+import vectorwing.farmersdelight.common.utility.TextUtils;
+
+import java.util.List;
 
 public class FarmersDelightClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ItemTooltipCallback.EVENT.register(TooltipEvents::addTooltipToVanillaSoups);
-        TooltipComponentCallback.EVENT.register(ClientSetupEvents::registerCustomTooltipRenderers);
+        ItemTooltipCallback.EVENT.register(FarmersDelightClient::addTooltipToVanillaSoups);
+        TooltipComponentCallback.EVENT.register(FarmersDelightClient::registerCustomTooltipRenderers);
         ClientSetupEvents.onRegisterRenderers();
         ClientSetupEvents.registerParticles();
 
@@ -64,4 +81,35 @@ public class FarmersDelightClient implements ClientModInitializer {
                 ModBlocks.CANVAS_RUG.get(), ModBlocks.COOKING_POT.get(), ModBlocks.SAFETY_NET.get(),
 				ModBlocks.GLEAMING_SALAD_BLOCK.get(), ModBlocks.ROPE_FENCE.get(), ModBlocks.ROPE_FENCE_GATE.get());
     }
+
+	public static void addTooltipToVanillaSoups(ItemStack stack, TooltipFlag context, List<Component> lines) {
+		Item food = stack.getItem();
+
+		if (food.equals(Items.PUMPKIN_PIE)) {
+			lines.add(Configuration.ENABLE_PUMPKIN_PIE_SNEAK_TO_PLACE.get() ? TextUtils.PLACEABLE_SNEAKING : TextUtils.PLACEABLE);
+		}
+
+		if (!Configuration.ENABLE_VANILLA_SOUP_EXTRA_EFFECTS.get() || !Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
+			return;
+		}
+
+		FoodProperties soupEffects = FoodValues.VANILLA_SOUP_EFFECTS.get(food);
+
+		if (soupEffects != null) {
+			for (var effect : soupEffects.getEffects()) {
+				var instance = effect.getFirst();
+				MutableComponent effectText = new TranslatableComponent(instance.getDescriptionId());
+				if (instance.getDuration() > 20)
+					effectText = new TranslatableComponent("potion.withDuration", effectText, MobEffectUtil.formatDuration(instance, 1));
+				lines.add(effectText.withStyle(instance.getEffect().getCategory().getTooltipFormatting()));
+			}
+		}
+	}
+
+	public static ClientTooltipComponent registerCustomTooltipRenderers(TooltipComponent data) {
+		if (CookingPotTooltip.CookingPotTooltipComponent.class.isAssignableFrom(data.getClass())) {
+			return new CookingPotTooltip((CookingPotTooltip.CookingPotTooltipComponent) data);
+		}
+		return null;
+	}
 }

@@ -1,6 +1,13 @@
 package vectorwing.farmersdelight.integration.rei.categories;
 
-import it.unimi.dsi.fastutil.Pair;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.resources.ResourceLocation;
+import vectorwing.farmersdelight.common.registry.ModBlocks;
+import vectorwing.farmersdelight.common.utility.TextUtils;
+import vectorwing.farmersdelight.integration.rei.REICategoryIdentifiers;
+import vectorwing.farmersdelight.integration.rei.display.CuttingDisplay;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.gui.Renderer;
@@ -10,21 +17,15 @@ import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.resources.ResourceLocation;
-import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.utility.TextUtils;
-import vectorwing.farmersdelight.integration.rei.REICategoryIdentifiers;
-import vectorwing.farmersdelight.integration.rei.display.CuttingDisplay;
 
+import it.unimi.dsi.fastutil.Pair;
 import java.util.ArrayList;
 import java.util.List;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class CuttingCategory implements DisplayCategory<CuttingDisplay> {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "textures/gui/jei/cutting_board.png");
+    private static final ResourceLocation BACKGROUND = FARMERS_DELIGHT.path("textures/gui/jei/cutting_board.png");
     public static final int OUTPUT_GRID_X = 76;
     public static final int OUTPUT_GRID_Y = 10;
 

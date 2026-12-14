@@ -32,7 +32,11 @@ public class RefabricatedDataMapReloadListener extends SimpleJsonResourceReloadL
 		ModDataMaps.MUSHROOM_COLONIES.map.clear();
 		preparations.forEach((id, element) -> {
 			if (id.equals(ModDataMaps.MUSHROOM_COLONIES.id())) {
-				ModDataMaps.MUSHROOM_COLONIES.map.putAll(ModDataMaps.MUSHROOM_COLONIES.blockCodec().parse(JsonOps.INSTANCE, element).getOrThrow());
+				ModDataMaps.MUSHROOM_COLONIES.map.putAll(
+					ModDataMaps.MUSHROOM_COLONIES
+						.blockCodec()
+						.parse(JsonOps.INSTANCE, element)
+						.getOrThrow(false, IllegalStateException::new));
 			}
 		});
 	}

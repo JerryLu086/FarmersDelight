@@ -13,12 +13,8 @@ import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 @Mixin(Item.class)
-public class PlacePumpkinPieMixin
-{
-	@Inject(
-			method = "useOn",
-			at = @At("TAIL"),
-			cancellable = true)
+public abstract class PlacePumpkinPieMixin {
+	@Inject(method = "useOn", at = @At("TAIL"), cancellable = true)
 	private void usePumpkinPie(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
 		if (!context.getItemInHand().is(Items.PUMPKIN_PIE))
 			return;

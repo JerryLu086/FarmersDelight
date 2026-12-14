@@ -1,24 +1,14 @@
 package vectorwing.farmersdelight.integration.rei;
 
-import me.shedaniel.math.Rectangle;
-import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
-import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
-import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
-import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
-import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
-import me.shedaniel.rei.api.client.registry.transfer.simple.SimpleTransferHandler;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
-import me.shedaniel.rei.api.common.util.EntryStacks;
-import me.shedaniel.rei.plugin.common.displays.DefaultInformationDisplay;
-import me.shedaniel.rei.plugin.common.displays.crafting.DefaultShapelessDisplay;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.*;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import vectorwing.farmersdelight.client.gui.CookingPotScreen;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
@@ -32,11 +22,24 @@ import vectorwing.farmersdelight.integration.rei.categories.DecompositionCategor
 import vectorwing.farmersdelight.integration.rei.display.CookingPotDisplay;
 import vectorwing.farmersdelight.integration.rei.display.CuttingDisplay;
 import vectorwing.farmersdelight.integration.rei.display.DecompositionDisplay;
+import me.shedaniel.math.Rectangle;
+import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
+import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
+import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
+import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
+import me.shedaniel.rei.api.client.registry.transfer.TransferHandlerRegistry;
+import me.shedaniel.rei.api.client.registry.transfer.simple.SimpleTransferHandler;
+import me.shedaniel.rei.api.common.util.EntryIngredients;
+import me.shedaniel.rei.api.common.util.EntryStacks;
+import me.shedaniel.rei.plugin.common.displays.DefaultInformationDisplay;
+import me.shedaniel.rei.plugin.common.displays.crafting.DefaultShapelessDisplay;
 
 import java.util.List;
 import java.util.Optional;
 
-public class ClientREIPlugin implements REIClientPlugin {
+import static vectorwing.farmersdelight.lib.Mods.*;
+
+public class FarmersDelightREIClientPlugin implements REIClientPlugin {
 
     @Override
     public void registerDisplays(DisplayRegistry registry) {
@@ -44,7 +47,7 @@ public class ClientREIPlugin implements REIClientPlugin {
         registry.registerRecipeFiller(CuttingBoardRecipe.class, ModRecipeTypes.CUTTING.get(), CuttingDisplay::new);
         registry.add(new DecompositionDisplay());
 
-        RecipeHolder<ShapelessRecipe> recipeHolder = getSpecialWheatDoughRecipe(registry.getRecipeManager());
+		ShapelessRecipe recipeHolder = getSpecialWheatDoughRecipe(registry.getRecipeManager());
         if (recipeHolder != null) {
             registry.add(new DefaultShapelessDisplay(recipeHolder));
         }
@@ -85,20 +88,20 @@ public class ClientREIPlugin implements REIClientPlugin {
         registry.register(SimpleTransferHandler.create(CookingPotMenu.class, REICategoryIdentifiers.COOKING, new SimpleTransferHandler.IntRange(0, 6)));
     }
 
-    public RecipeHolder<ShapelessRecipe> getSpecialWheatDoughRecipe(RecipeManager recipeManager) {
-        Optional<RecipeHolder<?>> specialRecipe = recipeManager.byKey(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "wheat_dough_from_water"));
+    public ShapelessRecipe getSpecialWheatDoughRecipe(RecipeManager recipeManager) {
+        Optional<? extends Recipe<?>> specialRecipe = recipeManager.byKey(FARMERS_DELIGHT.path("wheat_dough_from_water"));
 
         return specialRecipe.map((recipe) -> {
             NonNullList<Ingredient> inputs = NonNullList.of(
-                    Ingredient.EMPTY,
-                    Ingredient.of(Items.WHEAT),
-                    Ingredient.of(Items.WATER_BUCKET)
+				Ingredient.EMPTY,
+				Ingredient.of(Items.WHEAT),
+				Ingredient.of(Items.WATER_BUCKET)
             );
             ItemStack output = new ItemStack(ModItems.WHEAT_DOUGH.get());
 
-            ResourceLocation id = recipe.id();
-            ShapelessRecipe newRecipe = new ShapelessRecipe("fd_dough", CraftingBookCategory.MISC, output, inputs);
-            return new RecipeHolder<>(id, newRecipe);
+            ResourceLocation id = recipe.getId();
+            ShapelessRecipe newRecipe = new ShapelessRecipe(id, "fd_dough", output, inputs);
+            return newRecipe;
         }).orElse(null);
     }
 }

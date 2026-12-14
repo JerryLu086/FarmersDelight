@@ -1,15 +1,14 @@
 package vectorwing.farmersdelight.integration.rei.display;
 
+import me.shedaniel.rei.api.common.util.EntryIngredients;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
+import vectorwing.farmersdelight.integration.rei.REICategoryIdentifiers;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.entry.EntryStack;
-import me.shedaniel.rei.api.common.util.EntryIngredients;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
-import vectorwing.farmersdelight.integration.rei.REICategoryIdentifiers;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +18,13 @@ public class CookingPotDisplay extends BasicDisplay {
     private int cookTime;
     private float experience;
 
-    public CookingPotDisplay(RecipeHolder<CookingPotRecipe> recipe) {
-        this(EntryIngredients.ofIngredients(recipe.value().getIngredients()), List.of(EntryIngredients.of(recipe.value().getResultItem(registryAccess()))), Optional.of(recipe.id()), EntryIngredients.of(recipe.value().getOutputContainer()), recipe.value().getCookTime(), recipe.value().getExperience());
+    public CookingPotDisplay(CookingPotRecipe recipe) {
+        this(EntryIngredients.ofIngredients(recipe.getIngredients()),
+			List.of(EntryIngredients.of(recipe.getResultItem())),
+			Optional.of(recipe.getId()),
+			EntryIngredients.of(recipe.getOutputContainer()),
+			recipe.getCookTime(),
+			recipe.getExperience());
     }
 
     public CookingPotDisplay(List<EntryIngredient> inputs, List<EntryIngredient> outputs, Optional<ResourceLocation> location, CompoundTag tag) {

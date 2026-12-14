@@ -200,30 +200,48 @@ configurations.all {
     }
 }
 
-processResources {
+tasks.register("generateModJson", net.fabricmc.loom.task.FabricModJsonV1Task) {
+    outputFile = file("src/main/resources/fabric.mod.json")
 
-    // Stolen from NeoForge ModDevGradle
-    var replaceProperties = [
-            mc_version         : mc_version,
-            java_version       : java_version,
-            loader_version     : loader_version,
-            fabric_api_version : fabric_api_version,
-            mod_id             : mod_id,
-            mod_name           : mod_name,
-            mod_version        : mod_version,
-            mod_authors        : mod_authors,
-            mod_credits        : mod_credits,
-            mod_license        : mod_license,
-            mod_group          : mod_group,
-            mod_main_class     : mod_main_class,
-            mod_description    : mod_description,
-            mod_homepage       : mod_homepage,
-            mod_sources        : mod_sources,
-    ]
+    json {
+        modId = "${mod_id}"
+        version = "${mod_version}"
+        mod_name = "${mod_name}"
+        description = "${mod_description}"
 
-    inputs.properties replaceProperties
-    filesMatching([ "fabric.mod.json", ]) {
-        expand replaceProperties
+        providers.gradleProperty('mod_authors')
+                .map { it.split(',').collect { s -> s.trim() } }
+                .get().each { author(it) }
+
+        providers.gradleProperty('mod_credits')
+                .map { it.split(',').collect { s -> s.trim() } }
+                .get().each { contributor(it) }
+
+        contactInformation = [
+                homepage: project.findProperty('mod_homepage')?.toString(),
+                sources: project.findProperty('mod_sources')?.toString(),
+                issues: project.findProperty('mod_sources')?.toString() + "/issues",
+        ]
+
+        licenses = [ project.findProperty('mod_license')?.toString(), ]
+        icon "assets/${mod_id}/icon.png"
+        environment = "*"
+
+        // Hmm you know I feel like this might be a bit too over, but hey, at least it looks good in the Gradle ;) (or does it actually not?)
+        entrypoint('main', "${mod_group}.${mod_main_class}")
+        entrypoint('client', "${mod_group}.${mod_main_class}Client")
+        entrypoint('server', "${mod_group}.${mod_main_class}Server")
+        entrypoint('fabric-datagen', "${mod_group}.data.${mod_main_class}Datagen")
+        entrypoint('rei_client', "${mod_group}.integration.rei.${mod_main_class}REIClientPlugin")
+        entrypoint('rei_server', "${mod_group}.integration.rei.${mod_main_class}REIServerPlugin")
+        entrypoint('modmenu', "${mod_group}.integration.modmenu.${mod_main_class}ModMenu")
+
+        mixin("${mod_id}.mixins.json")
+        accessWidener = "${mod_id}.classtweaker"
+
+        depends('minecraft', "~${mc_version}-")
+        depends('fabricloader', ">=${loader_version}")
+        depends('fabric-api', ">=${fabric_api_version}")
     }
 }
 
