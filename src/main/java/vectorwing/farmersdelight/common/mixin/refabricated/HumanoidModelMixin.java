@@ -10,8 +10,7 @@ import vectorwing.farmersdelight.client.extension.pose.ModArmPoses;
 
 // TODO: Handle differently if the Skillet changes get merged.
 @Mixin(HumanoidModel.class)
-public class HumanoidModelMixin {
-
+public abstract class HumanoidModelMixin {
 	@Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getUsedItemHand()Lnet/minecraft/world/InteractionHand;"))
     private <T extends LivingEntity> void fd$setupSkilletThirdPersonAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
 		HumanoidModel<?> model = (HumanoidModel<?>) (Object) this;

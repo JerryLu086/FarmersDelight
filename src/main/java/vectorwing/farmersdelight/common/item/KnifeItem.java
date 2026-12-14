@@ -36,8 +36,7 @@ import vectorwing.farmersdelight.lib.ItemAbility;
 
 import java.util.Set;
 
-public class KnifeItem extends DiggerItem
-{
+public class KnifeItem extends DiggerItem {
 	/**
 	 * This action is used on cutting recipes which need a knife.
 	 */
@@ -79,8 +78,7 @@ public class KnifeItem extends DiggerItem
         return super.canBeEnchantedWith(stack, enchantment, context);
     }
 
-    public static class KnifeEvents
-    {
+    public static class KnifeEvents {
         public static double onKnifeKnockback(double strength, LivingEntity entity) {
             LivingEntity attacker = entity.getKillCredit();
             ItemStack toolStack = attacker != null ? attacker.getItemInHand(InteractionHand.MAIN_HAND) : ItemStack.EMPTY;

@@ -1,9 +1,7 @@
 package vectorwing.farmersdelight.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.item.ItemStack;
@@ -17,15 +15,15 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import vectorwing.farmersdelight.common.registry.ModItems;
+import jerrylu086.backporting_lib.tags.LibraryBlockTags;
+
+import java.util.Random;
 
 /**
  * A bush which grows, representing the earlier stage of another plant.
  * Once mature, a budding bush can "grow past" it, and turn into something different.
  */
-@SuppressWarnings("deprecation")
-public class BuddingBushBlock extends BushBlock
-{
-	public static final MapCodec<BuddingBushBlock> CODEC = simpleCodec(BuddingBushBlock::new);
+public class BuddingBushBlock extends BushBlock {
 
 	public static final int MAX_AGE = 3;
 	public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 4);
@@ -41,18 +39,13 @@ public class BuddingBushBlock extends BushBlock
 	}
 
 	@Override
-	protected MapCodec<? extends BushBlock> codec() {
-		return CODEC;
-	}
-
-	@Override
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return SHAPE_BY_AGE[state.getValue(getAgeProperty())];
 	}
 
 	@Override
-	protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.getBlock() instanceof FarmBlock;
+	public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+		return state.is(LibraryBlockTags.SUPPORTS_CROPS);
 	}
 
 	public IntegerProperty getAgeProperty() {
@@ -81,7 +74,7 @@ public class BuddingBushBlock extends BushBlock
 	}
 
 	@Override
-	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
         if (!level.hasChunksAt(pos.offset(-1, -1 , -1), pos.offset(1, 1, 1))) return;
 		if (level.getRawBrightness(pos, 0) >= 9) {
 			int age = getAge(state);
@@ -105,8 +98,7 @@ public class BuddingBushBlock extends BushBlock
 		return false;
 	}
 
-	public void growPastMaxAge(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-	}
+	public void growPastMaxAge(BlockState state, ServerLevel level, BlockPos pos, Random random) {}
 
     protected static float getGrowthSpeed(BlockState state, BlockGetter level, BlockPos pos) {
         float speed = 1.0F;
@@ -150,14 +142,6 @@ public class BuddingBushBlock extends BushBlock
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-		/*
-		TriState soilDecision = level.getBlockState(pos.below()).canSustainPlant(level, pos.below(), Direction.UP, state);
-		if (!soilDecision.isDefault()) {
-			return soilDecision.isTrue();
-		} else {
-			return hasSufficientLight(level, pos) && super.canSurvive(state, level, pos);
-		}*/
-        //not sure about this. forge code above
         return hasSufficientLight(level, pos) && super.canSurvive(state, level, pos);
     }
 
@@ -179,7 +163,7 @@ public class BuddingBushBlock extends BushBlock
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+	public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
 		return new ItemStack(getBaseSeedId());
 	}
 

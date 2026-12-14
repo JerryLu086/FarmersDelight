@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
+// TODO: Apply the tag (already exists lol).
 @Mixin(BlockRenderDispatcher.class)
-public abstract class HideBlockBreakProgressMixin
-{
-	@Inject(method = "renderBreakingTexture", at = @At("HEAD"), cancellable = true)
-	private void hideBlockDamage(BlockState state, BlockPos pos, BlockAndTintGetter level, PoseStack poseStack, VertexConsumer consumer, CallbackInfo ci) {
-		if (state.getBlock() == ModBlocks.CANVAS_RUG.get()) {
-			ci.cancel();
-		}
-	}
+public abstract class HideBlockBreakProgressMixin {
+	// @Inject(method = "renderBreakingTexture", at = @At("HEAD"), cancellable = true)
+	// private void hideBlockDamage(BlockState state, BlockPos pos, BlockAndTintGetter level, PoseStack poseStack, VertexConsumer consumer, CallbackInfo ci) {
+	// 	if (state.getBlock() == ModBlocks.CANVAS_RUG.get()) {
+	// 		ci.cancel();
+	// 	}
+	// }
 }

@@ -253,8 +253,9 @@ tasks.withType(JavaCompile).configureEach {
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.toVersion(java_version.toInteger())
-    targetCompatibility = JavaVersion.toVersion(java_version.toInteger())
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 // Configure the maven publication

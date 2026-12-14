@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
@@ -14,9 +14,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
-@SuppressWarnings("deprecation")
-public class OrganicCompostBlock extends Block
-{
+public class OrganicCompostBlock extends Block {
 	public static IntegerProperty COMPOSTING = IntegerProperty.create("composting", 0, 7);
 
 	public OrganicCompostBlock(Properties properties) {
@@ -40,8 +38,7 @@ public class OrganicCompostBlock extends Block
 	}
 
 	@Override
-	@SuppressWarnings("deprecation")
-	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
 		if (level.isClientSide) return;
 
 		float chance = 0F;
@@ -84,7 +81,7 @@ public class OrganicCompostBlock extends Block
 	}
 
 	@Override
-	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+	public void animateTick(BlockState state, Level level, BlockPos pos, Random random) {
 		super.animateTick(state, level, pos, random);
 		if (random.nextInt(10) == 0) {
 			level.addParticle(ParticleTypes.MYCELIUM, (double) pos.getX() + (double) random.nextFloat(), (double) pos.getY() + 1.1D, (double) pos.getZ() + (double) random.nextFloat(), 0.0D, 0.0D, 0.0D);

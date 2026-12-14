@@ -6,8 +6,7 @@ import vectorwing.farmersdelight.common.Configuration;
 
 ;
 
-public interface CanvasSign
-{
+public interface CanvasSign {
 	/**
 	 * Returns this sign's background dye color. If null, the sign is uncolored (beige).
 	 */

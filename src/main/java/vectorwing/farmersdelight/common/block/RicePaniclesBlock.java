@@ -16,8 +16,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
-public class RicePaniclesBlock extends CropBlock
-{
+public class RicePaniclesBlock extends CropBlock {
 	public static final IntegerProperty RICE_AGE = BlockStateProperties.AGE_3;
 	private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
 			Block.box(3.0D, 0.0D, 3.0D, 13.0D, 8.0D, 13.0D),

@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin.vegetations;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
@@ -12,8 +12,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
+// FIXME: Redundant after having vanilla tag changes.
 @Mixin(CactusBlock.class)
-public class CactusBlockMixin {
+public abstract class CactusBlockMixin {
 
     @ModifyExpressionValue(method = "canSurvive", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))
     private boolean fd$allowPlantsOnPitcherCrops(boolean original, BlockState state, LevelReader level, BlockPos pos) {

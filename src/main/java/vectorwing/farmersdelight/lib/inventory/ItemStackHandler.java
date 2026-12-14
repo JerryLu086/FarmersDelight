@@ -7,12 +7,11 @@
  */
 package vectorwing.farmersdelight.lib.inventory;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.world.item.Item;
 import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemStackHandler extends FabricWrappedInventory {
@@ -98,10 +97,10 @@ public class ItemStackHandler extends FabricWrappedInventory {
         }
 
         if (!simulate) {
-            stacks.set(slot, existing.copyWithCount(existing.getCount() - toExtract));
+            stacks.set(slot, existing.copyStackWithNewSize(existing.getCount() - toExtract));
             onContentsChanged(slot);
         }
-        return existing.copyWithCount(toExtract);
+        return existing.copyStackWithNewSize(toExtract);
     }
 
     @Override
@@ -110,14 +109,14 @@ public class ItemStackHandler extends FabricWrappedInventory {
         onContentsChanged(slot);
     }
 
-    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+    public CompoundTag serializeNBT() {
         ListTag listTag = new ListTag();
 
         for (int i = 0; i < stacks.size(); ++i) {
             if (!stacks.get(i).isEmpty()) {
                 CompoundTag itemTag = new CompoundTag();
                 itemTag.putInt("Slot", i);
-                listTag.add(stacks.get(i).save(provider, itemTag));
+                listTag.add(stacks.get(i).save(itemTag));
             }
         }
 
@@ -126,14 +125,14 @@ public class ItemStackHandler extends FabricWrappedInventory {
         return tag;
     }
 
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag tag) {
+    public void deserializeNBT(CompoundTag tag) {
         stacks.clear();
         ListTag listTag = tag.getList("Items", Tag.TAG_COMPOUND);
         for (int i = 0; i < listTag.size(); ++i) {
             CompoundTag itemTag = listTag.getCompound(i);
             int slot = itemTag.getInt("Slot");
             if (slot >= 0 && slot < stacks.size()) {
-                ItemStack.parse(provider, itemTag).ifPresent(stack -> stacks.set(slot, stack));
+				stacks.set(slot, ItemStack.of(itemTag));
             }
         }
     }

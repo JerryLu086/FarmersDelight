@@ -10,10 +10,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.event.CommonEvents;
 
 @Mixin(ItemStack.class)
-public class ItemStackMixin {
-
+public abstract class ItemStackMixin {
     @Inject(method = "finishUsingItem", at = @At(value = "HEAD"))
-    private void fdrf$onItemUseFinished(Level level, LivingEntity livingEntity, CallbackInfoReturnable<ItemStack> cir) {
+    private void fd$onItemUseFinished(Level level, LivingEntity livingEntity, CallbackInfoReturnable<ItemStack> cir) {
         CommonEvents.onItemUseFinished(level, livingEntity, (ItemStack) (Object) this);
     }
 }

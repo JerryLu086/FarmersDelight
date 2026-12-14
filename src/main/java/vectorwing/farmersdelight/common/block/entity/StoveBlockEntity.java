@@ -10,8 +10,7 @@ import net.minecraft.world.phys.Vec2;
 import vectorwing.farmersdelight.common.block.AbstractStoveBlock;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 
-public class StoveBlockEntity extends AbstractStoveBlockEntity
-{
+public class StoveBlockEntity extends AbstractStoveBlockEntity {
 	public StoveBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntityTypes.STOVE.get(), pos, state, RecipeType.CAMPFIRE_COOKING);
 	}

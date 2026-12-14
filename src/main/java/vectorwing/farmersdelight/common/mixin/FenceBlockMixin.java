@@ -11,8 +11,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 
 @Mixin(FenceBlock.class)
 public abstract class FenceBlockMixin {
-	@Inject(at = @At("HEAD"), method = { "isSameFence", "connectsTo" }, cancellable = true)
-	public void denyConnectionToRopeFence(CallbackInfoReturnable<Boolean> cir, @Local BlockState state) {
+	@Inject(method = { "isSameFence", "connectsTo" }, at = @At("HEAD"), cancellable = true)
+	public void fd$denyConnectionToRopeFence(CallbackInfoReturnable<Boolean> cir, @Local BlockState state) {
 		if (state.is(ModBlocks.ROPE_FENCE.get()))
 			cir.setReturnValue(false);
 	}

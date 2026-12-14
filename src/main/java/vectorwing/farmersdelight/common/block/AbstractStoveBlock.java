@@ -1,23 +1,17 @@
 package vectorwing.farmersdelight.common.block;
 
-import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.FireChargeItem;
-import net.minecraft.world.item.FlintAndSteelItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
@@ -31,19 +25,18 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModDamageTypes;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.lib.ItemAbility;
 
-@SuppressWarnings("deprecation")
+import org.jetbrains.annotations.Nullable;
+
 public abstract class AbstractStoveBlock extends BaseEntityBlock {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -57,28 +50,30 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 				.setValue(FACING, Direction.NORTH)
 				.setValue(LIT, false)
 		);
-		LandPathNodeTypesRegistry.registerDynamic(
-			this,
-			(state, world, pos, neighbor) -> {
-				AbstractStoveBlock block = (AbstractStoveBlock) state.getBlock();
-				return block.getBlockPathType(state, world, pos, null);
-			});
+		// FIXME: Add this to BPL
+		// LandPathNodeTypesRegistry.registerDynamic(
+		// 	this,
+		// 	(state, world, pos, neighbor) -> {
+		// 		AbstractStoveBlock block = (AbstractStoveBlock) state.getBlock();
+		// 		return block.getBlockPathType(state, world, pos, null);
+		// 	});
 	}
 
 	@Override
-	public ItemInteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		ItemStack heldStack = player.getItemInHand(hand);
 		if (state.getValue(LIT)) {
 			var extinguishResult = tryToExtinguish(heldStack, state, level, pos, player, hand, hit);
-			if (extinguishResult != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return extinguishResult;
+			if (extinguishResult != InteractionResult.PASS) return extinguishResult;
 		} else {
 			var igniteResult = tryToIgnite(heldStack, state, level, pos, player, hand, hit);
-			if (igniteResult != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return igniteResult;
+			if (igniteResult != InteractionResult.PASS) return igniteResult;
 		}
 
 		return tryToPlaceFoodItem(heldStack, state, level, pos, player, hand, hit);
 	}
 
-	protected ItemInteractionResult tryToIgnite(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult tryToIgnite(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		Item heldItem = heldStack.getItem();
 
 		if (heldItem instanceof FlintAndSteelItem) {
@@ -86,8 +81,8 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 				level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, MathUtils.RAND.nextFloat() * 0.4F + 0.8F);
 			}
 			ignite(player, level, pos, state);
-			heldStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-			return ItemInteractionResult.SUCCESS;
+			heldStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+			return InteractionResult.SUCCESS;
 		}
 
 		if (heldItem instanceof FireChargeItem) {
@@ -98,20 +93,20 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 			if (!player.getAbilities().instabuild) {
 				heldStack.shrink(1);
 			}
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS;
 	}
 
-	protected ItemInteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (ItemAbility.SHOVEL_DIG.canPerformAction(heldStack)) {
 			if (!level.isClientSide()) {
 				level.levelEvent(null, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
 			}
 			extinguish(player, level, pos, state);
-			heldStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-			return ItemInteractionResult.sidedSuccess(level.isClientSide());
+			heldStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+			return InteractionResult.sidedSuccess(level.isClientSide());
 		}
 
 		if (heldStack.is(ConventionalItemTags.WATER_BUCKETS)) {
@@ -120,24 +115,24 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 			}
 			extinguish(player, level, pos, state);
 			if (!player.getAbilities().instabuild) player.setItemInHand(hand, heldStack.getRecipeRemainder());
-			return ItemInteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.sidedSuccess(level.isClientSide());
 		}
 
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS;
 	}
 
-	protected ItemInteractionResult tryToPlaceFoodItem(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (isStoveTopCovered(level, pos, state)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	protected InteractionResult tryToPlaceFoodItem(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (isStoveTopCovered(level, pos, state)) return InteractionResult.PASS;
 		if (!(level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity))
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS;
 
 		var maybeRecipe = stoveEntity.getCookingRecipe(heldStack);
-		if (maybeRecipe.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		if (level.isClientSide) return ItemInteractionResult.CONSUME;
+		if (maybeRecipe.isEmpty()) return InteractionResult.PASS;
+		if (level.isClientSide) return InteractionResult.CONSUME;
 		boolean placeFoodSuccess = stoveEntity.placeFood(player, player.getAbilities().instabuild ? heldStack.copy() : heldStack, maybeRecipe.get());
-		if (!placeFoodSuccess) return ItemInteractionResult.CONSUME;
+		if (!placeFoodSuccess) return InteractionResult.CONSUME;
 		level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	public void ignite(@Nullable Entity entity, LevelAccessor level, BlockPos pos, BlockState state) {
@@ -219,10 +214,10 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		return createTickerHelper(serverType, clientType, AbstractStoveBlockEntity::serverTick);
 	}
 
-	@Nullable
-	public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob entity) {
-		return state.getValue(LIT) ? PathType.DAMAGE_FIRE : null;
-	}
+	// @Nullable
+	// public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob entity) {
+	// 	return state.getValue(LIT) ? PathType.DAMAGE_FIRE : null;
+	// }
 
 	@Override
 	public BlockState rotate(BlockState state, Rotation rotation) {

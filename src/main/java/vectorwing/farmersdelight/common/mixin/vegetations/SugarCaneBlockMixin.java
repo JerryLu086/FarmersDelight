@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin.vegetations;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.core.BlockPos;
@@ -12,14 +12,11 @@ import vectorwing.farmersdelight.common.block.RichSoilBlock;
 import vectorwing.farmersdelight.common.block.RichSoilFarmlandBlock;
 import vectorwing.farmersdelight.common.utility.SoilUtils;
 
-/**
- * Fabric should <b>really</b> have an event for this...
- * This is the bare minimum to keep parity with Forge.
- */
+// FIXME: Redundant after having vanilla tag changes.
 @Mixin(BushBlock.class)
-public class SugarCaneBlockMixin {
+public abstract class SugarCaneBlockMixin {
     @ModifyReturnValue(method = "canSurvive", at = @At("RETURN"))
-    private boolean farmersdelightrefabricated$allowPlantsOnSugarCane(boolean original, BlockState state, LevelReader level, BlockPos pos) {
+    private boolean fd$allowPlantsOnSugarCane(boolean original, BlockState state, LevelReader level, BlockPos pos) {
         if (state.getBlock() != (Object)this)
             return original;
 

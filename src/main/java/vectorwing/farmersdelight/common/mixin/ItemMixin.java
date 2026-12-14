@@ -12,13 +12,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
+// TODO: Maybe a better approach? How about making pumpkin pie a block item? Well that actually sounds worse :/
 @Mixin(Item.class)
-public abstract class PlacePumpkinPieMixin {
+public abstract class ItemMixin {
 	@Inject(method = "useOn", at = @At("TAIL"), cancellable = true)
-	private void usePumpkinPie(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
+	private void fd$usePumpkinPie(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
 		if (!context.getItemInHand().is(Items.PUMPKIN_PIE))
 			return;
-
 		if (Configuration.ENABLE_PUMPKIN_PIE_SNEAK_TO_PLACE.get()) {
 			Player player = context.getPlayer();
 			if (player != null && player.isSecondaryUseActive()) {

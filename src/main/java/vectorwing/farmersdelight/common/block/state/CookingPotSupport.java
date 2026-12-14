@@ -3,8 +3,7 @@ package vectorwing.farmersdelight.common.block.state;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
-public enum CookingPotSupport implements StringRepresentable
-{
+public enum CookingPotSupport implements StringRepresentable {
 	NONE("none"),
 	TRAY("tray"),
 	HANDLE("handle");

@@ -10,16 +10,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 @Mixin(Feature.class)
-public class KeepRichSoilGiantTreeMixin
-{
+public abstract class FeatureMixin {
 	/**
 	 * Due to how Trees generate, this mixin is needed to prevent Rich Soil from becoming Podzol under a Giant Spruce Tree growth.
 	 */
-	@Inject(at = @At(value = "HEAD"), method = "isGrassOrDirt", cancellable = true)
-	private static void keepRichSoil(LevelSimulatedReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-		if (level.isStateAtPosition(pos, state -> state.is(ModBlocks.RICH_SOIL.get()))) {
-			cir.setReturnValue(false);
-			cir.cancel();
-		}
+	@Inject(method = "isGrassOrDirt", at = @At(value = "HEAD"), cancellable = true)
+	private static void fd$keepRichSoil(LevelSimulatedReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
+		if (level.isStateAtPosition(pos, state -> state.is(ModBlocks.RICH_SOIL.get()))) cir.setReturnValue(false);
 	}
 }

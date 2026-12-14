@@ -62,24 +62,42 @@ public class FarmersDelightClient implements ClientModInitializer {
         ModNetworking.initClient();
 
         // Obscure Fabric event to the rescue!
-        ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {
-            if (player != null && !player.isSpectator() && player.isUsingItem() && player.getUseItem().getItem() instanceof SkilletItem && clickCount != 0 && !player.getUseItem().has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get())) {
-                ClientPlayNetworking.send(FlipSkilletPayload.INSTANCE);
-            }
-            return false;
-        });
+        // ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {
+        //     if (player != null && !player.isSpectator() && player.isUsingItem() && player.getUseItem().getItem() instanceof SkilletItem && clickCount != 0 && !player.getUseItem().has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get())) {
+        //         ClientPlayNetworking.send(FlipSkilletPayload.INSTANCE);
+        //     }
+        //     return false;
+        // });
 
         // render type stuff
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(),
-				 ModBlocks.TOMATO_CROP_ON_ROPE.get(), ModBlocks.SKILLET.get(),
-                ModBlocks.BROWN_MUSHROOM_COLONY.get(), ModBlocks.RED_MUSHROOM_COLONY.get(), ModBlocks.BUDDING_TOMATO_CROP.get(),
-                ModBlocks.CABBAGE_CROP.get(), ModBlocks.CUTTING_BOARD.get(), ModBlocks.ONION_CROP.get(),
-                ModBlocks.WILD_CABBAGES.get(), ModBlocks.WILD_BEETROOTS.get(), ModBlocks.WILD_CARROTS.get(),
-                ModBlocks.WILD_ONIONS.get(), ModBlocks.WILD_POTATOES.get(), ModBlocks.WILD_RICE.get(), ModBlocks.WILD_TOMATOES.get(),
-                ModBlocks.RICE_CROP.get(), ModBlocks.TOMATO_CROP.get(), ModBlocks.RICE_CROP_PANICLES.get(),
-                ModBlocks.ROAST_CHICKEN_BLOCK.get(), ModBlocks.SANDY_SHRUB.get(), ModBlocks.ROPE.get(),
-                ModBlocks.CANVAS_RUG.get(), ModBlocks.COOKING_POT.get(), ModBlocks.SAFETY_NET.get(),
-				ModBlocks.GLEAMING_SALAD_BLOCK.get(), ModBlocks.ROPE_FENCE.get(), ModBlocks.ROPE_FENCE_GATE.get());
+			ModBlocks.TOMATO_CROP_ON_ROPE.get(),
+			ModBlocks.SKILLET.get(),
+			ModBlocks.BROWN_MUSHROOM_COLONY.get(),
+			ModBlocks.RED_MUSHROOM_COLONY.get(),
+			ModBlocks.BUDDING_TOMATO_CROP.get(),
+			ModBlocks.CABBAGE_CROP.get(),
+			ModBlocks.CUTTING_BOARD.get(),
+			ModBlocks.ONION_CROP.get(),
+			ModBlocks.WILD_CABBAGES.get(),
+			ModBlocks.WILD_BEETROOTS.get(),
+			ModBlocks.WILD_CARROTS.get(),
+			ModBlocks.WILD_ONIONS.get(),
+			ModBlocks.WILD_POTATOES.get(),
+			ModBlocks.WILD_RICE.get(),
+			ModBlocks.WILD_TOMATOES.get(),
+			ModBlocks.RICE_CROP.get(),
+			ModBlocks.TOMATO_CROP.get(),
+			ModBlocks.RICE_CROP_PANICLES.get(),
+			ModBlocks.ROAST_CHICKEN_BLOCK.get(),
+			ModBlocks.SANDY_SHRUB.get(),
+			ModBlocks.ROPE.get(),
+			ModBlocks.CANVAS_RUG.get(),
+			ModBlocks.COOKING_POT.get(),
+			ModBlocks.SAFETY_NET.get(),
+			ModBlocks.GLEAMING_SALAD_BLOCK.get(),
+			ModBlocks.ROPE_FENCE.get(),
+			ModBlocks.ROPE_FENCE_GATE.get());
     }
 
 	public static void addTooltipToVanillaSoups(ItemStack stack, TooltipFlag context, List<Component> lines) {

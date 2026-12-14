@@ -6,16 +6,16 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.block.state.CanvasSign;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 
-public class WallCanvasSignBlock extends WallSignBlock implements CanvasSign
-{
+import org.jetbrains.annotations.Nullable;
+
+public class WallCanvasSignBlock extends WallSignBlock implements CanvasSign {
 	private final DyeColor backgroundColor;
 
 	public WallCanvasSignBlock(Properties properties, @Nullable DyeColor backgroundColor) {
-		super(WoodType.SPRUCE, properties);
+		super(properties, WoodType.SPRUCE);
 		this.backgroundColor = backgroundColor;
 	}
 

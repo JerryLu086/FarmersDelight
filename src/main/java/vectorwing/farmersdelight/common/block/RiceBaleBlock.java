@@ -1,8 +1,8 @@
 package vectorwing.farmersdelight.common.block;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -14,10 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 
-@SuppressWarnings("deprecation")
-public class RiceBaleBlock extends Block
-{
+public class RiceBaleBlock extends Block {
 	public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
 	public RiceBaleBlock(Properties properties) {
@@ -28,7 +27,7 @@ public class RiceBaleBlock extends Block
 
 	@Override
 	public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-		entity.causeFallDamage(fallDistance, 0.2F, level.damageSources().fall());
+		entity.causeFallDamage(fallDistance, 0.2F, DamageSource.FALL);
 	}
 
 	@Override

@@ -2,22 +2,20 @@ package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.block.state.CanvasSign;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 
+import org.jetbrains.annotations.Nullable;
 
-public class StandingCanvasSignBlock extends StandingSignBlock implements CanvasSign
-{
+public class StandingCanvasSignBlock extends StandingSignBlock implements CanvasSign {
 	private final DyeColor backgroundColor;
 
-	public StandingCanvasSignBlock(@Nullable DyeColor backgroundColor) {
-		super(WoodType.SPRUCE, Properties.ofFullCopy(Blocks.SPRUCE_SIGN));
+	public StandingCanvasSignBlock(Properties properties, @Nullable DyeColor backgroundColor) {
+		super(properties, WoodType.SPRUCE);
 		this.backgroundColor = backgroundColor;
 	}
 

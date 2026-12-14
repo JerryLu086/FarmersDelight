@@ -18,34 +18,30 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Mixin(RecipeBookSettings.class)
-public class RecipeBookSettingsMixin {
-    @Final
-    @Mutable
-    @Shadow
-    private static Map<RecipeBookType, Pair<String, String>> TAG_FIELDS;
-
+public abstract class RecipeBookSettingsMixin {
+    @Final @Mutable @Shadow private static Map<RecipeBookType, Pair<String, String>> TAG_FIELDS;
     @Shadow @Final private Map<RecipeBookType, RecipeBookSettings.TypeSettings> states;
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void fdrf$modifyTagFields(CallbackInfo ci) {
+    private static void fd$modifyTagFields(CallbackInfo ci) {
         Map<RecipeBookType, Pair<String, String>> newMap = new HashMap<>(TAG_FIELDS);
         newMap.put(FDRecipeBookTypes.COOKING, Pair.of("isFarmersDelightCookingGuiOpen", "isFarmersDelightCookingFilteringCraftable"));
         TAG_FIELDS = Map.copyOf(newMap);
     }
 
     @Inject(method = "<init>(Ljava/util/Map;)V", at = @At("TAIL"))
-    private void fdrf$defaultCookingRecipeBookTypeStates(CallbackInfo ci) {
+    private void fd$defaultCookingRecipeBookTypeStates(CallbackInfo ci) {
         if (!states.containsKey(FDRecipeBookTypes.COOKING))
             states.put(FDRecipeBookTypes.COOKING, new RecipeBookSettings.TypeSettings(false, false));
     }
 
     @ModifyExpressionValue(method = "read(Lnet/minecraft/network/FriendlyByteBuf;)Lnet/minecraft/stats/RecipeBookSettings;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/RecipeBookType;values()[Lnet/minecraft/world/inventory/RecipeBookType;"))
-    private static RecipeBookType[] fdrf$modifyReadFDRecipeBookSettingsToVanilla(RecipeBookType[] original) {
+    private static RecipeBookType[] fd$modifyReadFDRecipeBookSettingsToVanilla(RecipeBookType[] original) {
         return Arrays.stream(original).filter(recipeBookType -> recipeBookType != FDRecipeBookTypes.COOKING).toArray(RecipeBookType[]::new);
     }
 
     @ModifyExpressionValue(method = "write(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/RecipeBookType;values()[Lnet/minecraft/world/inventory/RecipeBookType;"))
-    private RecipeBookType[] fdrf$modifyWrittenFDRecipeBookSettingsToVanilla(RecipeBookType[] original) {
+    private RecipeBookType[] fd$modifyWrittenFDRecipeBookSettingsToVanilla(RecipeBookType[] original) {
         return Arrays.stream(original).filter(recipeBookType -> recipeBookType != FDRecipeBookTypes.COOKING).toArray(RecipeBookType[]::new);
     }
 }

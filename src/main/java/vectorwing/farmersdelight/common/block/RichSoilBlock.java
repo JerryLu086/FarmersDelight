@@ -1,16 +1,15 @@
 package vectorwing.farmersdelight.common.block;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.datamap.MushroomColony;
 import vectorwing.farmersdelight.common.network.payload.RichSoilBoostParticlesPayload;
@@ -18,8 +17,7 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModDataMaps;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
-public class RichSoilBlock extends Block
-{
+public class RichSoilBlock extends Block {
 	public RichSoilBlock(Properties properties) {
 		super(properties);
 	}
@@ -30,7 +28,7 @@ public class RichSoilBlock extends Block
     }
 
 	@Override
-	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
 		BlockPos abovePos = pos.above();
 		BlockState aboveState = level.getBlockState(abovePos);
 
@@ -41,7 +39,7 @@ public class RichSoilBlock extends Block
 		tryBoostingPlantsAboveAndBelow(level, pos, random);
 	}
 
-	public static void tryBoostingPlantsAboveAndBelow(ServerLevel level, BlockPos pos, RandomSource random) {
+	public static void tryBoostingPlantsAboveAndBelow(ServerLevel level, BlockPos pos, Random random) {
 		if (Configuration.RICH_SOIL_BOOST_CHANCE.get() == 0.0 || random.nextFloat() > Configuration.RICH_SOIL_BOOST_CHANCE.get()) {
 			return;
 		}
@@ -64,10 +62,10 @@ public class RichSoilBlock extends Block
 			return false;
 		}
 		if (plantState.getBlock() instanceof BonemealableBlock growable) {
-			if (growable.isValidBonemealTarget(level, plantPos, plantState)) {
+			if (growable.isValidBonemealTarget(level, plantPos, plantState, false)) {
 				growable.performBonemeal(level, level.random, plantPos, plantState);
 				for (ServerPlayer player : level.getChunkSource().chunkMap.getPlayers(level.getChunkAt(plantPos).getPos(), false)) {
-					ServerPlayNetworking.send(player, new RichSoilBoostParticlesPayload(plantPos));
+					// ServerPlayNetworking.send(player, new RichSoilBoostParticlesPayload(plantPos)); // FIXME
 				}
 				return true;
 			}

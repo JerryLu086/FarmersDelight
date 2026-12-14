@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin.vegetations;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -12,14 +12,11 @@ import vectorwing.farmersdelight.common.block.RichSoilBlock;
 import vectorwing.farmersdelight.common.block.RichSoilFarmlandBlock;
 import vectorwing.farmersdelight.common.utility.SoilUtils;
 
-/**
- * Fabric should <b>really</b> have an event for this...
- * This is the bare minimum to keep parity with Forge.
- */
+// FIXME: Redundant after having vanilla tag changes.
 @Mixin(CropBlock.class)
-public class CropBlockMixin {
+public abstract class CropBlockMixin {
     @ModifyVariable(method = "getGrowthSpeed", at = @At(value = "LOAD", ordinal = 1), ordinal = 1)
-    private static float farmersdelightrefabricated$modifyGrowthSpeedForNonFarmland(float original, Block block, BlockGetter level, BlockPos pos) {
+    private static float fd$modifyGrowthSpeedForNonFarmland(float original, Block block, BlockGetter level, BlockPos pos) {
         BlockState belowState = level.getBlockState(pos.below());
         if (belowState.getBlock() instanceof RichSoilBlock && SoilUtils.isAbleToPlaceRichSoil(block) && original < 0.00001F)
             return 1.0F;

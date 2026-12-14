@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin.vegetations;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
@@ -12,8 +12,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 
+// FIXME: Redundant after having vanilla tag changes.
 @Mixin(BushBlock.class)
-public class BushBlockMixin {
+public abstract class BushBlockMixin {
     @ModifyReturnValue(method = "canSurvive", at = @At("RETURN"))
     private boolean fd$allowPlantsOnBushes(boolean original, BlockState state, LevelReader level, BlockPos pos) {
         if (state.getBlock() != (Object)this)

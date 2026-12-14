@@ -8,15 +8,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 @Mixin(Player.class)
-public class NourishmentAlwaysEatMixin
-{
+public abstract class PlayerMixin {
 	@Inject(
-			method = "canEat",
-			at = @At("HEAD"),
-			cancellable = true)
-	private void alwaysEatUnderNourishmentEffect(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
-		if (((Player) (Object) this).hasEffect(ModEffects.NOURISHMENT)) {
-			cir.setReturnValue(true);
-		}
+		method = "canEat",
+		at = @At("HEAD"),
+		cancellable = true)
+	private void fd$alwaysEatUnderNourishmentEffect(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
+		if (((Player)(Object) this).hasEffect(ModEffects.NOURISHMENT.value())) cir.setReturnValue(true);
 	}
 }

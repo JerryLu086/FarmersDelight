@@ -5,13 +5,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -35,16 +33,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import vectorwing.farmersdelight.common.registry.ModSounds;
-import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.ShapeUtils;
 
 import java.util.Map;
 import java.util.function.Supplier;
 
-@SuppressWarnings("deprecation")
-public class PieBlock extends Block
-{
+public class PieBlock extends Block {
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
 
@@ -94,27 +89,22 @@ public class PieBlock extends Block
 		return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection());
 	}
 
+	// TODO: Test
 	@Override
-	public ItemInteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (ItemUtils.isKnife(heldStack)) {
-			return cutSlice(level, pos, state, player, heldStack.getItem());
-		}
-
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-	}
-
-	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-		if (level.isClientSide) {
-			if (consumeBite(level, pos, state, player).consumesAction()) {
-				return InteractionResult.SUCCESS;
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		ItemStack heldStack = player.getItemInHand(hand);
+		if (heldStack.isEmpty()) {
+			if (level.isClientSide) {
+				if (consumeBite(level, pos, state, player).consumesAction()) {
+					return InteractionResult.SUCCESS;
+				}
+				if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
+					return InteractionResult.CONSUME;
+				}
 			}
-
-			if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
-				return InteractionResult.CONSUME;
-			}
+			return consumeBite(level, pos, state, player);
 		}
-
-		return consumeBite(level, pos, state, player);
+		return ItemUtils.isKnife(heldStack) ? cutSlice(level, pos, state, player, heldStack.getItem()) : InteractionResult.PASS;
 	}
 
 	/**
@@ -125,13 +115,13 @@ public class PieBlock extends Block
 			return InteractionResult.PASS;
 		} else {
 			ItemStack sliceStack = this.getPieSliceItem();
-			FoodProperties sliceFood = sliceStack.get(DataComponents.FOOD);
+			FoodProperties sliceFood = sliceStack.getItem().getFoodProperties();
 
 			if (sliceFood != null) {
-				player.getFoodData().eat(sliceFood);
-				for (FoodProperties.PossibleEffect effect : sliceFood.effects()) {
-					if (!level.isClientSide && effect != null && level.random.nextFloat() < effect.probability()) {
-						player.addEffect(effect.effect());
+				player.getFoodData().eat(sliceStack.getItem(), sliceStack);
+				for (var effect : sliceFood.getEffects()) {
+					if (!level.isClientSide && effect != null && level.random.nextFloat() < effect.getSecond()) {
+						player.addEffect(effect.getFirst());
 					}
 				}
 			}
@@ -153,7 +143,7 @@ public class PieBlock extends Block
 	/**
 	 * Cuts off a bite and drops a slice item, without feeding the player.
 	 */
-	protected ItemInteractionResult cutSlice(Level level, BlockPos pos, BlockState state, Player player, Item knife) {
+	protected InteractionResult cutSlice(Level level, BlockPos pos, BlockState state, Player player, Item knife) {
 		int bites = state.getValue(BITES);
 		if (bites < getMaxBites() - 1) {
 			level.setBlock(pos, state.setValue(BITES, bites + 1), 3);
@@ -170,7 +160,7 @@ public class PieBlock extends Block
 		}
 		player.awardStat(Stats.ITEM_USED.get(knife));
 
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
@@ -199,7 +189,7 @@ public class PieBlock extends Block
 	}
 
 	@Override
-	public boolean isPathfindable(BlockState state, PathComputationType type) {
+	public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
 		return false;
 	}
 }

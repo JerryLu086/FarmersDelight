@@ -23,7 +23,7 @@ public abstract class SecondaryPoiSensorMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lcom/google/common/collect/ImmutableSet;contains(Ljava/lang/Object;)Z"))
-	public boolean detectModdedFarmland(ImmutableSet<Block> instance, Object o, Operation<Boolean> original,
+	private boolean fd$detectModdedFarmland(ImmutableSet<Block> instance, Object o, Operation<Boolean> original,
 										@Local(argsOnly = true) Villager villager) {
 		if (villager.getVillagerData().getProfession() == VillagerProfession.FARMER) {
 			return original.call(instance, o) || o instanceof FarmBlock;

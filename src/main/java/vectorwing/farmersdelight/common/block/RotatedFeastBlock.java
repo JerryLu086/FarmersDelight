@@ -1,20 +1,17 @@
 package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.utility.ShapeUtils;
 
+import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 
-public class RotatedFeastBlock extends FeastBlock
-{
+public class RotatedFeastBlock extends FeastBlock {
 	private final VoxelShape[][] combinedShapes;
 
 	/**

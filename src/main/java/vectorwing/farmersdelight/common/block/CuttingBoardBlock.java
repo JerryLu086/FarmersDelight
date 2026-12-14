@@ -1,7 +1,5 @@
 package vectorwing.farmersdelight.common.block;
 
-import com.mojang.serialization.MapCodec;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -9,7 +7,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
@@ -41,8 +39,6 @@ import java.util.Optional;
 
 @SuppressWarnings("deprecation")
 public class CuttingBoardBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-	public static final MapCodec<CuttingBoardBlock> CODEC = simpleCodec(CuttingBoardBlock::new);
-
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -57,48 +53,43 @@ public class CuttingBoardBlock extends BaseEntityBlock implements SimpleWaterlog
 		UseBlockCallback.EVENT.register(CuttingBoardBlock.ToolCarvingEvent::onSneakPlaceTool);
 	}
 
+	// TODO: Test
 	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return null;
-	}
-
-	@Override
-	public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity cuttingBoard)) {
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		}
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (!(level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity cuttingBoard))
+			return InteractionResult.PASS;
 
 		ItemStack mainHandStack = player.getMainHandItem();
 
 		if (mainHandStack.isEmpty()) {
 			if (cuttingBoard.isEmpty() || level.isClientSide) {
-				return ItemInteractionResult.CONSUME;
+				return InteractionResult.CONSUME;
 			}
 			ItemStack removedStack = cuttingBoard.removeItem();
 			if (!player.isCreative()) {
 				player.getInventory().add(removedStack);
 			}
-			Vec3 centerPos = pos.getCenter();
+			Vec3 centerPos = Vec3.atCenterOf(pos);
 			level.playSound(null, centerPos.x(), centerPos.y(), centerPos.z(), ModSounds.BLOCK_CUTTING_BOARD_REMOVE.get(), SoundSource.BLOCKS, 0.25F, 0.5F);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		if (cuttingBoard.canAddItem(mainHandStack)) {
 			if (level.isClientSide) {
-				return ItemInteractionResult.CONSUME;
+				return InteractionResult.CONSUME;
 			}
 			ItemStack remainderStack = cuttingBoard.addItem(player.getAbilities().instabuild ? mainHandStack.copy() : mainHandStack);
 			if (!player.isCreative()) {
 				player.setItemSlot(EquipmentSlot.MAINHAND, remainderStack);
 			}
-			Vec3 centerPos = pos.getCenter();
+			Vec3 centerPos = Vec3.atCenterOf(pos);
 			level.playSound(null, centerPos.x(), centerPos.y(), centerPos.z(), ModSounds.BLOCK_CUTTING_BOARD_PLACE.get(), SoundSource.BLOCKS, 1.0F, 0.8F);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		} else {
 			if (cuttingBoard.processStoredItemUsingTool(mainHandStack, player)) {
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 		}
-		return ItemInteractionResult.CONSUME;
+		return InteractionResult.CONSUME;
 	}
 
 	@Override
@@ -116,7 +107,7 @@ public class CuttingBoardBlock extends BaseEntityBlock implements SimpleWaterlog
 	}
 
 	@Override
-	public boolean isPossibleToRespawnInThis(BlockState state) {
+	public boolean isPossibleToRespawnInThis() {
 		return true;
 	}
 
@@ -215,7 +206,7 @@ public class CuttingBoardBlock extends BaseEntityBlock implements SimpleWaterlog
 				if (!player.isCreative()) {
 					player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 				}
-				Vec3 centerPos = pos.getCenter();
+				Vec3 centerPos = Vec3.atCenterOf(pos);
 				level.playSound(null, centerPos.x(), centerPos.y(), centerPos.z(), ModSounds.BLOCK_CUTTING_BOARD_CARVE.get(), SoundSource.BLOCKS, 1.0F, 0.8F);
 				return InteractionResult.SUCCESS;
 			}

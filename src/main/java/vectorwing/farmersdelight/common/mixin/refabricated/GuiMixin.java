@@ -11,24 +11,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vectorwing.farmersdelight.client.gui.HUDOverlays;
 
-
 @Mixin(value = Gui.class, priority = 999) // Before AppleSkin
-public class GuiMixin {
+public abstract class GuiMixin {
     @Unique
-    private DeltaTracker farmersdelightrefabricated$deltaTracker;
+    private DeltaTracker fd$deltaTracker;
 
     @Inject(method = "renderHotbarAndDecorations", at = @At("HEAD"))
-    private void farmersdelightrefabricated$captureDeltaTracker(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        farmersdelightrefabricated$deltaTracker = deltaTracker;
+    private void fd$captureDeltaTracker(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        fd$deltaTracker = deltaTracker;
     }
 
     @Inject(method = "renderHotbarAndDecorations", at = @At("TAIL"))
-    private void farmersdelightrefabricated$clearDeltaTracker(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        farmersdelightrefabricated$deltaTracker = null;
+    private void fd$clearDeltaTracker(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        fd$deltaTracker = null;
     }
 
     @Inject(method = "renderFood", at = @At("TAIL"))
-    private void farmersdelightrefabricated$renderNourishment(GuiGraphics guiGraphics, Player player, int y, int x, CallbackInfo ci) {
-        HUDOverlays.NourishmentOverlay.INSTANCE.render(guiGraphics, farmersdelightrefabricated$deltaTracker);
+    private void fd$renderNourishment(GuiGraphics guiGraphics, Player player, int y, int x, CallbackInfo ci) {
+        HUDOverlays.NourishmentOverlay.INSTANCE.render(guiGraphics, fd$deltaTracker);
     }
 }

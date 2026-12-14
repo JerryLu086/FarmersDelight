@@ -23,12 +23,12 @@ public abstract class PlayerMixin extends LivingEntity {
     }
 
     @Inject(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;resetAttackStrengthTicker()V"))
-    private void captureAttackStrengthScale(Entity target, CallbackInfo ci) {
+    private void fd$captureAttackStrengthScale(Entity target, CallbackInfo ci) {
         SkilletItem.SkilletEvents.attackPower = this.getAttackStrengthScale(0.0F);
     }
 
     @Inject(method = "hurt", at = @At("HEAD"))
-    private void handleSkilletAttackSound(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+    private void fd$handleSkilletAttackSound(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         SkilletItem.SkilletEvents.playSkilletAttackSound(this, source);
     }
 }

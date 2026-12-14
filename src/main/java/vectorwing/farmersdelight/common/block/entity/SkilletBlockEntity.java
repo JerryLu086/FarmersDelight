@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
@@ -28,22 +29,25 @@ import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Random;
 
-public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlockEntity, Clearable
-{
+public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlockEntity, Clearable {
 	private final ItemStackHandler inventory = createHandler();
 	private int cookingTime;
 	private int cookingTimeTotal;
 
     private ItemStack skilletStack;
     private int fireAspectLevel;
+	
+	private ResourceLocation lastRecipeID;
 
-    private final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck;
+	// TODO: Evaluate if it's sensible to port recipe cached check.
+    // private final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck;
 
     public SkilletBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.SKILLET.get(), pos, state);
         skilletStack = new ItemStack(ModItems.SKILLET.get());
-        quickCheck = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+        // quickCheck = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
     }
 
     public static void cookingTick(Level level, BlockPos pos, BlockState state, SkilletBlockEntity skillet) {
@@ -69,7 +73,7 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 
     public static void animationTick(Level level, BlockPos pos, BlockState state, SkilletBlockEntity skillet) {
         if (skillet.isHeated(level, pos) && skillet.hasStoredStack()) {
-            RandomSource random = level.random;
+            Random random = level.random;
             if (random.nextFloat() < 0.2F) {
                 double x = (double) pos.getX() + 0.5D + (random.nextDouble() * 0.4D - 0.2D);
                 double y = (double) pos.getY() + 0.1D;
@@ -93,7 +97,8 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
     private void cookAndOutputItems(ItemStack cookingStack, Level level) {
         ++cookingTime;
         if (cookingTime >= cookingTimeTotal) {
-            Optional<RecipeHolder<CampfireCookingRecipe>> recipe = getMatchingRecipe(cookingStack);
+			SimpleContainer wrapper = new SimpleContainer(cookingStack);
+			Optional<CampfireCookingRecipe> recipe = getMatchingRecipe(wrapper);
             if (recipe.isPresent()) {
                 ItemStack resultStack = recipe.get().value().assemble(new SingleRecipeInput(cookingStack), level.registryAccess());
                 Direction direction = getBlockState().getValue(SkilletBlock.FACING).getClockWise();
@@ -115,13 +120,34 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
         return isHeated(Objects.requireNonNull(level), worldPosition);
     }
 
-    private Optional<RecipeHolder<CampfireCookingRecipe>> getMatchingRecipe(ItemStack stack) {
-        return this.quickCheck.getRecipeFor(new SingleRecipeInput(stack), Preconditions.checkNotNull(this.level));
-    }
+	private Optional<CampfireCookingRecipe> getMatchingRecipe(Container recipeWrapper) {
+		if (level == null) return Optional.empty();
+
+		if (lastRecipeID != null) {
+			Recipe<Container> recipe = ((RecipeManagerAccessor) level.getRecipeManager())
+										   .getRecipeMap(RecipeType.CAMPFIRE_COOKING)
+										   .get(lastRecipeID);
+			if (recipe instanceof CampfireCookingRecipe && recipe.matches(recipeWrapper, level)) {
+				return Optional.of((CampfireCookingRecipe) recipe);
+			}
+		}
+
+		Optional<CampfireCookingRecipe> recipe = level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, recipeWrapper, level);
+		if (recipe.isPresent()) {
+			lastRecipeID = recipe.get().getId();
+			return recipe;
+		}
+
+		return Optional.empty();
+	}
+
+    // private Optional<RecipeHolder<CampfireCookingRecipe>> getMatchingRecipe(ItemStack stack) {
+    //     return this.quickCheck.getRecipeFor(new SingleRecipeInput(stack), Preconditions.checkNotNull(this.level));
+    // }
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void load(CompoundTag compound) {
+		super.load(compound);
 		inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
 		cookingTime = compound.getInt("CookTime");
 		cookingTimeTotal = compound.getInt("CookTimeTotal");
@@ -130,8 +156,8 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 	}
 
     @Override
-    public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
+    public void saveAdditional(CompoundTag compound) {
+        super.saveAdditional(compound);
         compound.put("Inventory", inventory.serializeNBT(registries));
         compound.putInt("CookTime", cookingTime);
         compound.putInt("CookTimeTotal", cookingTimeTotal);

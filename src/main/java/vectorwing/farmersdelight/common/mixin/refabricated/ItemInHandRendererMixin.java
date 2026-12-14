@@ -20,11 +20,32 @@ import vectorwing.farmersdelight.common.item.HandCookedItem;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 @Mixin(ItemInHandRenderer.class)
-public class ItemInHandRendererMixin {
-	@WrapOperation(method = "renderArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;applyItemArmTransform(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V", ordinal = 2))
-	private static void farmersdelightrefabricated$setupHandCookedFirstPersonAnim(ItemInHandRenderer instance, PoseStack poseStack, HumanoidArm hand, float equippedProg, Operation<Void> original, AbstractClientPlayer player, float partialTicks, float pitch, InteractionHand hand2, float swingProgress, ItemStack stack, float equippedProgress, PoseStack poseStack2, MultiBufferSource buffer, int combinedLight, @Local HumanoidArm arm) {
-		if (!(stack.getItem() instanceof HandCookedItem) || !HandCookedItemClientExtension.applyForgeHandTransform(poseStack, player, arm, stack, partialTicks, equippedProgress, swingProgress)) {
+public abstract class ItemInHandRendererMixin {
+	@WrapOperation(
+		method = "renderArmWithItem",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;applyItemArmTransform(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V",
+			ordinal = 2))
+	private static void fd$setupHandCookedFirstPersonAnim(ItemInHandRenderer instance,
+														  PoseStack poseStack,
+														  HumanoidArm hand,
+														  float equippedProg,
+														  Operation<Void> original,
+														  AbstractClientPlayer player,
+														  float partialTicks,
+														  float pitch,
+														  InteractionHand hand2,
+														  float swingProgress,
+														  ItemStack stack,
+														  float equippedProgress,
+														  PoseStack poseStack2,
+														  MultiBufferSource buffer,
+														  int combinedLight,
+														  @Local HumanoidArm arm) {
+		if (!(stack.getItem() instanceof HandCookedItem)
+				|| !HandCookedItemClientExtension.applyForgeHandTransform(
+					poseStack, player, arm, stack, partialTicks, equippedProgress, swingProgress))
 			original.call(instance, poseStack, hand, equippedProg);
-		}
 	}
 }

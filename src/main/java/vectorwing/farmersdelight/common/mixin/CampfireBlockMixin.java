@@ -8,11 +8,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
+// TODO: Maybe make this a library tag? Or is it not ethical?
 @Mixin(CampfireBlock.class)
-public abstract class CampfireBaleMixin
-{
+public abstract class CampfireBlockMixin {
 	@Inject(at = @At("HEAD"), method = "isSmokeSource", cancellable = true)
-	public void isFDSmokeSource(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+	public void fd$checkCustomSources(BlockState state, CallbackInfoReturnable<Boolean> cir) {
 		if (state.is(ModTags.Blocks.CAMPFIRE_SIGNAL_SMOKE)) {
 			cir.setReturnValue(true);
 		}

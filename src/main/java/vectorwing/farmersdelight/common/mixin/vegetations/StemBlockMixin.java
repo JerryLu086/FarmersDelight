@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin.vegetations;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -11,14 +11,11 @@ import vectorwing.farmersdelight.common.block.RichSoilBlock;
 import vectorwing.farmersdelight.common.block.RichSoilFarmlandBlock;
 import vectorwing.farmersdelight.common.utility.SoilUtils;
 
-/**
- * Fabric should <b>really</b> have an event for this...
- * This is the bare minimum to keep parity with Forge.
- */
+// FIXME: Redundant after having vanilla tag changes.
 @Mixin(StemBlock.class)
-public class StemBlockMixin {
+public abstract class StemBlockMixin {
     @ModifyExpressionValue(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))
-    private boolean fdrf$modifyRandomTickCallForStems(boolean original, @Local(ordinal = 1) BlockState below) {
+    private boolean fd$modifyRandomTickCallForStems(boolean original, @Local(ordinal = 1) BlockState below) {
         if (below.getBlock() instanceof RichSoilBlock)
             return SoilUtils.isAbleToPlaceRichSoil((Block)(Object) this);
 

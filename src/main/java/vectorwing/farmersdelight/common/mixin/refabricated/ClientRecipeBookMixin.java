@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 @Mixin(ClientRecipeBook.class)
-public class ClientRecipeBookMixin {
+public abstract class ClientRecipeBookMixin {
 
     @Inject(
 		method = "setupCollections",
