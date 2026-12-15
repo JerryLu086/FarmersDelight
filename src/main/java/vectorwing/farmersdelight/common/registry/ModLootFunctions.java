@@ -6,12 +6,11 @@ import vectorwing.farmersdelight.common.loot.function.SmokerCookFunction;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regLootFunc;
+import static vectorwing.farmersdelight.lib.RegUtils.*;
 
-public class ModLootFunctions
-{
-	public static final Supplier<LootItemFunctionType<CopySkilletFunction>> COPY_SKILLET = regLootFunc("copy_skillet", () -> new LootItemFunctionType<>(CopySkilletFunction.CODEC));
-	public static final Supplier<LootItemFunctionType<SmokerCookFunction>> SMOKER_COOK = regLootFunc("smoker_cook", () -> new LootItemFunctionType<>(SmokerCookFunction.CODEC));
+public class ModLootFunctions {
+	public static final Supplier<LootItemFunctionType> COPY_SKILLET = regLootFunc("copy_skillet", () -> new LootItemFunctionType(new CopySkilletFunction.Serializer()));
+	public static final Supplier<LootItemFunctionType> SMOKER_COOK = regLootFunc("smoker_cook", () -> new LootItemFunctionType(new SmokerCookFunction.Serializer()));
 
 	public static void touch() {
 

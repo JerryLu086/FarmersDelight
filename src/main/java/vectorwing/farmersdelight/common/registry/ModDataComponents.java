@@ -15,8 +15,8 @@ import java.util.function.Supplier;
 import static vectorwing.farmersdelight.lib.RegUtils.regComponent;
 import static vectorwing.farmersdelight.lib.RegUtils.regEnchComponent;
 
-public class ModDataComponents
-{
+// TODO: Back to pre-component naming scheme.
+public class ModDataComponents {
 	// Cooking Pot
 	public static final String MEAL = regComponent(
 			"meal", builder -> builder.persistent(ItemStackWrapper.CODEC).networkSynchronized(ItemStackWrapper.STREAM_CODEC).cacheEncoding()

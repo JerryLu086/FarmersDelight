@@ -1,5 +1,8 @@
 package vectorwing.farmersdelight.common.loot.function;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -17,14 +20,9 @@ import vectorwing.farmersdelight.common.registry.ModLootFunctions;
 import java.util.List;
 
 @MethodsReturnNonnullByDefault
-public class CopySkilletFunction extends LootItemConditionalFunction
-{
-	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "copy_skillet");
-	public static final MapCodec<CopySkilletFunction> CODEC = RecordCodecBuilder.mapCodec(
-			p_298131_ -> commonFields(p_298131_).apply(p_298131_, CopySkilletFunction::new)
-	);
+public class CopySkilletFunction extends LootItemConditionalFunction {
 
-	private CopySkilletFunction(List<LootItemCondition> conditions) {
+	private CopySkilletFunction(LootItemCondition[] conditions) {
 		super(conditions);
 	}
 
@@ -34,14 +32,20 @@ public class CopySkilletFunction extends LootItemConditionalFunction
 
 	@Override
 	protected ItemStack run(ItemStack stack, LootContext context) {
-		if (context.getParamOrNull(LootContextParams.BLOCK_ENTITY) instanceof SkilletBlockEntity skillet) {
+		if (context.getParamOrNull(LootContextParams.BLOCK_ENTITY) instanceof SkilletBlockEntity skillet)
 			stack = skillet.getSkilletAsItem();
-		}
 		return stack;
 	}
 
 	@Override
-	public LootItemFunctionType<CopySkilletFunction> getType() {
+	public LootItemFunctionType getType() {
 		return ModLootFunctions.COPY_SKILLET.get();
+	}
+
+	public static class Serializer extends LootItemConditionalFunction.Serializer<CopySkilletFunction> {
+		@Override
+		public CopySkilletFunction deserialize(JsonObject object, JsonDeserializationContext context, LootItemCondition[] conditions) {
+			return new CopySkilletFunction(conditions);
+		}
 	}
 }

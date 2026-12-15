@@ -1,33 +1,24 @@
 package vectorwing.farmersdelight.common.loot.function;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModLootFunctions;
 
-import java.util.List;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
 import java.util.Optional;
 
 @MethodsReturnNonnullByDefault
-public class SmokerCookFunction extends LootItemConditionalFunction
-{
-	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "smoker_cook");
-	public static final MapCodec<SmokerCookFunction> CODEC = RecordCodecBuilder.mapCodec(
-			p_298131_ -> commonFields(p_298131_).apply(p_298131_, SmokerCookFunction::new)
-	);
+public class SmokerCookFunction extends LootItemConditionalFunction {
 
-	protected SmokerCookFunction(List<LootItemCondition> conditionsIn) {
-		super(conditionsIn);
+	protected SmokerCookFunction(LootItemCondition[] conditions) {
+		super(conditions);
 	}
 
 	@Override
@@ -36,10 +27,10 @@ public class SmokerCookFunction extends LootItemConditionalFunction
 			return stack;
 		}
 
-		Optional<RecipeHolder<SmokingRecipe>> recipe = context.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.SMOKING).stream()
-				.filter(r -> r.value().getIngredients().get(0).test(stack)).findFirst();
+		Optional<SmokingRecipe> recipe = context.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.SMOKING).stream()
+				.filter(r -> r.getIngredients().get(0).test(stack)).findFirst();
 		if (recipe.isPresent()) {
-			ItemStack resultStack = recipe.get().value().getResultItem(context.getLevel().registryAccess()).copy();
+			ItemStack resultStack = recipe.get().getResultItem().copy();
 			resultStack.setCount(resultStack.getCount() * stack.getCount());
 			return resultStack;
 		}
@@ -48,7 +39,14 @@ public class SmokerCookFunction extends LootItemConditionalFunction
 	}
 
 	@Override
-	public LootItemFunctionType<SmokerCookFunction> getType() {
+	public LootItemFunctionType getType() {
 		return ModLootFunctions.SMOKER_COOK.get();
+	}
+
+	public static class Serializer extends LootItemConditionalFunction.Serializer<SmokerCookFunction> {
+		@Override
+		public SmokerCookFunction deserialize(JsonObject object, JsonDeserializationContext context, LootItemCondition[] conditions) {
+			return new SmokerCookFunction(conditions);
+		}
 	}
 }
