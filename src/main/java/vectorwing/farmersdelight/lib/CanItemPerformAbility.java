@@ -1,5 +1,9 @@
 package vectorwing.farmersdelight.lib;
 
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonSerializationContext;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.ItemStack;
@@ -9,14 +13,13 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
+import javax.annotation.Nonnull;
 import java.util.Set;
 import java.util.function.Supplier;
 
 public record CanItemPerformAbility(ItemAbility ability) implements LootItemCondition {
-    public static final MapCodec<CanItemPerformAbility> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            ItemAbility.CODEC.fieldOf("ability").forGetter(CanItemPerformAbility::ability)
-    ).apply(inst, CanItemPerformAbility::new));
-    public static final Supplier<LootItemConditionType> TYPE = RegUtils.regLootCond("can_item_perform_ability", () -> new LootItemConditionType(CODEC));
+
+	public static final LootItemConditionType TYPE = new LootItemConditionType(new CanItemPerformAbility.Serializer());
 
     public static void init() {
 
@@ -39,6 +42,17 @@ public record CanItemPerformAbility(ItemAbility ability) implements LootItemCond
 
     @Override
     public LootItemConditionType getType() {
-        return TYPE.get();
+        return TYPE;
     }
+
+	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<CanItemPerformAbility> {
+		public void serialize(JsonObject json, CanItemPerformAbility itemCondition, @Nonnull JsonSerializationContext context) {
+			json.addProperty("action", itemCondition.action.name());
+		}
+
+		@Nonnull
+		public CanItemPerformAbility deserialize(JsonObject json, @Nonnull JsonDeserializationContext context) {
+			return new CanItemPerformAbility(ItemAbility.get(json.get("action").getAsString()));
+		}
+	}
 }

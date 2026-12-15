@@ -1,13 +1,13 @@
 package vectorwing.farmersdelight.lib;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Registry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import vectorwing.farmersdelight.FarmersDelight;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class FDRefabricatedTags {
 	// TODO: 26.1.x: Utilize subdirectories for some of these tags.
@@ -47,18 +47,18 @@ public class FDRefabricatedTags {
 
 
 	private static TagKey<Biome> modBiomeTag(String path) {
-		return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
+		return TagKey.create(Registry.BIOME_REGISTRY, FARMERS_DELIGHT.path(path));
 	}
 
 	private static TagKey<Block> modBlockTag(String path) {
-		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
+		return TagKey.create(Registry.BLOCK_REGISTRY, FARMERS_DELIGHT.path(path));
 	}
 	private static TagKey<EntityType<?>> modEntityTag(String path) {
-		return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
+		return TagKey.create(Registry.ENTITY_TYPE_REGISTRY, FARMERS_DELIGHT.path(path));
 	}
 
 	private static TagKey<MobEffect> modEffectTag(String path) {
-		return TagKey.create(Registries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, path));
+		return TagKey.create(Registry.MOB_EFFECT_REGISTRY, FARMERS_DELIGHT.path(path));
 	}
 
 }

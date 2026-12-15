@@ -1,11 +1,12 @@
 package vectorwing.farmersdelight.lib;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 
 //This is hacky and tbh not even needed but hey
 public class CompostableHelper {
@@ -14,8 +15,8 @@ public class CompostableHelper {
         JsonElement je = new Gson().fromJson(COMPOSTABLES, JsonElement.class);
         if (je != null) {
             var j = je.getAsJsonObject().get("values");
-            for (var v : j.getAsJsonObject().asMap().entrySet()) {
-                Item i = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(v.getKey().toString()));
+            for (var v : j.getAsJsonObject().entrySet()) {
+                Item i = Registry.ITEM.get(ResourceLocation.tryParse(v.getKey().toString()));
                 CompostingChanceRegistry.INSTANCE.add(i, v.getValue().getAsJsonObject().get("chance").getAsFloat());
             }
         }
@@ -23,7 +24,6 @@ public class CompostableHelper {
 
     //just here so we can copy paste FD one here
     private static final String COMPOSTABLES = """
-            
             {
               "values": {
                 "farmersdelight:apple_pie": {
