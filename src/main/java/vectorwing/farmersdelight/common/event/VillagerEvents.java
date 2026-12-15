@@ -1,21 +1,20 @@
 package vectorwing.farmersdelight.common.event;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.ItemLike;
+import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
+import java.util.Random;
 import java.util.function.Supplier;
 
-public class VillagerEvents
-{
+public class VillagerEvents {
+
 	public static void init() {
         onVillagerTrades();
         onWandererTrades();
@@ -57,7 +56,7 @@ public class VillagerEvents
 
     private record FDItemListing(VillagerTrades.ItemListing listing, Supplier<Boolean> predicate) implements VillagerTrades.ItemListing {
         @Override
-        public MerchantOffer getOffer(Entity trader, RandomSource random) {
+        public MerchantOffer getOffer(Entity trader, Random random) {
             if (!predicate.get())
                 return null;
 

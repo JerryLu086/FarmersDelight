@@ -1,9 +1,10 @@
 package vectorwing.farmersdelight.common.datamap;
 
+import net.minecraft.core.Registry;
+import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.level.block.Block;
+import vectorwing.farmersdelight.lib.CodecHelper;
 
 /**
  * <p>Datamap for defining a mushroom capable of becoming a Mushroom Colony.</p>
@@ -12,12 +13,11 @@ import net.minecraft.world.level.block.Block;
  *
  * @param colonyBlock The block representing the Mushroom Colony
  */
-public record MushroomColony(Block colonyBlock)
-{
-	public static final Codec<MushroomColony> MUSHROOM_COLONY_CODEC = BuiltInRegistries.BLOCK.byNameCodec()
+public record MushroomColony(Block colonyBlock) {
+	public static final Codec<MushroomColony> MUSHROOM_COLONY_CODEC = Registry.BLOCK.byNameCodec()
 		.xmap(MushroomColony::new, MushroomColony::colonyBlock);
-	public static final Codec<MushroomColony> CODEC = Codec.withAlternative(
+	public static final Codec<MushroomColony> CODEC = CodecHelper.withAlternative(
 		RecordCodecBuilder.create(in -> in.group(
-			BuiltInRegistries.BLOCK.byNameCodec().fieldOf("colony_block").forGetter(MushroomColony::colonyBlock)).apply(in, MushroomColony::new)),
+			Registry.BLOCK.byNameCodec().fieldOf("colony_block").forGetter(MushroomColony::colonyBlock)).apply(in, MushroomColony::new)),
 		MUSHROOM_COLONY_CODEC);
 }

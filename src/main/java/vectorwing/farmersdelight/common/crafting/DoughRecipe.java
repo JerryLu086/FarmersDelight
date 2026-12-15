@@ -1,30 +1,28 @@
 package vectorwing.farmersdelight.common.crafting;
 
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 
-public class DoughRecipe extends CustomRecipe
-{
-	public DoughRecipe(CraftingBookCategory category) {
-		super(category);
+public class DoughRecipe extends CustomRecipe {
+	public DoughRecipe(ResourceLocation id) {
+		super(id);
 	}
 
 	@Override
-	public boolean matches(CraftingInput container, Level level) {
+	public boolean matches(CraftingContainer container, Level level) {
 		ItemStack wheatStack = ItemStack.EMPTY;
 		ItemStack waterStack = ItemStack.EMPTY;
 
-		for (int index = 0; index < container.size(); ++index) {
+		for (int index = 0; index < container.getContainerSize(); ++index) {
 			ItemStack selectedStack = container.getItem(index);
 			if (!selectedStack.isEmpty()) {
 				if (selectedStack.is(Items.WHEAT)) {
@@ -43,13 +41,13 @@ public class DoughRecipe extends CustomRecipe
 	}
 
 	@Override
-	public ItemStack assemble(CraftingInput container, HolderLookup.Provider registryAccess) {
+	public ItemStack assemble(CraftingContainer container) {
 		return new ItemStack(ModItems.WHEAT_DOUGH.get());
 	}
 
 	@Override
-	public NonNullList<ItemStack> getRemainingItems(CraftingInput container) {
-		NonNullList<ItemStack> remainders = NonNullList.withSize(container.size(), ItemStack.EMPTY);
+	public NonNullList<ItemStack> getRemainingItems(CraftingContainer container) {
+		NonNullList<ItemStack> remainders = NonNullList.withSize(container.getContainerSize(), ItemStack.EMPTY);
 
 		for (int index = 0; index < remainders.size(); ++index) {
 			ItemStack selectedStack = container.getItem(index);

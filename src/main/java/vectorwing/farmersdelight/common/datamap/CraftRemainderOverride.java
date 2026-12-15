@@ -1,9 +1,10 @@
 package vectorwing.farmersdelight.common.datamap;
 
+import net.minecraft.core.Registry;
+import net.minecraft.world.item.Item;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.Item;
+import vectorwing.farmersdelight.lib.CodecHelper;
 
 /**
  * <p>Datamap for defining that an item should leave behind a container when used in crafting.</p>
@@ -20,10 +21,10 @@ import net.minecraft.world.item.Item;
  * @param remainderItem The item to be left behind after use (example: Bowl, Glass Bottle etc)
  */
 public record CraftRemainderOverride(Item remainderItem) {
-	public static final Codec<CraftRemainderOverride> CRAFT_REMAINDER_CODEC = BuiltInRegistries.ITEM.byNameCodec()
+	public static final Codec<CraftRemainderOverride> CRAFT_REMAINDER_CODEC = Registry.ITEM.byNameCodec()
 		.xmap(CraftRemainderOverride::new, CraftRemainderOverride::remainderItem);
-	public static final Codec<CraftRemainderOverride> CODEC = Codec.withAlternative(
+	public static final Codec<CraftRemainderOverride> CODEC = CodecHelper.withAlternative(
 		RecordCodecBuilder.create(in -> in.group(
-			BuiltInRegistries.ITEM.byNameCodec().fieldOf("remainder_item").forGetter(CraftRemainderOverride::remainderItem)).apply(in, CraftRemainderOverride::new)),
+			Registry.ITEM.byNameCodec().fieldOf("remainder_item").forGetter(CraftRemainderOverride::remainderItem)).apply(in, CraftRemainderOverride::new)),
 		CRAFT_REMAINDER_CODEC);
 }

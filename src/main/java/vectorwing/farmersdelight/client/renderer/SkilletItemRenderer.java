@@ -24,7 +24,7 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 		var state = item.getBlock().defaultBlockState();
 		var mc = Minecraft.getInstance();
 		CompoundTag tag = stack.getOrCreateTag();
-		ItemStack cookingStack = ItemStack.of(tag.getCompound(SkilletItem.TAG_KEY_SKILLET_COOKING));
+		ItemStack cookingStack = ItemStack.of(tag.getCompound(ModDataComponents.SKILLET_INGREDIENT));
 
 		float animation = 0;
 
@@ -33,17 +33,18 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 			pose.translate(0.5, 1 / 16f, 0.5);
 
 			long gameTime = mc.level.getGameTime();
-			if (tag.contains(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) && mode != TransformType.GUI) {
-				long time = tag.get(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
+			boolean flip = tag.contains(ModDataComponents.SKILLET_FLIPPED) && tag.getBoolean(ModDataComponents.SKILLET_FLIPPED);
+			if (tag.contains(ModDataComponents.SKILLET_FLIP_TIMESTAMP) && mode != TransformType.GUI) {
+				long time = tag.getLong(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
 				float partialTicks = mc.getFrameTime();
 				animation = ((gameTime - time) + partialTicks) / SkilletItem.FLIP_TIME;
 				animation = Mth.clamp(animation, 0, 1);
 				float maxH = 0.4F;
 				pose.translate(0, maxH * Mth.sin(animation * Mth.PI), 0);
-				float rotationAnimation = tag.getBoolean(ModDataComponents.SKILLET_FLIPPED.get(), false) ? animation + 1.0F : animation;
+				float rotationAnimation = flip ? animation + 1.0F : animation;
 				pose.mulPose(Vector3f.XP.rotationDegrees(180 * rotationAnimation));
 			} else {
-				pose.mulPose(Vector3f.XP.rotationDegrees(tag.getBoolean(ModDataComponents.SKILLET_FLIPPED.get(), false) ? 180 : 0));
+				pose.mulPose(Vector3f.XP.rotationDegrees(flip ? 180 : 0));
 			}
 
 			pose.mulPose(Vector3f.XP.rotationDegrees(90));

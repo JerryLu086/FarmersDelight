@@ -19,8 +19,7 @@ import java.util.List;
  * <p>Instead of giving the craft remainder when eaten, this class expects you to define {@link FoodProperties#usingConvertsTo()} instead.
  * Still, defining a craft remainder is still good practice for modded recipe use.</p>
  */
-public class FoodItem extends Item
-{
+public class FoodItem extends Item {
 	@Nullable
 	protected MutableComponent customTooltip;
 	protected boolean isEffectSecret;
@@ -61,14 +60,14 @@ public class FoodItem extends Item
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag isAdvanced) {
+	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
 		if (!Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get() || isEffectSecret) {
 			return;
 		}
 		if (customTooltip != null) {
 			tooltip.add(customTooltip);
 		} else {
-			TextUtils.addFoodEffectTooltip(stack, tooltip::add, 1.0F, context.tickRate());
+			TextUtils.addFoodEffectTooltip(stack, tooltip, 1.0F);
 		}
 	}
 

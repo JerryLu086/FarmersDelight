@@ -1,32 +1,26 @@
 package vectorwing.farmersdelight.client.gui;
 
-import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import org.jetbrains.annotations.NotNull;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.minecraft.world.item.crafting.Recipe;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
+import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class CookingPotRecipeBookComponent extends RecipeBookComponent {
-	protected static final WidgetSprites RECIPE_BOOK_BUTTONS = new WidgetSprites(
-		FARMERS_DELIGHT.path("recipe_book/cooking_pot_enabled"),
-		FARMERS_DELIGHT.path("recipe_book/cooking_pot_disabled"),
-		FARMERS_DELIGHT.path("recipe_book/cooking_pot_enabled_highlighted"),
-		FARMERS_DELIGHT.path("recipe_book/cooking_pot_disabled_highlighted"));
+	protected static final ResourceLocation RECIPE_BOOK_BUTTONS = FARMERS_DELIGHT.path("textures/gui/recipe_book_buttons.png");
 
 	@Override
 	protected void initFilterButtonTextures() {
-		this.filterButton.initTextureValues(RECIPE_BOOK_BUTTONS);
+		this.filterButton.initTextureValues(0, 0, 28, 18, RECIPE_BOOK_BUTTONS);
 	}
 
 	public void hide() {
@@ -40,20 +34,20 @@ public class CookingPotRecipeBookComponent extends RecipeBookComponent {
 	}
 
 	@Override
-	public void setupGhostRecipe(RecipeHolder<?> recipe, List<Slot> slots) {
-		ItemStack resultStack = recipe.value().getResultItem(this.minecraft.level.registryAccess());
+	public void setupGhostRecipe(Recipe<?> recipe, List<Slot> slots) {
+		ItemStack resultStack = recipe.getResultItem();
 		this.ghostRecipe.setRecipe(recipe);
 		if (slots.get(6).getItem().isEmpty()) {
 			this.ghostRecipe.addIngredient(Ingredient.of(resultStack), (slots.get(6)).x, (slots.get(6)).y);
 		}
 
-		if (recipe.value() instanceof CookingPotRecipe cookingRecipe) {
+		if (recipe instanceof CookingPotRecipe cookingRecipe) {
 			ItemStack containerStack = cookingRecipe.getOutputContainer();
 			if (!containerStack.isEmpty()) {
 				this.ghostRecipe.addIngredient(Ingredient.of(containerStack), (slots.get(7)).x, (slots.get(7)).y);
 			}
 		}
 
-		this.placeRecipe(this.menu.getGridWidth(), this.menu.getGridHeight(), this.menu.getResultSlotIndex(), recipe, recipe.value().getIngredients().iterator(), 0);
+		this.placeRecipe(this.menu.getGridWidth(), this.menu.getGridHeight(), this.menu.getResultSlotIndex(), recipe, recipe.getIngredients().iterator(), 0);
 	}
 }

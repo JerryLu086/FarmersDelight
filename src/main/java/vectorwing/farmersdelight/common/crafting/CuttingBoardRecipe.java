@@ -1,19 +1,10 @@
 package vectorwing.farmersdelight.common.crafting;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.RandomSource;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -23,24 +14,30 @@ import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.crafting.ingredient.ChanceResult;
 import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
-import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.Random;
 import java.util.stream.Collectors;
+import javax.annotation.Nullable;
 
-public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
+// TODO: Mimic CraftingContainer and make a CuttingContainer?
+public class CuttingBoardRecipe implements Recipe<Container> {
 	public static final int MAX_RESULTS = 4;
 
+	private final ResourceLocation id;
 	private final String group;
 	private final Ingredient input;
 	private final Ingredient tool;
 	private final NonNullList<ChanceResult> results;
-	private final Optional<SoundEvent> soundEvent;
+	private final String soundEvent;
 
-	public CuttingBoardRecipe(String group, Ingredient input, Ingredient tool, NonNullList<ChanceResult> results, Optional<SoundEvent> soundEvent) {
+	public CuttingBoardRecipe(ResourceLocation id, String group, Ingredient input, Ingredient tool, NonNullList<ChanceResult> results, String soundEvent) {
+		this.id = id;
 		this.group = group;
 		this.input = input;
 		this.tool = tool;
@@ -49,12 +46,12 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	}
 
 	@Override
-	public boolean matches(CuttingBoardRecipeInput input, Level level) {
-		return this.input.test(input.item()) && this.tool.test(input.tool());
+	public boolean matches(Container container, Level level) {
+		return this.input.test(container.getItem(0)) && this.tool.test(container.getItem(1));
 	}
 
 	@Override
-	public ItemStack assemble(CuttingBoardRecipeInput inv, HolderLookup.Provider provider) {
+	public ItemStack assemble(Container container) {
 		return this.results.getFirst().stack().copy();
 	}
 
@@ -69,6 +66,11 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	}
 
 	@Override
+	public ResourceLocation getId() {
+		return this.id;
+	}
+
+	@Override
 	public NonNullList<Ingredient> getIngredients() {
 		NonNullList<Ingredient> nonnulllist = NonNullList.create();
 		nonnulllist.add(this.input);
@@ -80,7 +82,7 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	}
 
 	@Override
-	public ItemStack getResultItem(HolderLookup.Provider provider) {
+	public ItemStack getResultItem() {
 		return this.results.getFirst().stack();
 	}
 
@@ -94,7 +96,7 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 		return this.results;
 	}
 
-	public List<ItemStack> rollResults(RandomSource random, int fortuneLevel, RecipeWrapper inventory) {
+	public List<ItemStack> rollResults(Random random, int fortuneLevel, Container inventory) {
 		List<ItemStack> results = new ArrayList<>();
 		NonNullList<ChanceResult> rollableResults = getRollableResults();
 		for (ChanceResult output : rollableResults) {
@@ -105,7 +107,7 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 		return results;
 	}
 
-	public Optional<SoundEvent> getSoundEvent() {
+	public String getSoundEvent() {
 		return this.soundEvent;
 	}
 
@@ -129,115 +131,103 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	}
 
 	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
+	public boolean equals(Object obj) {
 
-		CuttingBoardRecipe that = (CuttingBoardRecipe) o;
+		if (this == obj) return true;
+		if (obj == null || getClass() != obj.getClass()) return false;
 
-		if (!getGroup().equals(that.getGroup())) return false;
-		if (!input.equals(that.input)) return false;
-		if (!getTool().equals(that.getTool())) return false;
-		if (!getResults().equals(that.getResults())) return false;
-		return Objects.equals(soundEvent, that.soundEvent);
+		CuttingBoardRecipe that = (CuttingBoardRecipe) obj;
+
+		if (!this.group.equals(that.group)) 			  return false;
+		if (!this.input.equals(that.input)) 			  return false;
+		if (!this.tool.equals(that.tool)) 				  return false;
+		if (!this.soundEvent.equals(that.soundEvent)) 	  return false;
+		if (!this.getResults().equals(that.getResults())) return false;
+
+		return true;
 	}
 
 	@Override
 	public int hashCode() {
 		int result = (getGroup() != null ? getGroup().hashCode() : 0);
 		result = 31 * result + input.hashCode();
-		result = 31 * result + getTool().hashCode();
+		result = 31 * result + tool.hashCode();
 		result = 31 * result + getResults().hashCode();
-		result = 31 * result + (soundEvent.map(Object::hashCode).orElse(0));
+		result = 31 * result + (soundEvent != null ? soundEvent.hashCode() : 0);
 		return result;
 	}
 
-	public static class Serializer implements RecipeSerializer<CuttingBoardRecipe>
-	{
-		public static final StreamCodec<RegistryFriendlyByteBuf, CuttingBoardRecipe> STREAM_CODEC =
-				StreamCodec.of(CuttingBoardRecipe.Serializer::toNetwork, CuttingBoardRecipe.Serializer::fromNetwork);
+	public static class Serializer implements RecipeSerializer<CuttingBoardRecipe> {
 
-		private static final MapCodec<CuttingBoardRecipe> CODEC = RecordCodecBuilder.mapCodec(
-				inst -> inst.group(Codec.STRING.optionalFieldOf("group", "").forGetter(CuttingBoardRecipe::getGroup),
-								Ingredient.CODEC_NONEMPTY.listOf().fieldOf("ingredients").flatXmap(ingredients -> {
-									if (ingredients.isEmpty()) {
-										return DataResult.error(() -> "No ingredients for cutting recipe");
-									}
-									if (ingredients.size() > 1) {
-										return DataResult.error(
-												() -> "Too many ingredients for cutting recipe! Please define only one ingredient");
-									}
-									NonNullList<Ingredient> nonNullList = NonNullList.create();
-									nonNullList.add(ingredients.get(0));
-									return DataResult.success(ingredients.get(0));
-								}, ingredient -> {
-									NonNullList<Ingredient> nonNullList = NonNullList.create();
-									nonNullList.add(ingredient);
-									return DataResult.success(nonNullList);
-								}).forGetter(cuttingBoardRecipe -> cuttingBoardRecipe.input),
-								Ingredient.CODEC.fieldOf("tool").forGetter(CuttingBoardRecipe::getTool),
-								Codec.list(ChanceResult.CODEC).fieldOf("result").flatXmap(chanceResults -> {
-									if (chanceResults.size() > 4) {
-										return DataResult.error(
-												() -> "Too many results for cutting recipe! The maximum quantity of unique results is "
-														+ MAX_RESULTS);
-									}
-									NonNullList<ChanceResult> nonNullList = NonNullList.create();
-									nonNullList.addAll(chanceResults);
-									return DataResult.success(nonNullList);
-								}, DataResult::success).forGetter(CuttingBoardRecipe::getRollableResults),
-								SoundEvent.DIRECT_CODEC.optionalFieldOf("sound").forGetter(CuttingBoardRecipe::getSoundEvent))
-						.apply(inst, CuttingBoardRecipe::new));
-
-		public Serializer() {
-		}
-
-		public static CuttingBoardRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
-			String group = buffer.readUtf(32767);
-			Ingredient inputItem = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
-			Ingredient tool = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
-
-			int i = buffer.readVarInt();
-			NonNullList<ChanceResult> results = NonNullList.withSize(i, ChanceResult.EMPTY);
-			results.replaceAll(ignored -> ChanceResult.read(buffer));
-			Optional<SoundEvent> soundEvent = Optional.empty();
-			if (buffer.readBoolean()) {
-				Optional<Holder.Reference<SoundEvent>> holder = BuiltInRegistries.SOUND_EVENT.getHolder(buffer.readResourceKey(Registries.SOUND_EVENT));
-				if (holder.isPresent() && holder.get().isBound()) {
-					soundEvent = Optional.of(holder.get().value());
+		@Override
+		public CuttingBoardRecipe fromJson(ResourceLocation recipeId, JsonObject json) {
+			final String groupIn = GsonHelper.getAsString(json, "group", "");
+			final NonNullList<Ingredient> inputItemsIn = readIngredients(GsonHelper.getAsJsonArray(json, "ingredients"));
+			final JsonObject toolObject = GsonHelper.getAsJsonObject(json, "tool");
+			final Ingredient toolIn = Ingredient.fromJson(toolObject);
+			if (inputItemsIn.isEmpty()) {
+				throw new JsonParseException("No ingredients for cutting recipe");
+			} else if (toolIn.isEmpty()) {
+				throw new JsonParseException("No tool for cutting recipe");
+			} else if (inputItemsIn.size() > 1) {
+				throw new JsonParseException("Too many ingredients for cutting recipe! Please define only one ingredient");
+			} else {
+				final NonNullList<ChanceResult> results = readResults(GsonHelper.getAsJsonArray(json, "result"));
+				if (results.size() > 4) {
+					throw new JsonParseException("Too many results for cutting recipe! The maximum quantity of unique results is " + MAX_RESULTS);
+				} else {
+					final String soundID = GsonHelper.getAsString(json, "sound", "");
+					return new CuttingBoardRecipe(recipeId, groupIn, inputItemsIn.get(0), toolIn, results, soundID);
 				}
 			}
-
-			return new CuttingBoardRecipe(group, inputItem, tool, results, soundEvent);
 		}
 
-		public static void toNetwork(RegistryFriendlyByteBuf buffer, CuttingBoardRecipe recipe) {
+		private static NonNullList<Ingredient> readIngredients(JsonArray ingredientArray) {
+			NonNullList<Ingredient> nonnulllist = NonNullList.create();
+			for (int i = 0; i < ingredientArray.size(); ++i) {
+				Ingredient ingredient = Ingredient.fromJson(ingredientArray.get(i));
+				if (!ingredient.isEmpty()) {
+					nonnulllist.add(ingredient);
+				}
+			}
+			return nonnulllist;
+		}
+
+		private static NonNullList<ChanceResult> readResults(JsonArray resultArray) {
+			NonNullList<ChanceResult> results = NonNullList.create();
+			for (JsonElement result : resultArray) {
+				results.add(ChanceResult.deserialize(result));
+			}
+			return results;
+		}
+
+		@Nullable
+		@Override
+		public CuttingBoardRecipe fromNetwork(ResourceLocation recipeId, FriendlyByteBuf buffer) {
+			String groupIn = buffer.readUtf(32767);
+			Ingredient inputItemIn = Ingredient.fromNetwork(buffer);
+			Ingredient toolIn = Ingredient.fromNetwork(buffer);
+
+			int i = buffer.readVarInt();
+			NonNullList<ChanceResult> resultsIn = NonNullList.withSize(i, ChanceResult.EMPTY);
+			for (int j = 0; j < resultsIn.size(); ++j) {
+				resultsIn.set(j, ChanceResult.read(buffer));
+			}
+			String soundEventIn = buffer.readUtf();
+
+			return new CuttingBoardRecipe(recipeId, groupIn, inputItemIn, toolIn, resultsIn, soundEventIn);
+		}
+
+		@Override
+		public void toNetwork(FriendlyByteBuf buffer, CuttingBoardRecipe recipe) {
 			buffer.writeUtf(recipe.group);
-			Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.input);
-			Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.tool);
+			recipe.input.toNetwork(buffer);
+			recipe.tool.toNetwork(buffer);
 			buffer.writeVarInt(recipe.results.size());
 			for (ChanceResult result : recipe.results) {
 				result.write(buffer);
 			}
-			if (recipe.getSoundEvent().isPresent()) {
-				Optional<ResourceKey<SoundEvent>> resourceKey = BuiltInRegistries.SOUND_EVENT.getResourceKey(recipe.getSoundEvent().get());
-				resourceKey.ifPresentOrElse(rk -> {
-					buffer.writeBoolean(true);
-					buffer.writeResourceKey(rk);
-				}, () -> buffer.writeBoolean(false));
-			} else {
-				buffer.writeBoolean(false);
-			}
-		}
-
-		@Override
-		public MapCodec<CuttingBoardRecipe> codec() {
-			return CODEC;
-		}
-
-		@Override
-		public StreamCodec<RegistryFriendlyByteBuf, CuttingBoardRecipe> streamCodec() {
-			return STREAM_CODEC;
+			buffer.writeUtf(recipe.soundEvent);
 		}
 	}
 }

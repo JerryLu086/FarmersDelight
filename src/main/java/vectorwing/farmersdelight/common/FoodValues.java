@@ -1,31 +1,21 @@
 package vectorwing.farmersdelight.common;
 
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
-
-import com.google.common.collect.Lists;
-
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.food.FoodConstants;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ItemLike;
 import vectorwing.farmersdelight.common.registry.ModEffects;
+import jerrylu086.backporting_lib.item.FoodBuilder;
 
-import java.util.List;
+import com.google.common.collect.ImmutableMap;
 import java.util.Map;
-import java.util.Optional;
 
-public class FoodValues
-{
-	public static final int BRIEF_DURATION = 600;    // 30 seconds
-	public static final int SHORT_DURATION = 1200;    // 1 minute
-	public static final int MEDIUM_DURATION = 3600;    // 3 minutes
-	public static final int LONG_DURATION = 6000;    // 5 minutes
+public class FoodValues {
+	public static final int BRIEF_DURATION = 600; // 30 seconds
+	public static final int SHORT_DURATION = 1200; // 1 minute
+	public static final int MEDIUM_DURATION = 3600; // 3 minutes
+	public static final int LONG_DURATION = 6000; // 5 minutes
 
 	// Raw Crops
 	public static final FoodProperties CABBAGE = food().nutrition(4).saturation(2).build();
@@ -39,13 +29,13 @@ public class FoodValues
 		food().nutrition(3).saturation(6).alwaysEdible().build();
 	public static final FoodProperties APPLE_CIDER =
 		food().nutrition(1).saturation(4).alwaysEdible()
-			.effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, MEDIUM_DURATION, 0), 1.0F).build();
+			.effect(new MobEffectInstance(MobEffects.ABSORPTION, MEDIUM_DURATION, 0), 1.0F).build();
 
 	// Basic Foods
 	public static final FoodProperties FRIED_EGG =
 		food().nutrition(4).saturation(3.5F).build();
 	public static final FoodProperties TOMATO_SAUCE =
-		food().nutrition(4).saturation(3.5F).usingConvertsTo(Items.BOWL).build();
+		food().nutrition(4).saturation(3.5F).build();
 	public static final FoodProperties WHEAT_DOUGH =
 		unsafeFood().nutrition(2).saturation(1.5F).build();
 	public static final FoodProperties RAW_PASTA =
@@ -94,18 +84,18 @@ public class FoodValues
 		food().nutrition(2).saturationModifier(0.1f).alwaysEdible().fast().build();
 	public static final FoodProperties CAKE_SLICE =
 		food().nutrition(3).saturation(3).alwaysEdible().fast()
-			.effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0, false, false), 1.0F).build();
+			.effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 0, false, false), 1.0F).build();
 	public static final FoodProperties PIE_SLICE =
 		food().nutrition(5).saturation(5).alwaysEdible().fast()
-			.effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F).build();
+			.effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F).build();
 	public static final FoodProperties PUMPKIN_PIE_SLICE =
 		food().nutrition(3).saturation(2).alwaysEdible().fast()
-			.effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F).build();
+			.effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1.0F).build();
 	public static final FoodProperties FRUIT_SALAD =
-		food().nutrition(8).saturation(10).usingConvertsTo(Items.BOWL).build();
+		food().nutrition(8).saturation(10).build();
 	public static final FoodProperties GLOW_BERRY_CUSTARD =
-		food().nutrition(8).saturation(9).alwaysEdible().usingConvertsTo(Items.GLASS_BOTTLE)
-			.effect(() -> new MobEffectInstance(MobEffects.GLOWING, 100, 0), 1.0F).build();
+		food().nutrition(8).saturation(9).alwaysEdible()
+			.effect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), 1.0F).build();
 
 	// Snacks
 	public static final FoodProperties RAW_SKEWER =
@@ -139,10 +129,10 @@ public class FoodValues
 
 	// Salads
 	public static final FoodProperties MIXED_SALAD =
-		food().nutrition(8).saturation(10).usingConvertsTo(Items.BOWL).build();
+		food().nutrition(8).saturation(10).build();
 	public static final FoodProperties NETHER_SALAD =
-		food().nutrition(5).saturationModifier(0.4f).usingConvertsTo(Items.BOWL)
-			.effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 240, 0), 0.3F).build();
+		food().nutrition(5).saturationModifier(0.4f)
+			.effect(new MobEffectInstance(MobEffects.CONFUSION, 240, 0), 0.3F).build();
 
 	// Crude Meals (tier 1)
 	public static final FoodProperties COOKED_RICE = meal(BRIEF_DURATION).nutrition(6).saturation(5).build();
@@ -178,7 +168,7 @@ public class FoodValues
 	public static final FoodProperties SHEPHERDS_PIE = fancyMeal().build();
 	public static final FoodProperties GLEAMING_SALAD = fancyMeal().build();
 
-	public static final FoodProperties DOG_FOOD = food().nutrition(4).saturation(2).usingConvertsTo(Items.BOWL).build();
+	public static final FoodProperties DOG_FOOD = food().nutrition(4).saturation(2).build();
 
 	// Vanilla SoupItems
 	public static final Map<Item, FoodProperties> VANILLA_SOUP_EFFECTS = (new ImmutableMap.Builder<Item, FoodProperties>())
@@ -194,12 +184,11 @@ public class FoodValues
 	}
 
 	public static FoodBuilder unsafeFood() {
-		return food().effect(() -> new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.3F);
+		return food().effect(new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.3F);
 	}
 
 	public static FoodBuilder meal(int nourishmentDuration) {
-		return food().usingConvertsTo(Items.BOWL)
-			.effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.value(), nourishmentDuration, 0, false, false), 1.0F);
+		return food().effect(nourishment(nourishmentDuration), 1.0F);
 	}
 
 	public static FoodBuilder crudeMeal() {
@@ -216,68 +205,5 @@ public class FoodValues
 
 	public static MobEffectInstance nourishment(int duration) {
 		return new MobEffectInstance(ModEffects.NOURISHMENT.value(), duration, 0, false, false);
-	}
-
-	/**
-	 * Variant of {@link FoodProperties.Builder} which lets you directly define the saturation value.
-	 */
-	public static class FoodBuilder
-	{
-		private int nutrition;
-		private float saturation;
-		private boolean canAlwaysEat;
-		private float eatSeconds = 1.6F;
-		private ItemStack usingConvertsTo = ItemStack.EMPTY;
-		private final List<Pair<MobEffectInstance, Float>> effects = Lists.newArrayList();
-
-		public FoodBuilder nutrition(int nutrition) {
-			this.nutrition = nutrition;
-			return this;
-		}
-
-		/**
-		 * Defines the saturation value directly.
-		 */
-		public FoodBuilder saturation(float saturation) {
-			this.saturation = saturation;
-			return this;
-		}
-
-		/**
-		 * Calculates saturation by multiplying the nutrition value (nutrition * modifier * 2).
-		 */
-		public FoodBuilder saturationModifier(float saturationModifier) {
-			this.saturation = FoodConstants.saturationByModifier(this.nutrition, saturationModifier);
-			return this;
-		}
-
-		public FoodBuilder alwaysEdible() {
-			this.canAlwaysEat = true;
-			return this;
-		}
-
-		public FoodBuilder eatSeconds(float eatSeconds) {
-			this.eatSeconds = eatSeconds;
-			return this;
-		}
-
-		public FoodBuilder fast() {
-			this.eatSeconds = 0.8F;
-			return this;
-		}
-
-		public FoodBuilder effect(java.util.function.Supplier<MobEffectInstance> effect, float probability) {
-			this.effects.add(Pair.of(effect.get(), probability));
-			return this;
-		}
-
-		public FoodBuilder usingConvertsTo(ItemLike item) {
-			this.usingConvertsTo = new ItemStack(item);
-			return this;
-		}
-
-		public FoodProperties build() {
-			return new FoodProperties(this.nutrition, this.saturation, this.canAlwaysEat, this.eatSeconds, usingConvertsTo.isEmpty() ? Optional.empty() : Optional.of(usingConvertsTo), this.effects.build());
-		}
 	}
 }

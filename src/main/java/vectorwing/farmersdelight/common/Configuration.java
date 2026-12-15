@@ -11,8 +11,7 @@ import vectorwing.farmersdelight.lib.mlconfigs.ModConfigHolder;
 import java.util.List;
 import java.util.function.Supplier;
 
-public class Configuration
-{
+public class Configuration {
 	public static ModConfigHolder COMMON_CONFIG;
 	public static ModConfigHolder CLIENT_CONFIG;
 

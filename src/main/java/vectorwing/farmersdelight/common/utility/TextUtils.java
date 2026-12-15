@@ -1,14 +1,10 @@
 package vectorwing.farmersdelight.common.utility;
 
-import com.google.common.collect.Lists;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
@@ -16,17 +12,17 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
+import com.mojang.datafixers.util.Pair;
 import vectorwing.farmersdelight.FarmersDelight;
 
+import com.google.common.collect.Lists;
 import java.util.List;
-import java.util.function.Consumer;
+import java.util.Map;
 
 /**
  * Util for obtaining and formatting ITextComponents for use across the mod.
  */
-public class TextUtils
-{
+public class TextUtils {
 	public static final MutableComponent PLACEABLE = tooltip("placeable").withStyle(ChatFormatting.DARK_GRAY).withStyle(ChatFormatting.ITALIC);
 	public static final MutableComponent PLACEABLE_SNEAKING = tooltip("placeable_sneaking").withStyle(ChatFormatting.DARK_GRAY).withStyle(ChatFormatting.ITALIC);
 	public static final MutableComponent DEBUG_ITEM = tooltip("debug_item").withStyle(ChatFormatting.RED);
@@ -35,7 +31,7 @@ public class TextUtils
 	 * Syntactic sugar for custom translation keys. Always prefixed with the mod's ID in lang files (e.g. farmersdelight.your.key.here).
 	 */
 	public static MutableComponent getTranslation(String key, Object... args) {
-		return TextComponent.tr(FarmersDelight.MOD_ID + "." + key, args);
+		return new TranslatableComponent(FarmersDelight.MOD_ID + "." + key, args);
 	}
 
 	/**
@@ -47,7 +43,7 @@ public class TextUtils
 	 * @param args            Additional values to be keyed into the text, through markers such as %s
 	 */
 	public static MutableComponent getTextWithType(String translationType, String translationKey, Object... args) {
-		return Component.translatable(translationType + "." + FarmersDelight.MOD_ID + "." + translationKey, args);
+		return new TranslatableComponent(translationType + "." + FarmersDelight.MOD_ID + "." + translationKey, args);
 	}
 
 	public static MutableComponent block(String key, Object... args) {
@@ -81,56 +77,60 @@ public class TextUtils
 	/**
 	 * An alternate version of PotionUtils.addPotionTooltip, that obtains the item's food property potion effects instead.
 	 */
-	public static void addFoodEffectTooltip(ItemStack stack, Consumer<Component> tooltipAdder, float durationFactor, float tickRate) {
-		FoodProperties foodStats = stack.get(DataComponents.FOOD);
-		if (foodStats == null) {
+	public static void addFoodEffectTooltip(ItemStack stack, List<Component> tooltip, float durationFactor) {
+		FoodProperties foodStats = stack.getItem().getFoodProperties();
+		if (foodStats == null)
 			return;
-		}
 
-		List<FoodProperties.PossibleEffect> effectList = foodStats.effects();
-		List<Pair<Holder<Attribute>, AttributeModifier>> attributeList = Lists.newArrayList();
+		List<Pair<MobEffectInstance, Float>> effectList = foodStats.getEffects();
+		List<Pair<Attribute, AttributeModifier>> attributeList = Lists.newArrayList();
 		MutableComponent mutableComponent;
 
 		if (!effectList.isEmpty()) {
-			for (FoodProperties.PossibleEffect possibleEffect : effectList) {
-				MobEffectInstance instance = possibleEffect.effect();
-				mutableComponent = Component.translatable(instance.getDescriptionId());
-				MobEffect effect = instance.getEffect().value();
-				effect.createModifiers(instance.getAmplifier(), (attributeHolder, attributeModifier) -> {
-					attributeList.add(new Pair<>(attributeHolder, attributeModifier));
-				});
+			for (var pair : effectList) {
+				MobEffectInstance instance = pair.getFirst();
+				mutableComponent = new TranslatableComponent(instance.getDescriptionId());
+				MobEffect effect = instance.getEffect();
+				Map<Attribute, AttributeModifier> attributeMap = effect.getAttributeModifiers();
+				if (!attributeMap.isEmpty()) {
+					for (Map.Entry<Attribute, AttributeModifier> entry : attributeMap.entrySet()) {
+						AttributeModifier rawModifier = entry.getValue();
+						AttributeModifier modifier = new AttributeModifier(rawModifier.getName(), effect.getAttributeModifierValue(instance.getAmplifier(), rawModifier), rawModifier.getOperation());
+						attributeList.add(new Pair<>(entry.getKey(), modifier));
+					}
+				}
 
 				if (instance.getAmplifier() > 0) {
-					mutableComponent = Component.translatable("potion.withAmplifier", mutableComponent, Component.translatable("potion.potency." + instance.getAmplifier()));
+					mutableComponent = new TranslatableComponent("potion.withAmplifier", mutableComponent, new TranslatableComponent("potion.potency." + instance.getAmplifier()));
 				}
 
 				if (instance.getDuration() > 20) {
-					mutableComponent = Component.translatable("potion.withDuration", mutableComponent, MobEffectUtil.formatDuration(instance, durationFactor, tickRate));
+					mutableComponent = new TranslatableComponent("potion.withDuration", mutableComponent, MobEffectUtil.formatDuration(instance, durationFactor));
 				}
 
-				tooltipAdder.accept(mutableComponent.withStyle(effect.getCategory().getTooltipFormatting()));
+				tooltip.add(mutableComponent.withStyle(effect.getCategory().getTooltipFormatting()));
 			}
 		}
 
 		if (!attributeList.isEmpty()) {
-			tooltipAdder.accept(CommonComponents.EMPTY);
-			tooltipAdder.accept(Component.translatable("potion.whenDrank").withStyle(ChatFormatting.DARK_PURPLE));
+			tooltip.add(TextComponent.EMPTY);
+			tooltip.add(new TranslatableComponent("potion.whenDrank").withStyle(ChatFormatting.DARK_PURPLE));
 
-			for (Pair<Holder<Attribute>, AttributeModifier> pair : attributeList) {
-				AttributeModifier attributemodifier = pair.getSecond();
-				double amount = attributemodifier.amount();
+			for (Pair<Attribute, AttributeModifier> pair : attributeList) {
+				AttributeModifier mod = pair.getSecond();
+				double amount = mod.getAmount();
 				double formattedAmount;
-				if (attributemodifier.operation() != AttributeModifier.Operation.ADD_MULTIPLIED_BASE && attributemodifier.operation() != AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL) {
-					formattedAmount = attributemodifier.amount();
+				if (mod.getOperation() != AttributeModifier.Operation.MULTIPLY_BASE && mod.getOperation() != AttributeModifier.Operation.MULTIPLY_TOTAL) {
+					formattedAmount = mod.getAmount();
 				} else {
-					formattedAmount = attributemodifier.amount() * 100.0;
+					formattedAmount = mod.getAmount() * 100.0;
 				}
 
 				if (amount > 0.0) {
-					tooltipAdder.accept(Component.translatable("attribute.modifier.plus." + attributemodifier.operation().id(), new Object[]{ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(formattedAmount), Component.translatable(((Attribute) ((Holder) pair.getFirst()).value()).getDescriptionId())}).withStyle(ChatFormatting.BLUE));
+					tooltip.add(new TranslatableComponent("attribute.modifier.plus." + mod.getOperation().toValue(), ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(formattedAmount), new TranslatableComponent(pair.getFirst().getDescriptionId())).withStyle(ChatFormatting.BLUE));
 				} else if (amount < 0.0) {
 					formattedAmount *= -1.0;
-					tooltipAdder.accept(Component.translatable("attribute.modifier.take." + attributemodifier.operation().id(), new Object[]{ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(formattedAmount), Component.translatable(((Attribute) ((Holder) pair.getFirst()).value()).getDescriptionId())}).withStyle(ChatFormatting.RED));
+					tooltip.add((new TranslatableComponent("attribute.modifier.take." + mod.getOperation().toValue(), ItemStack.ATTRIBUTE_MODIFIER_FORMAT.format(formattedAmount), new TranslatableComponent(pair.getFirst().getDescriptionId()))).withStyle(ChatFormatting.RED));
 				}
 			}
 		}

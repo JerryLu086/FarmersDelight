@@ -2,8 +2,7 @@ package vectorwing.farmersdelight.common.item;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
@@ -13,16 +12,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
+import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
-;
-
-public class ConsumableItem extends Item
-{
+public class ConsumableItem extends Item {
 	protected final boolean hasFoodEffectTooltip;
 	protected final boolean hasCustomTooltip;
 
@@ -50,13 +46,11 @@ public class ConsumableItem extends Item
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
-		if (!level.isClientSide) {
+		if (!level.isClientSide)
 			this.affectConsumer(stack, level, consumer);
-		}
 
 		ItemStack containerStack = stack.getRecipeRemainder();
-
-		if (stack.get(DataComponents.FOOD) != null) {
+		if (stack.getItem().getFoodProperties() != null) {
 			super.finishUsingItem(stack, level, consumer);
 		} else {
 			Player player = consumer instanceof Player ? (Player) consumer : null;
@@ -86,17 +80,16 @@ public class ConsumableItem extends Item
 	/**
 	 * Override this to apply changes to the consumer (e.g. curing effects).
 	 */
-	public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
-	}
+	public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag isAdvanced) {
+	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
 		if (Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
 			if (this.hasCustomTooltip) {
-				tooltip.add(TextUtils.tooltip(BuiltInRegistries.ITEM.getKey(this).getPath()).withStyle(ChatFormatting.BLUE));
+				tooltip.add(TextUtils.tooltip(Registry.ITEM.getKey(this).getPath()).withStyle(ChatFormatting.BLUE));
 			}
 			if (this.hasFoodEffectTooltip) {
-				TextUtils.addFoodEffectTooltip(stack, tooltip::add, 1.0F, context.tickRate());
+				TextUtils.addFoodEffectTooltip(stack, tooltip, 1.0F);
 			}
 		}
 	}

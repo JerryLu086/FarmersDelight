@@ -29,8 +29,8 @@ public class CommonEvents {
             FoodProperties soupEffects = FoodValues.VANILLA_SOUP_EFFECTS.get(food);
 
             if (soupEffects != null) {
-                for (FoodProperties.PossibleEffect effect : soupEffects.effects()) {
-                    livingEntity.addEffect(effect.effect());
+                for (var effect : soupEffects.getEffects()) {
+                    livingEntity.addEffect(effect.getFirst());
                 }
             }
         }

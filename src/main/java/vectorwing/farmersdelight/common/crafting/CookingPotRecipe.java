@@ -4,6 +4,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -15,14 +16,13 @@ import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
-import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
 import org.jetbrains.annotations.Nullable;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 
-public class CookingPotRecipe implements Recipe<RecipeWrapper> {
+public class CookingPotRecipe implements Recipe<Container> {
 	public static final int INPUT_SLOTS = 6;
 
 	private final ResourceLocation id;
@@ -84,7 +84,7 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper> {
 	}
 
 	@Override
-	public ItemStack assemble(RecipeWrapper inv) {
+	public ItemStack assemble(Container inv) {
 		return this.output.copy();
 	}
 
@@ -97,7 +97,7 @@ public class CookingPotRecipe implements Recipe<RecipeWrapper> {
 	}
 
 	@Override
-	public boolean matches(RecipeWrapper inv, Level level) {
+	public boolean matches(Container inv, Level level) {
 		StackedContents stackedContents = new StackedContents();
 		int i = 0;
 

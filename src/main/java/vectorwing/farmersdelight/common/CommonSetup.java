@@ -19,7 +19,7 @@ public class CommonSetup
 	}
 
 	public static void registerDispenserBehaviors() {
-		DispenserBlock.registerProjectileBehavior(ModItems.ROTTEN_TOMATO.get());
+		// DispenserBlock.registerProjectileBehavior(ModItems.ROTTEN_TOMATO.get());
 	}
 
 	public static void registerItemSetAdditions() {
