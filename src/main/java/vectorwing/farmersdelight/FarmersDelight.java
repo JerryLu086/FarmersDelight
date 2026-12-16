@@ -37,7 +37,6 @@ public class FarmersDelight implements ModInitializer {
 		ModEnchantments.touch();
 		ModEffects.touch();
 		ModParticleTypes.touch();
-		ModDataComponents.touch();
 		ModEntityTypes.touch();
 		ModBlockEntityTypes.touch();
 		ModMenuTypes.touch();

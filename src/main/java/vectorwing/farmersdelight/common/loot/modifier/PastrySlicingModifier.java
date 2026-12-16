@@ -1,7 +1,5 @@
 package vectorwing.farmersdelight.common.loot.modifier;
 
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -10,12 +8,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.common.block.PieBlock;
 import vectorwing.farmersdelight.lib.LootModifier;
 
-public class PastrySlicingModifier extends LootModifier
-{
+import org.jetbrains.annotations.NotNull;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
+public class PastrySlicingModifier extends LootModifier {
 
 	public static final int MAX_CAKE_BITES = 7;
 	public static final int MAX_PIE_BITES = 4;

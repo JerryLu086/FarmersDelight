@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
 
-public class RopeItem extends BlockItem
-{
+public class RopeItem extends BlockItem {
+
 	public RopeItem(Block block, Properties properties) {
 		super(block, properties);
 	}

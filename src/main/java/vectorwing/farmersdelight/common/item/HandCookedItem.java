@@ -4,6 +4,7 @@ import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -11,8 +12,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
@@ -26,8 +25,8 @@ import java.util.Optional;
  * <br><br>
  * When used, the item checks if a valid campfire cooking recipe exists; if one does, it will cook the item on the player's hand over 6 seconds by default.
  */
-public class HandCookedItem extends Item
-{
+public class HandCookedItem extends Item {
+
 	public HandCookedItem(Properties properties) {
 		super(properties);
 	}
@@ -36,9 +35,9 @@ public class HandCookedItem extends Item
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack skewerStack = player.getItemInHand(hand);
 		if (GameplayUtils.isPlayerNearHeatSource(player, level)) {
-			Optional<RecipeHolder<CampfireCookingRecipe>> recipeHolder = RecipeUtils.getCampfireCookingRecipe(skewerStack, level);
-			if (recipeHolder.isPresent()) {
-				skewerStack.set(ModDataComponents.COOKING_TIME_LENGTH.get(), 120);
+			Optional<CampfireCookingRecipe> optional = RecipeUtils.getCampfireCookingRecipe(skewerStack, level);
+			if (optional.isPresent()) {
+				skewerStack.getOrCreateTag().putInt(ModDataComponents.COOKING_TIME_LENGTH, 120);
 				player.startUsingItem(hand);
 				return InteractionResultHolder.consume(skewerStack);
 			}
@@ -48,25 +47,25 @@ public class HandCookedItem extends Item
 
 	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-		if (entity instanceof Player player && !player.getUseItem().equals(stack)) {
-			stack.remove(ModDataComponents.COOKING_TIME_LENGTH.get());
-		}
+		if (entity instanceof Player player && !player.getUseItem().equals(stack))
+			stack.getOrCreateTag().remove(ModDataComponents.COOKING_TIME_LENGTH);
 	}
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-		stack.remove(ModDataComponents.COOKING_TIME_LENGTH.get());
+		stack.getOrCreateTag().remove(ModDataComponents.COOKING_TIME_LENGTH);
 	}
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-		if (!stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
+		var tag = stack.getOrCreateTag();
+		if (!tag.contains(ModDataComponents.COOKING_TIME_LENGTH)) {
 			return super.finishUsingItem(stack, level, entity);
 		}
 		if (entity instanceof Player player) {
-			Optional<RecipeHolder<CampfireCookingRecipe>> recipeHolder = RecipeUtils.getCampfireCookingRecipe(stack, level);
-			recipeHolder.ifPresent((recipe) -> {
-				ItemStack resultStack = recipe.value().assemble(new SingleRecipeInput(stack), level.registryAccess());
+			Optional<CampfireCookingRecipe> optional = RecipeUtils.getCampfireCookingRecipe(stack, level);
+			optional.ifPresent((recipe) -> {
+				ItemStack resultStack = recipe.assemble(new SimpleContainer(stack));
 				if (!player.getInventory().add(resultStack)) {
 					player.drop(resultStack, false);
 				}
@@ -75,26 +74,27 @@ public class HandCookedItem extends Item
 					CriteriaTriggers.USING_ITEM.trigger((ServerPlayer) player, stack);
 				}
 			});
-			stack.remove(ModDataComponents.COOKING_TIME_LENGTH.get());
+			tag.remove(ModDataComponents.COOKING_TIME_LENGTH);
 		}
 		return stack;
 	}
 
 	@Override
-	public int getUseDuration(ItemStack stack, LivingEntity entity) {
-		return stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())
-			? stack.getOrDefault(ModDataComponents.COOKING_TIME_LENGTH.get(), 0)
-			: super.getUseDuration(stack, entity);
+	public int getUseDuration(ItemStack stack) {
+		var tag = stack.getOrCreateTag();
+		return tag.contains(ModDataComponents.COOKING_TIME_LENGTH)
+			? tag.getInt(ModDataComponents.COOKING_TIME_LENGTH) : super.getUseDuration(stack);
 	}
 
+	@Override
 	public UseAnim getUseAnimation(ItemStack stack) {
-		return stack.has(ModDataComponents.COOKING_TIME_LENGTH.get()) ? UseAnim.NONE : super.getUseAnimation(stack);
+		return stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH) ? UseAnim.NONE : super.getUseAnimation(stack);
 	}
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		if (stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
-			return Math.round(13.0F - (float) ClientRenderUtils.getClientPlayerHack().getUseItemRemainingTicks() * 13.0F / (float) this.getUseDuration(stack, ClientRenderUtils.getClientPlayerHack()));
+		if (stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH)) {
+			return Math.round(13.0F - (float) ClientRenderUtils.getClientPlayerHack().getUseItemRemainingTicks() * 13.0F / (float) this.getUseDuration(stack));
 		} else {
 			return super.getBarWidth(stack);
 		}
@@ -102,13 +102,13 @@ public class HandCookedItem extends Item
 
 	@Override
 	public int getBarColor(ItemStack stack) {
-		if (stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
+		if (stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH)) {
 			return 0xFF8B4F;
 		} else return super.getBarColor(stack);
 	}
 
 	@Override
 	public boolean isBarVisible(ItemStack stack) {
-		return super.isBarVisible(stack) || stack.has(ModDataComponents.COOKING_TIME_LENGTH.get());
+		return super.isBarVisible(stack) || stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH);
 	}
 }

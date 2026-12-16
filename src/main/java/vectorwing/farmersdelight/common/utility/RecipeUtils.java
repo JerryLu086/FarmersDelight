@@ -2,6 +2,7 @@ package vectorwing.farmersdelight.common.utility;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
@@ -25,10 +26,10 @@ public class RecipeUtils {
 		return BuiltInRegistries.ITEM.getKey(item.asItem()).getPath();
 	}
 
-	public static Optional<RecipeHolder<CampfireCookingRecipe>> getCampfireCookingRecipe(ItemStack stack, Level level) {
+	public static Optional<CampfireCookingRecipe> getCampfireCookingRecipe(ItemStack stack, Level level) {
 		if (stack.isEmpty()) {
 			return Optional.empty();
 		}
-		return level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SingleRecipeInput(stack), level);
+		return level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SimpleContainer(stack), level);
 	}
 }

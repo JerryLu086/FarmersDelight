@@ -8,8 +8,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
 import vectorwing.farmersdelight.lib.LootModifier;
 
-public class ReplaceItemModifier extends LootModifier
-{
+public class ReplaceItemModifier extends LootModifier {
 
 	private final Item removedItem;
 	private final Item addedItem;

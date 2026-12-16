@@ -10,8 +10,8 @@ import net.minecraft.world.item.UseAnim;
  * Variant of FoodItem that sounds and animates like a drink.
  * It expects the drink to have food properties.
  */
-public class DrinkItem extends FoodItem
-{
+public class DrinkItem extends FoodItem {
+
 	public DrinkItem(Properties properties) {
 		super(properties);
 	}

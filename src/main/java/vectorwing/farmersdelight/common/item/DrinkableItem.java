@@ -9,8 +9,8 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
-public class DrinkableItem extends ConsumableItem
-{
+public class DrinkableItem extends ConsumableItem {
+
 	public DrinkableItem(Properties properties) {
 		super(properties);
 	}

@@ -2,7 +2,6 @@ package vectorwing.farmersdelight.common.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -17,8 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -27,7 +24,6 @@ import net.minecraft.world.level.block.CarvedPumpkinBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
@@ -64,20 +60,17 @@ public class KnifeItem extends DiggerItem {
 
 	@Override
 	public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		stack.hurtAndBreak(1, attacker, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 		return true;
 	}
 
-	public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-		stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
-	}
-
-    @Override
-    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
-        if (enchantment.is(Enchantments.SWEEPING_EDGE)) {
-            return false;
-        }
-        return super.canBeEnchantedWith(stack, enchantment, context);
-    }
+    // @Override
+    // public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
+    //     if (enchantment.is(Enchantments.SWEEPING_EDGE)) {
+    //         return false;
+    //     }
+    //     return super.canBeEnchantedWith(stack, enchantment, context);
+    // }
 
     public static class KnifeEvents {
         public static double onKnifeKnockback(double strength, LivingEntity entity) {
@@ -153,7 +146,7 @@ public class KnifeItem extends DiggerItem {
 				ItemEntity itemEntity = new ItemEntity(level, (double) pos.getX() + 0.5D + (double) direction.getStepX() * 0.65D, (double) pos.getY() + 0.1D, (double) pos.getZ() + 0.5D + (double) direction.getStepZ() * 0.65D, new ItemStack(Items.PUMPKIN_SEEDS, 4));
 				itemEntity.setDeltaMovement(0.05D * (double) direction.getStepX() + level.random.nextDouble() * 0.02D, 0.05D, 0.05D * (double) direction.getStepZ() + level.random.nextDouble() * 0.02D);
 				level.addFreshEntity(itemEntity);
-				toolStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
+				toolStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(context.getHand()));
 			}
 			return InteractionResult.sidedSuccess(level.isClientSide);
 		} else {

@@ -1,20 +1,15 @@
 package vectorwing.farmersdelight.common.registry;
 
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
-import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.effect.NourishmentEffect;
-import vectorwing.farmersdelight.common.effect.ComfortEffect;
 
-import static vectorwing.farmersdelight.lib.Mods.*;
+import java.util.function.Supplier;
 
-// FIXME FIXME FIXME
-public class ModEffects
-{
-	public static final Holder<MobEffect> NOURISHMENT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, FARMERS_DELIGHT.path("nourishment"), new NourishmentEffect());
-	public static final Holder<MobEffect> COMFORT = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, FARMERS_DELIGHT.path("comfort"), new ComfortEffect());
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
+
+public class ModEffects {
+
+	public static final Supplier<MobEffect> NOURISHMENT = registerEffect("nourishment", () -> new NourishmentEffect());
 
 	public static void touch() {
 

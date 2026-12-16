@@ -4,8 +4,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class PopsicleItem extends ConsumableItem
-{
+public class PopsicleItem extends ConsumableItem {
+
 	public PopsicleItem(Properties properties) {
 		super(properties);
 	}

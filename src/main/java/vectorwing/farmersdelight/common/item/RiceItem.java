@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
-public class RiceItem extends ItemNameBlockItem
-{
+public class RiceItem extends ItemNameBlockItem {
+
 	public RiceItem(Block block, Properties properties) {
 		super(block, properties);
 	}

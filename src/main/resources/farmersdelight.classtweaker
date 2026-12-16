@@ -46,3 +46,5 @@ transitive-extend-enum net/minecraft/client/RecipeBookCategories FD_COOKING_MISC
 
 transitive-extend-enum net/minecraft/client/model/HumanoidModel$ArmPose FD_SKILLET_FLIP
 transitive-extend-enum net/minecraft/client/model/HumanoidModel$ArmPose FD_HAND_COOKING
+
+transitive-extend-enum net/minecraft/world/item/enchantment/EnchantmentCategory FD_KNIFE

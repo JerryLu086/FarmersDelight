@@ -34,8 +34,7 @@ import org.jetbrains.annotations.Nullable;
 import com.google.common.collect.Lists;
 import java.util.List;
 
-public class DogFoodItem extends ConsumableItem
-{
+public class DogFoodItem extends ConsumableItem {
 	public static final List<MobEffectInstance> EFFECTS = Lists.newArrayList(
 			new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 6000, 0),
 			new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0),

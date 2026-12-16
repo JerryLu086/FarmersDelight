@@ -6,15 +6,15 @@ import vectorwing.farmersdelight.common.entity.RottenTomatoEntity;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegistryHelper.regEntity;
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
 public class ModEntityTypes {
-    public static final Supplier<EntityType<RottenTomatoEntity>> ROTTEN_TOMATO = regEntity("rotten_tomato", () -> (
+    public static final Supplier<EntityType<RottenTomatoEntity>> ROTTEN_TOMATO = registerEntity("rotten_tomato", () -> (
             EntityType.Builder.<RottenTomatoEntity>of(RottenTomatoEntity::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
-                    .build()));
+                    .build("rotten_tomato")));
 
 	public static void touch() {
 
