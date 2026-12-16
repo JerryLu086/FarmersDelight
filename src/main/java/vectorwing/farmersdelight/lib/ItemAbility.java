@@ -3,7 +3,7 @@ package vectorwing.farmersdelight.lib;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
-import vectorwing.farmersdelight.common.tag.CommonTags;
+import vectorwing.farmersdelight.common.tags.CommonTags;
 
 import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;

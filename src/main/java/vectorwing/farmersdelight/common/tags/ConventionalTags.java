@@ -1,17 +1,18 @@
-package vectorwing.farmersdelight.common.tag;
+package vectorwing.farmersdelight.common.tags;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Registry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 /**
  * References to tags under the c namespace.
  * These tags are generally used for crafting recipes across different mods within Fabric.
  */
-public class ConventionalTags
-{
+public class ConventionalTags {
+
 	// Blocks that are efficiently mined with a Knife.
 	public static final TagKey<Block> MINEABLE_WITH_KNIFE = cBlockTag("mineable/knife");
 
@@ -64,8 +65,8 @@ public class ConventionalTags
 	public static final TagKey<Item> FOODS_VEGETABLES_TOMATO = cItemTag("foods/vegetables/tomatoes");
 
 	public static final TagKey<Item> GRAINS = cItemTag("grains");
-	public static final TagKey<Item> GRAINS_WHEATS = cItemTag("grains/wheat");
-	public static final TagKey<Item> GRAINS_RICES = cItemTag("grains/rice");
+	public static final TagKey<Item> GRAINS_WHEAT = cItemTag("grains/wheat");
+	public static final TagKey<Item> GRAINS_RICE = cItemTag("grains/rice");
 
 	public static final TagKey<Item> MILKS = cItemTag("milks");
 	public static final TagKey<Item> MILK_BUCKET = cItemTag("milks/milk_buckets");
@@ -83,11 +84,10 @@ public class ConventionalTags
 	public static final TagKey<Item> DRINKS_MILK = cItemTag("drinks/milk");
 
 	private static TagKey<Block> cBlockTag(String path) {
-		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path));
+		return TagKey.create(Registry.BLOCK_REGISTRY, COMMON.path(path));
 	}
 
 	private static TagKey<Item> cItemTag(String path) {
-		return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+		return TagKey.create(Registry.ITEM_REGISTRY, COMMON.path(path));
 	}
-
 }

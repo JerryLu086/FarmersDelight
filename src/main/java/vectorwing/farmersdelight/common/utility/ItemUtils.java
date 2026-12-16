@@ -15,7 +15,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.item.KnifeItem;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModItemTags;
 import vectorwing.farmersdelight.lib.ItemAbility;
 import io.github.fabricators_of_create.porting_lib.transfer.item.ItemStackHandler;
 
@@ -37,7 +37,7 @@ public class ItemUtils
 	}
 
 	public static boolean isKnife(ItemStack stack) {
-		return isValidTool(stack, KnifeItem.KNIFE_HARVEST, ModTags.Items.KNIVES);
+		return isValidTool(stack, KnifeItem.KNIFE_HARVEST, ModItemTags.KNIVES);
 	}
 
 	public static void dropItems(Level level, BlockPos pos, ItemStackHandler inventory) {

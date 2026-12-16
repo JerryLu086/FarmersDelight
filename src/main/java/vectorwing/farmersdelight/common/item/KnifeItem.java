@@ -30,7 +30,8 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
+import vectorwing.farmersdelight.common.tags.ModItemTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.lib.ItemAbility;
 
@@ -49,7 +50,7 @@ public class KnifeItem extends DiggerItem {
 	public static final Set<ItemAbility> KNIFE_ACTIONS = Set.of(ItemAbility.SHEARS_CARVE, ItemAbility.SWORD_DIG, KNIFE_DIG, KNIFE_HARVEST);
 
 	public KnifeItem(Tier tier, float attackDamage, float attackSpeed, Properties properties) {
-		super(attackDamage, attackSpeed, tier, ModTags.Blocks.MINEABLE_WITH_KNIFE, properties);
+		super(attackDamage, attackSpeed, tier, ModBlockTags.MINEABLE_WITH_KNIFE, properties);
 	}
 
     public static void init() {
@@ -102,7 +103,7 @@ public class KnifeItem extends DiggerItem {
             BlockState state = level.getBlockState(pos);
             Block block = state.getBlock();
 
-            if (state.is(ModTags.Blocks.DROPS_CAKE_SLICE)) {
+            if (state.is(ModBlockTags.DROPS_CAKE_SLICE)) {
                 level.setBlock(pos, Blocks.CAKE.defaultBlockState().setValue(CakeBlock.BITES, 1), 3);
                 Block.dropResources(state, level, pos);
                 ItemUtils.spawnItemEntity(level, new ItemStack(ModItems.CAKE_SLICE.get()),
@@ -143,7 +144,7 @@ public class KnifeItem extends DiggerItem {
 		BlockState state = level.getBlockState(pos);
 		Direction facing = context.getClickedFace();
 
-		if (state.getBlock() == Blocks.PUMPKIN && toolStack.is(ModTags.Items.KNIVES)) {
+		if (state.getBlock() == Blocks.PUMPKIN && toolStack.is(ModItemTags.KNIVES)) {
 			Player player = context.getPlayer();
 			if (player != null && !level.isClientSide) {
 				Direction direction = facing.getAxis() == Direction.Axis.Y ? player.getDirection().getOpposite() : facing;

@@ -28,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.SoilUtils;
 
@@ -128,7 +128,7 @@ public class MushroomColonyBlock extends BushBlock implements BonemealableBlock 
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
 		int age = state.getValue(COLONY_AGE);
 		BlockState groundState = level.getBlockState(pos.below());
-		if (age < getMaxAge() && groundState.is(ModTags.Blocks.MUSHROOM_COLONY_GROWABLE_ON) &&  random.nextInt(4) == 0) {
+		if (age < getMaxAge() && groundState.is(ModBlockTags.MUSHROOM_COLONY_GROWABLE_ON) &&  random.nextInt(4) == 0) {
 			level.setBlock(pos, state.setValue(COLONY_AGE, age + 1), 2);
 		}
 	}

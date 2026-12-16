@@ -27,9 +27,8 @@ public record FlipSkilletPacket() implements C2SPacket {
 	public void handle(MinecraftServer minecraftServer, ServerPlayer serverPlayer,
 					   ServerGamePacketListenerImpl serverGamePacketListener, PacketSender packetSender) {
 		ItemStack stack = serverPlayer.getUseItem();
-		if (stack.getItem() instanceof SkilletItem) {
+		if (stack.getItem() instanceof SkilletItem)
 			stack.getOrCreateTag().putLong(ModDataComponents.SKILLET_FLIP_TIMESTAMP, serverPlayer.level.getGameTime());
-		}
 	}
 
 	@Override

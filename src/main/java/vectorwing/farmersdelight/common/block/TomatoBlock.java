@@ -28,7 +28,7 @@ import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 
 import org.jetbrains.annotations.Nullable;
 import java.util.Random;
@@ -154,7 +154,7 @@ public class TomatoBlock extends CropBlock {
 
 	protected boolean canClimbBlock(BlockState state) {
 		return Configuration.ENABLE_TOMATO_VINE_CLIMBING_TAGGED_ROPES.get()
-				   ? state.is(ModTags.Blocks.ROPES) : state.is(ModBlocks.ROPE.get());
+				   ? state.is(ModBlockTags.ROPES) : state.is(ModBlocks.ROPE.get());
 	}
 
 	@javax.annotation.Nullable

@@ -14,7 +14,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModItemTags;
 
 import java.util.Random;
 
@@ -52,7 +52,7 @@ public class CuttingBoardRenderer implements BlockEntityRenderer<CuttingBoardBlo
 
 			if (cuttingBoard.isItemCarvingBoard()) {
 				renderItemCarved(poseStack, direction, stack);
-			} else if (isBlockItem && !stack.is(ModTags.Items.FLAT_ON_CUTTING_BOARD)) {
+			} else if (isBlockItem && !stack.is(ModItemTags.FLAT_ON_CUTTING_BOARD)) {
 				renderBlock(poseStack, direction, xOffset, i, zOffset);
 			} else {
 				renderItemLayingDown(poseStack, direction, xOffset, i, zOffset);

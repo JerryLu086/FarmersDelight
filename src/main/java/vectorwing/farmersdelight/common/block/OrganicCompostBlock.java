@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 
 public class OrganicCompostBlock extends Block {
 	public static IntegerProperty COMPOSTING = IntegerProperty.create("composting", 0, 7);
@@ -47,7 +47,7 @@ public class OrganicCompostBlock extends Block {
 
 		for (BlockPos neighborPos : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
 			BlockState neighborState = level.getBlockState(neighborPos);
-			if (neighborState.is(ModTags.Blocks.COMPOST_ACTIVATORS)) {
+			if (neighborState.is(ModBlockTags.COMPOST_ACTIVATORS)) {
 				chance += 0.02F;
 			}
 			if (neighborState.getFluidState().is(FluidTags.WATER)) {

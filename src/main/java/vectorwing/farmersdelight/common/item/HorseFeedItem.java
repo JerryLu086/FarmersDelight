@@ -26,7 +26,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModParticleTypes;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModEntityTags;
 import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
@@ -55,7 +55,7 @@ public class HorseFeedItem extends Item
 
             ItemStack heldStack = player.getItemInHand(hand);
 
-            if (target instanceof LivingEntity entity && target.getType().is(ModTags.EntityTypes.HORSE_FEED_USERS)) {
+            if (target instanceof LivingEntity entity && target.getType().is(ModEntityTags.HORSE_FEED_USERS)) {
                 boolean isTameable = entity instanceof AbstractHorse;
 
                 if (entity.isAlive() && (!isTameable || ((AbstractHorse) entity).isTamed()) && heldStack.getItem().equals(ModItems.HORSE_FEED.get())) {

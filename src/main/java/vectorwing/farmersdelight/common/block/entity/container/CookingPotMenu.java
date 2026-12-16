@@ -14,10 +14,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
+import vectorwing.farmersdelight.common.tags.ModItemTags;
 import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModMenuTypes;
-import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 import vectorwing.farmersdelight.lib.inventory.ItemHandlerSlot;
 
@@ -122,7 +122,7 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 					return ItemStack.EMPTY;
 				}
 			} else if (index > INDEX_OUTPUT) {
-				if (slotStack.is(ModTags.Items.SERVING_CONTAINERS) || slotStack.is(blockEntity.getContainer().getItem())) {
+				if (slotStack.is(ModItemTags.SERVING_CONTAINERS) || slotStack.is(blockEntity.getContainer().getItem())) {
 					if (!this.moveItemStackTo(slotStack, INDEX_CONTAINER, INDEX_OUTPUT, false)) {
 						return ItemStack.EMPTY;
 					}

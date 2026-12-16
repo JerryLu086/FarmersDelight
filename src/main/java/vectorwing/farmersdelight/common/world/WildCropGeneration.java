@@ -28,7 +28,7 @@ import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
 import vectorwing.farmersdelight.common.registry.ModBiomeFeatures;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguration;
 import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
 
@@ -100,7 +100,7 @@ public class WildCropGeneration
 				BlockTags.DIRT
 		));
 		context.register(FEATURE_PATCH_WILD_TOMATOES, wildCropConfiguredFeature(
-				ModBlocks.WILD_TOMATOES.get(), Blocks.DEAD_BUSH, ModTags.Blocks.TERRAIN
+				ModBlocks.WILD_TOMATOES.get(), Blocks.DEAD_BUSH, ModBlockTags.TERRAIN
 		));
 		context.register(FEATURE_PATCH_WILD_RICE, new ConfiguredFeature<>(
 				ModBiomeFeatures.WILD_RICE.get(),

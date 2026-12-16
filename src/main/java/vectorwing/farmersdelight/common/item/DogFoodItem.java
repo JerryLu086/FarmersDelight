@@ -25,7 +25,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModParticleTypes;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModEntityTags;
 import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
@@ -56,7 +56,7 @@ public class DogFoodItem extends ConsumableItem
 
 			ItemStack itemStack = player.getItemInHand(hand);
 
-            if (target instanceof LivingEntity entity && target.getType().is(ModTags.EntityTypes.DOG_FOOD_USERS)) {
+            if (target instanceof LivingEntity entity && target.getType().is(ModEntityTags.DOG_FOOD_USERS)) {
                 boolean isTameable = entity instanceof TamableAnimal;
 
                 if (entity.isAlive() && (!isTameable || ((TamableAnimal) entity).isTame()) && itemStack.getItem().equals(ModItems.DOG_FOOD.get())) {

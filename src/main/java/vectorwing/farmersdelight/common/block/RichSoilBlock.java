@@ -12,7 +12,7 @@ import vectorwing.farmersdelight.common.datamap.MushroomColony;
 import vectorwing.farmersdelight.common.network.payload.RichSoilBoostParticlesPacket;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModDataMaps;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 
 import java.util.Random;
 
@@ -45,19 +45,19 @@ public class RichSoilBlock extends Block {
 
 		BlockPos abovePos = pos.above();
 		BlockState aboveState = level.getBlockState(abovePos);
-		if (!aboveState.is(ModTags.Blocks.PLANTED_FROM_BELOW) && boostPlant(aboveState, abovePos, level)) {
+		if (!aboveState.is(ModBlockTags.PLANTED_FROM_BELOW) && boostPlant(aboveState, abovePos, level)) {
 			return;
 		}
 
 		BlockPos belowPos = pos.below();
 		BlockState belowState = level.getBlockState(belowPos);
-		if (belowState.is(ModTags.Blocks.PLANTED_FROM_BELOW)) {
+		if (belowState.is(ModBlockTags.PLANTED_FROM_BELOW)) {
 			boostPlant(belowState, belowPos, level);
 		}
 	}
 
 	public static boolean boostPlant(BlockState plantState, BlockPos plantPos, ServerLevel level) {
-		if (plantState.is(ModTags.Blocks.UNAFFECTED_BY_RICH_SOIL)) {
+		if (plantState.is(ModBlockTags.UNAFFECTED_BY_RICH_SOIL)) {
 			return false;
 		}
 		if (plantState.getBlock() instanceof BonemealableBlock growable) {

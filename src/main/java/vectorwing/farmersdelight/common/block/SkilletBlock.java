@@ -37,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import vectorwing.farmersdelight.common.block.entity.SkilletBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 
 import org.jetbrains.annotations.Nullable;
 import java.util.Random;
@@ -182,7 +182,7 @@ public class SkilletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 	}
 
 	private boolean getTrayState(LevelAccessor world, BlockPos pos) {
-		return world.getBlockState(pos.below()).is(ModTags.Blocks.TRAY_HEAT_SOURCES);
+		return world.getBlockState(pos.below()).is(ModBlockTags.TRAY_HEAT_SOURCES);
 	}
 
 	/**

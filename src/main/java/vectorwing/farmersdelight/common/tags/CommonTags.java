@@ -1,12 +1,11 @@
-package vectorwing.farmersdelight.common.tag;
+package vectorwing.farmersdelight.common.tags;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.core.Registry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 /**
  * References to common tags.
@@ -14,10 +13,10 @@ import net.minecraft.world.level.block.Block;
  * <p>
  * For add-ons: I recommend copying these as local tag references in your code, as these are not actual registries. The tags below are subject to changes which may break add-ons referencing them.
  */
-public class CommonTags
-{
-	public static class Blocks
-	{
+public class CommonTags {
+
+	public static class Blocks {
+
 		// Blocks that are efficiently mined with a Knife.
 		public static final TagKey<Block> MINEABLE_WITH_KNIFE = commonBlockTag("mineable/knife");
 
@@ -42,8 +41,8 @@ public class CommonTags
 		public static final TagKey<Block> STORAGE_BLOCKS_COCOA_BEANS = commonBlockTag("storage_blocks/cocoa_beans");
 	}
 
-	public static class Items
-	{
+	public static class Items {
+
 		public static final TagKey<Item> CROPS_CABBAGE = commonItemTag("crops/cabbage");
 		public static final TagKey<Item> CROPS_TOMATO = commonItemTag("crops/tomato");
 		public static final TagKey<Item> CROPS_ONION = commonItemTag("crops/onion");
@@ -91,10 +90,10 @@ public class CommonTags
 	}
 
 	private static TagKey<Block> commonBlockTag(String path) {
-		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path));
+		return TagKey.create(Registry.BLOCK_REGISTRY, COMMON.path(path));
 	}
 
 	private static TagKey<Item> commonItemTag(String path) {
-		return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+		return TagKey.create(Registry.ITEM_REGISTRY, COMMON.path(path));
 	}
 }

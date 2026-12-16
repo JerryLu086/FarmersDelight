@@ -13,7 +13,8 @@ public enum Mods {
 	MC("minecraft"),
 	COMMON("c"),
     CREATE("create"),
-    MANTLE("mantle"),
+	CCAA("createaddition"),
+	HEPHAESTUS("tconstruct"),
 	MOD_MENU("modmenu"),
 	REI("roughlyenoughitems"),
 
