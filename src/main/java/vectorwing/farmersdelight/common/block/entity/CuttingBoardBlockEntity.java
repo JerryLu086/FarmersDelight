@@ -216,8 +216,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 	}
 
 	private ItemStackHandler createHandler() {
-		return new ItemStackHandler()
-		{
+		return new ItemStackHandler() {
 			@Override
 			protected void onContentsChanged(int slot) {
 				inventoryChanged();

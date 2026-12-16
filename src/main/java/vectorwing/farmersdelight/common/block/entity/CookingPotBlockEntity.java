@@ -499,8 +499,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 	}
 
 	private ItemStackHandler createHandler() {
-		return new ItemStackHandler(INVENTORY_SIZE)
-		{
+		return new ItemStackHandler(INVENTORY_SIZE) {
 			@Override
 			protected int getStackLimit(int slot, ItemStack stack) {
 				if (slot == MEAL_DISPLAY_SLOT) {

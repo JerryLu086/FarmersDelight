@@ -1,0 +1,48 @@
+package vectorwing.farmersdelight.lib.inventory;
+
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.item.ItemStack;
+
+// TODO: Check where this thing is used.
+/**
+ * Refabricated: Wrapper for ItemStackHandler.
+ */
+public class RecipeWrapper implements Container {
+
+    private final ItemHandler handler;
+    private final StackedContents stackedContents;
+    private final int ingredientAmount;
+
+    public RecipeWrapper(ItemHandler handler) {
+        this.handler = handler;
+        this.stackedContents = new StackedContents();
+        int ingredientAmount = 0;
+        for (int value : handler.getInputSlotIndexes()) {
+            ItemStack itemstack = handler.getStackInSlot(value);
+            if (!itemstack.isEmpty()) {
+                ++ingredientAmount;
+                stackedContents.accountStack(itemstack, 1);
+            }
+        }
+        this.ingredientAmount = ingredientAmount;
+    }
+
+    public StackedContents stackedContents() {
+        return stackedContents;
+    }
+
+    public int ingredientAmount() {
+        return ingredientAmount;
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return handler.getStackInSlot(slot);
+    }
+
+    @Override
+    public int size() {
+        return handler.getSlotCount();
+    }
+}

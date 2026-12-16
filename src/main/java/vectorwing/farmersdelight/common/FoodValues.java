@@ -29,7 +29,7 @@ public class FoodValues {
 		food().nutrition(3).saturation(6).alwaysEdible().build();
 	public static final FoodProperties APPLE_CIDER =
 		food().nutrition(1).saturation(4).alwaysEdible()
-			.effect(new MobEffectInstance(MobEffects.ABSORPTION, MEDIUM_DURATION, 0), 1.0F).build();
+			.effect(new MobEffectInstance(MobEffects.ABSORPTION, MEDIUM_DURATION, 0), 1).build();
 
 	// Basic Foods
 	public static final FoodProperties FRIED_EGG =
@@ -45,7 +45,7 @@ public class FoodValues {
 	public static final FoodProperties PUMPKIN_SLICE =
 		food().nutrition(3).saturation(2).build();
 	public static final FoodProperties CABBAGE_LEAF =
-		food().nutrition(2).saturation(1.0F).fast().build();
+		food().nutrition(2).saturation(1).fast().build();
 
 	// Meat cuts (modifiers based on vanilla items)
 	public static final FoodProperties MINCED_BEEF =

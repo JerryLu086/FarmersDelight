@@ -1,25 +1,18 @@
 package vectorwing.farmersdelight.common;
 
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Sets;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.DispenserBlock;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Sets;
 import java.util.HashMap;
 import java.util.Set;
 
-public class CommonSetup
-{
-	public static void init() {
-        registerDispenserBehaviors();
-        registerItemSetAdditions();
-	}
+public class CommonSetup {
 
-	public static void registerDispenserBehaviors() {
-		// DispenserBlock.registerProjectileBehavior(ModItems.ROTTEN_TOMATO.get());
+	public static void init() {
+        registerItemSetAdditions();
 	}
 
 	public static void registerItemSetAdditions() {
