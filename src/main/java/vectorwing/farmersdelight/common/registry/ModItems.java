@@ -1,26 +1,26 @@
 package vectorwing.farmersdelight.common.registry;
 
-import com.google.common.collect.Sets;
-
-import me.shedaniel.rei.api.client.gui.widgets.TooltipContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.*;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
+import org.jetbrains.annotations.Nullable;
+import com.google.common.collect.Sets;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regItem;
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 @SuppressWarnings("unused")
-public class ModItems
-{
+public class ModItems {
 	public static LinkedHashSet<Supplier<Item>> CREATIVE_TAB_ITEMS = Sets.newLinkedHashSet();
 
 	public static Supplier<Item> registerWithTab(final String name, final Supplier<Item> supplier) {
@@ -461,14 +461,13 @@ public class ModItems
 
 	// Hidden (Debug) Items
 	public static final Supplier<Item> DEBUG_PUMPKIN_PIE = registerHidden("debug_pumpkin_pie",
-			() -> new BlockItem(ModBlocks.PUMPKIN_PIE.get(), basicItem())
-			{
-				@Override
-				public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-					super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-					tooltipComponents.add(TextUtils.DEBUG_ITEM);
-				}
-			});
+		() -> new BlockItem(ModBlocks.PUMPKIN_PIE.get(), basicItem()) {
+			@Override
+			public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+				super.appendHoverText(stack, level, tooltipComponents, tooltipFlag);
+				tooltipComponents.add(TextUtils.DEBUG_ITEM);
+			}
+		});
 
 	public static void touch() {
 

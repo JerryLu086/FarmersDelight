@@ -5,7 +5,7 @@ import vectorwing.farmersdelight.common.block.entity.*;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regBlockEntity;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regBlockEntity;
 
 public class ModBlockEntityTypes
 {

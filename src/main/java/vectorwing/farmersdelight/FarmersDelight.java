@@ -56,8 +56,6 @@ public class FarmersDelight implements ModInitializer {
 		CommonModBusEvents.init();
 		VillagerEvents.init();
 
-		RegistryAliases.addRegistryAliases();
-
 		CommonSetup.init();
 
 		// new stuff

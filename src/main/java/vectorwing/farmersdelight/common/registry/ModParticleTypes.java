@@ -5,7 +5,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regParticle;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regParticle;
 
 public class ModParticleTypes {
 

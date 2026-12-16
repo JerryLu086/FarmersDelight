@@ -6,7 +6,7 @@ import vectorwing.farmersdelight.FarmersDelight;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regSound;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regSound;
 
 public class ModSounds
 {

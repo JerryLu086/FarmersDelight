@@ -7,7 +7,7 @@ import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regPlacementMod;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regPlacementMod;
 
 public class ModPlacementModifiers
 {

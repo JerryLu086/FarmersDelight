@@ -1,22 +1,19 @@
 package vectorwing.farmersdelight.common.registry;
 
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regTab;
+import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class ModCreativeTabs {
-    public static final Supplier<CreativeModeTab> TAB_FARMERS_DELIGHT = regTab(FarmersDelight.MOD_ID,
-            () -> FabricItemGroup.builder()
-                    .title(Component.translatable("itemGroup.farmersdelight"))
+    public static final Supplier<CreativeModeTab> TAB_FARMERS_DELIGHT =
+		() -> FabricItemGroupBuilder.create(FARMERS_DELIGHT.path(FARMERS_DELIGHT.id))
                     .icon(() -> new ItemStack(ModBlocks.STOVE.get()))
-                    .displayItems((parameters, output) -> ModItems.CREATIVE_TAB_ITEMS.forEach((item) -> output.accept(item.get())))
-                    .build());
+                    .appendItems(list -> ModItems.CREATIVE_TAB_ITEMS.forEach(item -> list.add(item.get().getDefaultInstance())))
+                    .build();
 
     public static void touch() {
 

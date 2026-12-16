@@ -4,7 +4,7 @@ import vectorwing.farmersdelight.common.advancement.CuttingBoardTrigger;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regTrigger;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regTrigger;
 
 public class ModAdvancements
 {

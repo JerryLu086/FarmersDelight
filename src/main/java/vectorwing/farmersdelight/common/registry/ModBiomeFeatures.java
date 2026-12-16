@@ -8,7 +8,7 @@ import vectorwing.farmersdelight.common.world.feature.WildRiceFeature;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regFeature;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regFeature;
 
 public class ModBiomeFeatures {
     public static final Supplier<Feature<RandomPatchConfiguration>> WILD_RICE = regFeature("wild_rice", () -> new WildRiceFeature(RandomPatchConfiguration.CODEC));

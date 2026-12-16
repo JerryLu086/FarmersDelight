@@ -6,12 +6,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Material;
+
+import net.minecraft.world.level.material.MaterialColor;
+
 import org.jetbrains.annotations.NotNull;
 
-public class ModMaterials
-{
-	public static final Tier FLINT = new Tier()
-	{
+public class ModMaterials {
+
+	public static final Material TOMATO_VINE = new Material.Builder(MaterialColor.PLANT).notSolidBlocking().nonSolid().destroyOnPush().build();
+
+	public static final Tier FLINT = new Tier() {
 		@Override
 		public int getUses() {
 			return 131;
@@ -28,8 +33,8 @@ public class ModMaterials
 		}
 
 		@Override
-		public @NotNull TagKey<Block> getIncorrectBlocksForDrops() {
-			return BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+		public int getLevel() {
+			return 1;
 		}
 
 		@Override

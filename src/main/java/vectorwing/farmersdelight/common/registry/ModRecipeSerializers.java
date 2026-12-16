@@ -10,7 +10,7 @@ import vectorwing.farmersdelight.common.crafting.FoodServingRecipe;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegUtils.regRecipeSerializer;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regRecipeSerializer;
 
 public class ModRecipeSerializers
 {

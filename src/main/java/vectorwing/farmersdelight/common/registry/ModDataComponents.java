@@ -1,6 +1,5 @@
 package vectorwing.farmersdelight.common.registry;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -9,11 +8,8 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 
-import java.util.List;
-import java.util.function.Supplier;
-
-import static vectorwing.farmersdelight.lib.RegUtils.regComponent;
-import static vectorwing.farmersdelight.lib.RegUtils.regEnchComponent;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regComponent;
+import static vectorwing.farmersdelight.lib.RegistryHelper.regEnchComponent;
 
 // TODO: Back to pre-component naming scheme.
 public class ModDataComponents {
