@@ -1,19 +1,18 @@
 package vectorwing.farmersdelight.common.registry;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import java.util.function.Predicate;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
@@ -32,7 +31,7 @@ public class ModBiomeModifiers {
 
 	@NotNull
 	private static ResourceKey<PlacedFeature> modFeature(String red_colony) {
-		return ResourceKey.create(Registries.PLACED_FEATURE, FARMERS_DELIGHT.path(red_colony));
+		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(red_colony));
 
 	}
 

@@ -1,17 +1,17 @@
 package vectorwing.farmersdelight.common.block.entity.inventory;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemStack;
+import vectorwing.farmersdelight.lib.inventory.ItemHandler;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.lib.inventory.ItemHandler;
 import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
@@ -107,8 +107,8 @@ public class CookingPotItemHandler implements ItemHandler {
     @Override
     public Iterator<? extends StorageView<ItemVariant>> iterator(TransactionContext transaction) {
         if (side == null || side.equals(Direction.UP))
-            return itemHandler.getSlots().subList(0, SLOTS_INPUT).stream().map(storageView -> (StorageView<ItemVariant>)storageView).iterator();
-        return Stream.of(itemHandler.getSlots().get(SLOT_MEAL_OUTPUT)).map(storageView -> (StorageView<ItemVariant>)storageView).iterator();
+            return itemHandler.getSlots().subList(0, SLOTS_INPUT).stream().iterator();
+        return Stream.of(itemHandler.getSlots().get(SLOT_MEAL_OUTPUT)).iterator();
     }
 
     private Iterator<SingleStackStorage> getInsertableSlotsFor(ItemVariant resource) {

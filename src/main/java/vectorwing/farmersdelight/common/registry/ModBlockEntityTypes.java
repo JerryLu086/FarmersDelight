@@ -5,21 +5,20 @@ import vectorwing.farmersdelight.common.block.entity.*;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegistryHelper.regBlockEntity;
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
-public class ModBlockEntityTypes
-{
-	public static final Supplier<BlockEntityType<StoveBlockEntity>> STOVE = regBlockEntity("stove",
-			() -> BlockEntityType.Builder.of(StoveBlockEntity::new, ModBlocks.STOVE.get()).build());
-	public static final Supplier<BlockEntityType<CookingPotBlockEntity>> COOKING_POT = regBlockEntity("cooking_pot",
-			() -> BlockEntityType.Builder.of(CookingPotBlockEntity::new, ModBlocks.COOKING_POT.get()).build());
-	public static final Supplier<BlockEntityType<BasketBlockEntity>> BASKET = regBlockEntity("basket",
-			() -> BlockEntityType.Builder.of(BasketBlockEntity::new, ModBlocks.WOODEN_BASKET.get(), ModBlocks.BAMBOO_BASKET.get()).build());
-	public static final Supplier<BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = regBlockEntity("cutting_board",
-			() -> BlockEntityType.Builder.of(CuttingBoardBlockEntity::new, ModBlocks.CUTTING_BOARD.get()).build());
-	public static final Supplier<BlockEntityType<SkilletBlockEntity>> SKILLET = regBlockEntity("skillet",
-			() -> BlockEntityType.Builder.of(SkilletBlockEntity::new, ModBlocks.SKILLET.get()).build());
-	public static final Supplier<BlockEntityType<CabinetBlockEntity>> CABINET = regBlockEntity("cabinet",
+public class ModBlockEntityTypes {
+	public static final Supplier<BlockEntityType<StoveBlockEntity>> STOVE = registerBlockEntity("stove",
+			() -> BlockEntityType.Builder.of(StoveBlockEntity::new, ModBlocks.STOVE.get()).build(null));
+	public static final Supplier<BlockEntityType<CookingPotBlockEntity>> COOKING_POT = registerBlockEntity("cooking_pot",
+			() -> BlockEntityType.Builder.of(CookingPotBlockEntity::new, ModBlocks.COOKING_POT.get()).build(null));
+	public static final Supplier<BlockEntityType<BasketBlockEntity>> BASKET = registerBlockEntity("basket",
+			() -> BlockEntityType.Builder.of(BasketBlockEntity::new, ModBlocks.WOODEN_BASKET.get(), ModBlocks.BAMBOO_BASKET.get()).build(null));
+	public static final Supplier<BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = registerBlockEntity("cutting_board",
+			() -> BlockEntityType.Builder.of(CuttingBoardBlockEntity::new, ModBlocks.CUTTING_BOARD.get()).build(null));
+	public static final Supplier<BlockEntityType<SkilletBlockEntity>> SKILLET = registerBlockEntity("skillet",
+			() -> BlockEntityType.Builder.of(SkilletBlockEntity::new, ModBlocks.SKILLET.get()).build(null));
+	public static final Supplier<BlockEntityType<CabinetBlockEntity>> CABINET = registerBlockEntity("cabinet",
 			() -> BlockEntityType.Builder.of(CabinetBlockEntity::new,
 							ModBlocks.OAK_CABINET.get(),
 							ModBlocks.BIRCH_CABINET.get(),
@@ -28,12 +27,10 @@ public class ModBlockEntityTypes
 							ModBlocks.ACACIA_CABINET.get(),
 							ModBlocks.DARK_OAK_CABINET.get(),
 							ModBlocks.MANGROVE_CABINET.get(),
-							ModBlocks.BAMBOO_CABINET.get(),
-							ModBlocks.CHERRY_CABINET.get(),
 							ModBlocks.CRIMSON_CABINET.get(),
 							ModBlocks.WARPED_CABINET.get())
-					.build());
-	public static final Supplier<BlockEntityType<CanvasSignBlockEntity>> CANVAS_SIGN = regBlockEntity("canvas_sign",
+					.build(null));
+	public static final Supplier<BlockEntityType<CanvasSignBlockEntity>> CANVAS_SIGN = registerBlockEntity("canvas_sign",
 			() -> BlockEntityType.Builder.of(CanvasSignBlockEntity::new,
 							ModBlocks.CANVAS_SIGN.get(),
 							ModBlocks.WHITE_CANVAS_SIGN.get(),
@@ -69,7 +66,7 @@ public class ModBlockEntityTypes
 							ModBlocks.GREEN_CANVAS_WALL_SIGN.get(),
 							ModBlocks.RED_CANVAS_WALL_SIGN.get(),
 							ModBlocks.BLACK_CANVAS_WALL_SIGN.get())
-					.build());
+					.build(null));
 
 	public static void touch() {
 

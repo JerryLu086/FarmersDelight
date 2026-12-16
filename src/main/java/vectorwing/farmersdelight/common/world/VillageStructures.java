@@ -1,10 +1,7 @@
 package vectorwing.farmersdelight.common.world;
 
-import com.mojang.datafixers.util.Pair;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -13,6 +10,8 @@ import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
+import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -29,18 +28,18 @@ public class VillageStructures
 
     public static void addNewVillageBuilding(MinecraftServer server) {
         if (Configuration.GENERATE_VILLAGE_COMPOST_HEAPS.get()) {
-            Registry<StructureTemplatePool> templatePools = server.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL);
-            Registry<StructureProcessorList> processorLists = server.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
+            Registry<StructureTemplatePool> templatePools = server.registryAccess().registryOrThrow(Registry.TEMPLATE_POOL_REGISTRY);
+            Registry<StructureProcessorList> processorLists = server.registryAccess().registryOrThrow(Registry.PROCESSOR_LIST_REGISTRY);
 
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/plains/houses"), FarmersDelight.MOD_ID + ":village/houses/plains_compost_pile", 5);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/snowy/houses"), FarmersDelight.MOD_ID + ":village/houses/snowy_compost_pile", 3);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/savanna/houses"), FarmersDelight.MOD_ID + ":village/houses/savanna_compost_pile", 4);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/desert/houses"), FarmersDelight.MOD_ID + ":village/houses/desert_compost_pile", 3);
-            VillageStructures.addBuildingToPool(templatePools, processorLists, ResourceLocation.parse("minecraft:village/taiga/houses"), FarmersDelight.MOD_ID + ":village/houses/taiga_compost_pile", 4);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/plains/houses"), FarmersDelight.MOD_ID + ":village/houses/plains_compost_pile", 5);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/snowy/houses"), FarmersDelight.MOD_ID + ":village/houses/snowy_compost_pile", 3);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/savanna/houses"), FarmersDelight.MOD_ID + ":village/houses/savanna_compost_pile", 4);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/desert/houses"), FarmersDelight.MOD_ID + ":village/houses/desert_compost_pile", 3);
+            VillageStructures.addBuildingToPool(templatePools, processorLists, new ResourceLocation("minecraft:village/taiga/houses"), FarmersDelight.MOD_ID + ":village/houses/taiga_compost_pile", 4);
         }
 
         if (Configuration.GENERATE_VILLAGE_FARM_FD_CROPS.get()) {
-            Registry<StructureProcessorList> processorLists = server.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
+            Registry<StructureProcessorList> processorLists = server.registryAccess().registryOrThrow(Registry.PROCESSOR_LIST_REGISTRY);
 
             StructureProcessor temperateCropProcessor = new RuleProcessor(List.of(
                     new ProcessorRule(new RandomBlockMatchTest(Blocks.WHEAT, 0.3F), AlwaysTrueTest.INSTANCE, ModBlocks.CABBAGE_CROP.get().defaultBlockState()),
@@ -60,11 +59,11 @@ public class VillageStructures
                     new ProcessorRule(new RandomBlockMatchTest(Blocks.WHEAT, 0.3F), AlwaysTrueTest.INSTANCE, ModBlocks.TOMATO_CROP.get().defaultBlockState())
             ));
 
-            addNewRuleToProcessorList(ResourceLocation.parse("minecraft:farm_plains"), temperateCropProcessor, processorLists);
-            addNewRuleToProcessorList(ResourceLocation.parse("minecraft:farm_savanna"), aridCropProcessor, processorLists);
-            addNewRuleToProcessorList(ResourceLocation.parse("minecraft:farm_snowy"), coldCropProcessor, processorLists);
-            addNewRuleToProcessorList(ResourceLocation.parse("minecraft:farm_taiga"), temperateCropProcessor, processorLists);
-            addNewRuleToProcessorList(ResourceLocation.parse("minecraft:farm_desert"), aridCropProcessor, processorLists);
+            addNewRuleToProcessorList(new ResourceLocation("minecraft:farm_plains"), temperateCropProcessor, processorLists);
+            addNewRuleToProcessorList(new ResourceLocation("minecraft:farm_savanna"), aridCropProcessor, processorLists);
+            addNewRuleToProcessorList(new ResourceLocation("minecraft:farm_snowy"), coldCropProcessor, processorLists);
+            addNewRuleToProcessorList(new ResourceLocation("minecraft:farm_taiga"), temperateCropProcessor, processorLists);
+            addNewRuleToProcessorList(new ResourceLocation("minecraft:farm_desert"), aridCropProcessor, processorLists);
         }
     }
 
@@ -72,8 +71,8 @@ public class VillageStructures
         StructureTemplatePool pool = templatePoolRegistry.get(poolRL);
         if (pool == null) return;
 
-        ResourceLocation emptyProcessor = ResourceLocation.withDefaultNamespace("empty");
-        Holder<StructureProcessorList> processorHolder = processorListRegistry.getHolderOrThrow(ResourceKey.create(Registries.PROCESSOR_LIST, emptyProcessor));
+        ResourceLocation emptyProcessor = new ResourceLocation("empty");
+        Holder<StructureProcessorList> processorHolder = processorListRegistry.getHolderOrThrow(ResourceKey.create(Registry.PROCESSOR_LIST_REGISTRY, emptyProcessor));
 
         SinglePoolElement piece = SinglePoolElement.single(nbtPieceRL, processorHolder).apply(StructureTemplatePool.Projection.RIGID);
 

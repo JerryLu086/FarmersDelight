@@ -24,7 +24,7 @@ public class NourishmentOverlay {
 		if (!Configuration.ENABLE_NOURISHMENT_HUNGER_OVERLAY.get())
 			return;
 
-		if (player.getEffect(ModEffects.NOURISHMENT.value()) == null)
+		if (player.getEffect(ModEffects.NOURISHMENT.get()) == null)
 			return;
 
 		FoodData food = player.getFoodData();

@@ -1,8 +1,6 @@
 package vectorwing.farmersdelight.common.world.feature;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -12,11 +10,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
+import com.mojang.serialization.Codec;
 import vectorwing.farmersdelight.common.block.WildRiceBlock;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
-public class WildRiceFeature extends Feature<RandomPatchConfiguration>
-{
+import java.util.Random;
+
+public class WildRiceFeature extends Feature<RandomPatchConfiguration> {
+
 	public WildRiceFeature(Codec<RandomPatchConfiguration> configFactoryIn) {
 		super(configFactoryIn);
 	}
@@ -26,7 +27,7 @@ public class WildRiceFeature extends Feature<RandomPatchConfiguration>
 		WorldGenLevel level = context.level();
 		BlockPos origin = context.origin();
 		RandomPatchConfiguration config = context.config();
-		RandomSource random = context.random();
+		Random random = context.random();
 
 		BlockPos blockpos = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, origin);
 

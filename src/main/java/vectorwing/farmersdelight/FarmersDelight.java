@@ -46,7 +46,7 @@ public class FarmersDelight implements ModInitializer {
 		ModRecipeSerializers.touch();
 		ModBiomeFeatures.touch();
 		ModAdvancements.touch();
-		ModPlacementModifiers.touch();
+		// ModPlacementModifiers.touch();
 		ModLootFunctions.touch();
 		ModCreativeTabs.touch();
 

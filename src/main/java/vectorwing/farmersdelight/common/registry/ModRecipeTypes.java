@@ -8,11 +8,12 @@ import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegistryHelper.regRecipe;
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
 public class ModRecipeTypes {
-    public static final Supplier<RecipeType<CookingPotRecipe>> COOKING = regRecipe("cooking", () -> registerRecipeType("cooking"));
-    public static final Supplier<RecipeType<CuttingBoardRecipe>> CUTTING = regRecipe("cutting", () -> registerRecipeType("cutting"));
+
+    public static final Supplier<RecipeType<CookingPotRecipe>> COOKING = registerRecipe("cooking", () -> registerRecipeType("cooking"));
+    public static final Supplier<RecipeType<CuttingBoardRecipe>> CUTTING = registerRecipe("cutting", () -> registerRecipeType("cutting"));
 
     public static <T extends Recipe<?>> RecipeType<T> registerRecipeType(final String identifier) {
         return new RecipeType<>() {

@@ -52,7 +52,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 
 	@Override
 	public ItemStack assemble(Container container) {
-		return this.results.getFirst().stack().copy();
+		return this.results.get(0).stack().copy();
 	}
 
 	@Override
@@ -83,7 +83,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 
 	@Override
 	public ItemStack getResultItem() {
-		return this.results.getFirst().stack();
+		return this.results.get(0).stack();
 	}
 
 	public List<ItemStack> getResults() {

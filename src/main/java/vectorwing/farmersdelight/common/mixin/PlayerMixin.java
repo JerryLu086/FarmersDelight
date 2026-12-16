@@ -1,11 +1,11 @@
 package vectorwing.farmersdelight.common.mixin;
 
 import net.minecraft.world.entity.player.Player;
+import vectorwing.farmersdelight.common.registry.ModEffects;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import vectorwing.farmersdelight.common.registry.ModEffects;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
@@ -14,6 +14,6 @@ public abstract class PlayerMixin {
 		at = @At("HEAD"),
 		cancellable = true)
 	private void fd$alwaysEatUnderNourishmentEffect(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
-		if (((Player)(Object) this).hasEffect(ModEffects.NOURISHMENT.value())) cir.setReturnValue(true);
+		if (((Player)(Object) this).hasEffect(ModEffects.NOURISHMENT.get())) cir.setReturnValue(true);
 	}
 }

@@ -204,6 +204,6 @@ public class FoodValues {
 	}
 
 	public static MobEffectInstance nourishment(int duration) {
-		return new MobEffectInstance(ModEffects.NOURISHMENT.value(), duration, 0, false, false);
+		return new MobEffectInstance(ModEffects.NOURISHMENT.get(), duration, 0, false, false);
 	}
 }

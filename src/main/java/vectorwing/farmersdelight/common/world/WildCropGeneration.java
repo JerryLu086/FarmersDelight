@@ -1,43 +1,34 @@
 package vectorwing.farmersdelight.common.world;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.Vec3i;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BiomeTags;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
-import net.minecraft.world.level.levelgen.placement.*;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
 import vectorwing.farmersdelight.common.registry.ModBiomeFeatures;
-import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguration;
-import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
 
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 @SuppressWarnings("SameParameterValue")
-public class WildCropGeneration
-{
+public class WildCropGeneration {
 	public static ResourceKey<ConfiguredFeature<?, ?>> FEATURE_PATCH_SANDY_SHRUB = registerConfiguredFeatureKey("patch_sandy_shrub");
 	public static ResourceKey<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_CABBAGES = registerConfiguredFeatureKey("patch_wild_cabbages");
 	public static ResourceKey<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_ONIONS = registerConfiguredFeatureKey("patch_wild_onions");
@@ -60,76 +51,76 @@ public class WildCropGeneration
 	public static ResourceKey<PlacedFeature> PATCH_RED_MUSHROOM_COLONIES = registerPlacedFeatureKey("patch_red_mushroom_colony");
 
 	private static ResourceKey<ConfiguredFeature<?, ?>> registerConfiguredFeatureKey(String name) {
-		return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, name));
+		return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(name));
 	}
 
 	private static ResourceKey<PlacedFeature> registerPlacedFeatureKey(String name) {
-		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, name));
+		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(name));
 	}
 
-	public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-		context.register(FEATURE_PATCH_SANDY_SHRUB, new ConfiguredFeature<>(
-				Feature.RANDOM_PATCH,
-				new RandomPatchConfiguration(32, 2, 3,
-						plantPlacedFeature(ModBlocks.SANDY_SHRUB.get(), BlockTags.SAND))
-		));
-		context.register(FEATURE_PATCH_WILD_CABBAGES, wildCropConfiguredFeature(
-				ModBlocks.WILD_CABBAGES.get(),
-				ModBlocks.SANDY_SHRUB.get(),
-				BlockTags.SAND
-		));
-		context.register(FEATURE_PATCH_WILD_BEETROOTS, wildCropConfiguredFeature(
-				ModBlocks.WILD_BEETROOTS.get(),
-				ModBlocks.SANDY_SHRUB.get(),
-				BlockTags.SAND
-		));
-		context.register(FEATURE_PATCH_WILD_CARROTS, wildCropConfiguredFeature(
-				ModBlocks.WILD_CARROTS.get(),
-				Blocks.GRASS,
-				Blocks.COARSE_DIRT,
-				BlockTags.DIRT
-		));
-		context.register(FEATURE_PATCH_WILD_ONIONS, wildCropConfiguredFeature(
-				ModBlocks.WILD_ONIONS.get(),
-				Blocks.ALLIUM,
-				BlockTags.DIRT
-		));
-		context.register(FEATURE_PATCH_WILD_POTATOES, wildCropConfiguredFeature(
-				ModBlocks.WILD_POTATOES.get(),
-				Blocks.FERN,
-				BlockTags.DIRT
-		));
-		context.register(FEATURE_PATCH_WILD_TOMATOES, wildCropConfiguredFeature(
-				ModBlocks.WILD_TOMATOES.get(), Blocks.DEAD_BUSH, ModBlockTags.TERRAIN
-		));
-		context.register(FEATURE_PATCH_WILD_RICE, new ConfiguredFeature<>(
-				ModBiomeFeatures.WILD_RICE.get(),
-				new RandomPatchConfiguration(96, 7, 3,
-						plantPlacedFeature(ModBlocks.WILD_RICE.get(), BlockTags.DIRT)
-				)
-		));
-		context.register(FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, mushroomColonyConfiguredFeature(
-				ModBlocks.BROWN_MUSHROOM_COLONY.get(),
-				Blocks.BROWN_MUSHROOM
-		));
-		context.register(FEATURE_PATCH_RED_MUSHROOM_COLONIES, mushroomColonyConfiguredFeature(
-				ModBlocks.RED_MUSHROOM_COLONY.get(),
-				Blocks.RED_MUSHROOM
-		));
-	}
-
-	public static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> configuredFeatureLookup = context.lookup(Registries.CONFIGURED_FEATURE);
-		context.register(PATCH_WILD_CABBAGES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_CABBAGES, 30));
-		context.register(PATCH_WILD_ONIONS, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_ONIONS, 120));
-		context.register(PATCH_WILD_TOMATOES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_TOMATOES, 100));
-		context.register(PATCH_WILD_CARROTS, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_CARROTS, 120));
-		context.register(PATCH_WILD_POTATOES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_POTATOES, 100));
-		context.register(PATCH_WILD_BEETROOTS, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_BEETROOTS, 30));
-		context.register(PATCH_WILD_RICE, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_RICE, 20));
-		context.register(PATCH_BROWN_MUSHROOM_COLONIES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, 15));
-		context.register(PATCH_RED_MUSHROOM_COLONIES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_RED_MUSHROOM_COLONIES, 15));
-	}
+	// public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+	// 	context.register(FEATURE_PATCH_SANDY_SHRUB, new ConfiguredFeature<>(
+	// 			Feature.RANDOM_PATCH,
+	// 			new RandomPatchConfiguration(32, 2, 3,
+	// 					plantPlacedFeature(ModBlocks.SANDY_SHRUB.get(), BlockTags.SAND))
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_CABBAGES, wildCropConfiguredFeature(
+	// 			ModBlocks.WILD_CABBAGES.get(),
+	// 			ModBlocks.SANDY_SHRUB.get(),
+	// 			BlockTags.SAND
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_BEETROOTS, wildCropConfiguredFeature(
+	// 			ModBlocks.WILD_BEETROOTS.get(),
+	// 			ModBlocks.SANDY_SHRUB.get(),
+	// 			BlockTags.SAND
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_CARROTS, wildCropConfiguredFeature(
+	// 			ModBlocks.WILD_CARROTS.get(),
+	// 			Blocks.GRASS,
+	// 			Blocks.COARSE_DIRT,
+	// 			BlockTags.DIRT
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_ONIONS, wildCropConfiguredFeature(
+	// 			ModBlocks.WILD_ONIONS.get(),
+	// 			Blocks.ALLIUM,
+	// 			BlockTags.DIRT
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_POTATOES, wildCropConfiguredFeature(
+	// 			ModBlocks.WILD_POTATOES.get(),
+	// 			Blocks.FERN,
+	// 			BlockTags.DIRT
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_TOMATOES, wildCropConfiguredFeature(
+	// 			ModBlocks.WILD_TOMATOES.get(), Blocks.DEAD_BUSH, ModBlockTags.TERRAIN
+	// 	));
+	// 	context.register(FEATURE_PATCH_WILD_RICE, new ConfiguredFeature<>(
+	// 			ModBiomeFeatures.WILD_RICE.get(),
+	// 			new RandomPatchConfiguration(96, 7, 3,
+	// 					plantPlacedFeature(ModBlocks.WILD_RICE.get(), BlockTags.DIRT)
+	// 			)
+	// 	));
+	// 	context.register(FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, mushroomColonyConfiguredFeature(
+	// 			ModBlocks.BROWN_MUSHROOM_COLONY.get(),
+	// 			Blocks.BROWN_MUSHROOM
+	// 	));
+	// 	context.register(FEATURE_PATCH_RED_MUSHROOM_COLONIES, mushroomColonyConfiguredFeature(
+	// 			ModBlocks.RED_MUSHROOM_COLONY.get(),
+	// 			Blocks.RED_MUSHROOM
+	// 	));
+	// }
+	//
+	// public static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
+	// 	HolderGetter<ConfiguredFeature<?, ?>> configuredFeatureLookup = context.lookup(Registries.CONFIGURED_FEATURE);
+	// 	context.register(PATCH_WILD_CABBAGES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_CABBAGES, 30));
+	// 	context.register(PATCH_WILD_ONIONS, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_ONIONS, 120));
+	// 	context.register(PATCH_WILD_TOMATOES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_TOMATOES, 100));
+	// 	context.register(PATCH_WILD_CARROTS, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_CARROTS, 120));
+	// 	context.register(PATCH_WILD_POTATOES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_POTATOES, 100));
+	// 	context.register(PATCH_WILD_BEETROOTS, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_BEETROOTS, 30));
+	// 	context.register(PATCH_WILD_RICE, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_RICE, 20));
+	// 	context.register(PATCH_BROWN_MUSHROOM_COLONIES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, 15));
+	// 	context.register(PATCH_RED_MUSHROOM_COLONIES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_RED_MUSHROOM_COLONIES, 15));
+	// }
 
 	private static ConfiguredFeature<?, ?> wildCropConfiguredFeature(Block primaryBlock, Block secondaryBlock, TagKey<Block> blocksToTarget) {
 		return defaultWildCropConfiguredFeature(
@@ -205,7 +196,7 @@ public class WildCropGeneration
 	private static List<PlacementModifier> placeOnTopOfModifier(Block blockToPlaceOn) {
 		return List.of(BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
 			BlockPredicate.matchesBlocks(List.of(Blocks.AIR)),
-				BlockPredicate.matchesBlocks(blockToPlaceOn, new Vec3i(0, -1, 0))
+				BlockPredicate.matchesBlocks(List.of(blockToPlaceOn), new Vec3i(0, -1, 0))
 		)));
 	}
 
@@ -223,13 +214,13 @@ public class WildCropGeneration
 		)));
 	}
 
-	private static PlacedFeature createPlacedFeature(HolderGetter<ConfiguredFeature<?, ?>> featureGetter, ResourceKey<ConfiguredFeature<?, ?>> feature, int rarity) {
-		return new PlacedFeature(featureGetter.getOrThrow(feature), List.of(
-				RarityFilter.onAverageOnceEvery(rarity),
-				InSquarePlacement.spread(),
-				HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING),
-				BiomeFilter.biome(),
-				BiomeTagFilter.biomeIsInTag(BiomeTags.IS_OVERWORLD)
-		));
-	}
+	// private static PlacedFeature createPlacedFeature(HolderGetter<ConfiguredFeature<?, ?>> featureGetter, ResourceKey<ConfiguredFeature<?, ?>> feature, int rarity) {
+	// 	return new PlacedFeature(featureGetter.getOrThrow(feature), List.of(
+	// 			RarityFilter.onAverageOnceEvery(rarity),
+	// 			InSquarePlacement.spread(),
+	// 			HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING),
+	// 			BiomeFilter.biome(),
+	// 			BiomeTagFilter.biomeIsInTag(BiomeTags.IS_OVERWORLD)
+	// 	));
+	// }
 }

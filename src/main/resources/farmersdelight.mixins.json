@@ -20,7 +20,6 @@
     "refabricated.LivingEntityMixin",
     "refabricated.PlayerMixin",
     "refabricated.RecipeBookSettingsMixin",
-    "refabricated.ReloadableServerRegistriesMixin",
     "refabricated.ServerRecipeBookMixin",
     "vegetations.BushBlockMixin",
     "vegetations.CactusBlockMixin",

@@ -2,19 +2,19 @@ package vectorwing.farmersdelight.common.registry;
 
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
-import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.FarmersDelight;
 
+import org.jetbrains.annotations.Nullable;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static vectorwing.farmersdelight.lib.Mods.*;
+
 public class ModAtlases {
-	public static final Material BLANK_CANVAS_SIGN_MATERIAL = new Material(Sheets.SIGN_SHEET, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "entity/signs/canvas"));
-	public static final Material BLANK_HANGING_CANVAS_SIGN_MATERIAL = new Material(Sheets.SIGN_SHEET, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "entity/signs/hanging/canvas"));
+	public static final Material BLANK_CANVAS_SIGN_MATERIAL = new Material(Sheets.SIGN_SHEET, FARMERS_DELIGHT.path("entity/signs/canvas"));
+	public static final Material BLANK_HANGING_CANVAS_SIGN_MATERIAL = new Material(Sheets.SIGN_SHEET, FARMERS_DELIGHT.path("entity/signs/hanging/canvas"));
 
 	public static final Map<DyeColor, Material> DYED_CANVAS_SIGN_MATERIALS =
 			Arrays.stream(DyeColor.values()).collect(Collectors.toMap(Function.identity(), ModAtlases::createCanvasSignMaterial));
@@ -22,11 +22,11 @@ public class ModAtlases {
 			Arrays.stream(DyeColor.values()).collect(Collectors.toMap(Function.identity(), ModAtlases::createHangingCanvasSignMaterial));
 
 	public static Material createCanvasSignMaterial(DyeColor dyeType) {
-		return new Material(Sheets.SIGN_SHEET, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "entity/signs/canvas_" + dyeType.getName()));
+		return new Material(Sheets.SIGN_SHEET, FARMERS_DELIGHT.path("entity/signs/canvas_" + dyeType.getName()));
 	}
 
 	public static Material createHangingCanvasSignMaterial(DyeColor dyeType) {
-		return new Material(Sheets.SIGN_SHEET, ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "entity/signs/hanging/canvas_" + dyeType.getName()));
+		return new Material(Sheets.SIGN_SHEET, FARMERS_DELIGHT.path("entity/signs/hanging/canvas_" + dyeType.getName()));
 	}
 
 	public static Material getCanvasSignMaterial(@Nullable DyeColor dyeColor) {

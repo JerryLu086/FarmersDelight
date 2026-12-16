@@ -1,71 +1,70 @@
 package vectorwing.farmersdelight.common.registry;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import vectorwing.farmersdelight.FarmersDelight;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegistryHelper.regSound;
+import static vectorwing.farmersdelight.lib.Mods.*;
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
 public class ModSounds
 {
 	// Stove
-	public static final Supplier<SoundEvent> BLOCK_STOVE_CRACKLE = regSound("block.stove.crackle",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.stove.crackle")));
+	public static final Supplier<SoundEvent> BLOCK_STOVE_CRACKLE = registerSound("block.stove.crackle",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.stove.crackle")));
 
 	// Cooking Pot
-	public static final Supplier<SoundEvent> BLOCK_COOKING_POT_BOIL = regSound("block.cooking_pot.boil",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cooking_pot.boil")));
-	public static final Supplier<SoundEvent> BLOCK_COOKING_POT_BOIL_SOUP = regSound("block.cooking_pot.boil_soup",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cooking_pot.boil_soup")));
+	public static final Supplier<SoundEvent> BLOCK_COOKING_POT_BOIL = registerSound("block.cooking_pot.boil",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cooking_pot.boil")));
+	public static final Supplier<SoundEvent> BLOCK_COOKING_POT_BOIL_SOUP = registerSound("block.cooking_pot.boil_soup",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cooking_pot.boil_soup")));
 
 	// Cutting Board
-	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_PLACE = regSound("block.cutting_board.place_item",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cutting_board.place_item")));
-	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_REMOVE = regSound("block.cutting_board.remove_item",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cutting_board.remove_item")));
-	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_CARVE = regSound("block.cutting_board.carve_tool",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cutting_board.carve_tool")));
-	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_KNIFE = regSound("block.cutting_board.knife_cut",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cutting_board.knife_cut")));
+	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_PLACE = registerSound("block.cutting_board.place_item",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cutting_board.place_item")));
+	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_REMOVE = registerSound("block.cutting_board.remove_item",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cutting_board.remove_item")));
+	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_CARVE = registerSound("block.cutting_board.carve_tool",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cutting_board.carve_tool")));
+	public static final Supplier<SoundEvent> BLOCK_CUTTING_BOARD_KNIFE = registerSound("block.cutting_board.knife_cut",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cutting_board.knife_cut")));
 
 	// Rope Fence Gate
-	public static final Supplier<SoundEvent> BLOCK_ROPE_FENCE_GATE_OPEN = regSound("block.rope_fence_gate.open",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.rope_fence_gate.open")));
-	public static final Supplier<SoundEvent> BLOCK_ROPE_FENCE_GATE_CLOSE = regSound("block.rope_fence_gate.close",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.rope_fence_gate.close")));
+	public static final Supplier<SoundEvent> BLOCK_ROPE_FENCE_GATE_OPEN = registerSound("block.rope_fence_gate.open",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.rope_fence_gate.open")));
+	public static final Supplier<SoundEvent> BLOCK_ROPE_FENCE_GATE_CLOSE = registerSound("block.rope_fence_gate.close",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.rope_fence_gate.close")));
 
 	// Cabinet
-	public static final Supplier<SoundEvent> BLOCK_CABINET_OPEN = regSound("block.cabinet.open",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cabinet.open")));
-	public static final Supplier<SoundEvent> BLOCK_CABINET_CLOSE = regSound("block.cabinet.close",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.cabinet.close")));
+	public static final Supplier<SoundEvent> BLOCK_CABINET_OPEN = registerSound("block.cabinet.open",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cabinet.open")));
+	public static final Supplier<SoundEvent> BLOCK_CABINET_CLOSE = registerSound("block.cabinet.close",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.cabinet.close")));
 
 	// Skillet
-	public static final Supplier<SoundEvent> BLOCK_SKILLET_SIZZLE = regSound("block.skillet.sizzle",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.skillet.sizzle")));
-	public static final Supplier<SoundEvent> BLOCK_SKILLET_ADD_FOOD = regSound("block.skillet.add_food",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.skillet.add_food")));
-	public static final Supplier<SoundEvent> ITEM_SKILLET_ATTACK_STRONG = regSound("item.skillet.attack.strong",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "item.skillet.attack.strong")));
-	public static final Supplier<SoundEvent> ITEM_SKILLET_ATTACK_WEAK = regSound("item.skillet.attack.weak",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "item.skillet.attack.weak")));
+	public static final Supplier<SoundEvent> BLOCK_SKILLET_SIZZLE = registerSound("block.skillet.sizzle",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.skillet.sizzle")));
+	public static final Supplier<SoundEvent> BLOCK_SKILLET_ADD_FOOD = registerSound("block.skillet.add_food",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.skillet.add_food")));
+	public static final Supplier<SoundEvent> ITEM_SKILLET_ATTACK_STRONG = registerSound("item.skillet.attack.strong",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("item.skillet.attack.strong")));
+	public static final Supplier<SoundEvent> ITEM_SKILLET_ATTACK_WEAK = registerSound("item.skillet.attack.weak",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("item.skillet.attack.weak")));
 
 	// Tomato Bush
-	public static final Supplier<SoundEvent> BLOCK_TOMATOES_PICK_TOMATOES = regSound("block.tomatoes.pick_tomatoes",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.tomatoes.pick_tomatoes")));
+	public static final Supplier<SoundEvent> BLOCK_TOMATOES_PICK_TOMATOES = registerSound("block.tomatoes.pick_tomatoes",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.tomatoes.pick_tomatoes")));
 
 	// Food
-	public static final Supplier<SoundEvent> BLOCK_FOOD_TAKE_PORTION = regSound("block.food.take_portion",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.food.take_portion")));
-	public static final Supplier<SoundEvent> BLOCK_FOOD_SLICE = regSound("block.food.slice",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "block.food.slice")));
+	public static final Supplier<SoundEvent> BLOCK_FOOD_TAKE_PORTION = registerSound("block.food.take_portion",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.food.take_portion")));
+	public static final Supplier<SoundEvent> BLOCK_FOOD_SLICE = registerSound("block.food.slice",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("block.food.slice")));
 
-	public static final Supplier<SoundEvent> ENTITY_ROTTEN_TOMATO_THROW = regSound("entity.rotten_tomato.throw",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "entity.rotten_tomato.throw")));
-	public static final Supplier<SoundEvent> ENTITY_ROTTEN_TOMATO_HIT = regSound("entity.rotten_tomato.hit",
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "entity.rotten_tomato.hit")));
+	public static final Supplier<SoundEvent> ENTITY_ROTTEN_TOMATO_THROW = registerSound("entity.rotten_tomato.throw",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("entity.rotten_tomato.throw")));
+	public static final Supplier<SoundEvent> ENTITY_ROTTEN_TOMATO_HIT = registerSound("entity.rotten_tomato.hit",
+			() -> new SoundEvent(FARMERS_DELIGHT.path("entity.rotten_tomato.hit")));
 
 	public static void touch() {
 

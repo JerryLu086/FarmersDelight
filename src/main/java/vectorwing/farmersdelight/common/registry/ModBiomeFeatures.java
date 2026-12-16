@@ -8,11 +8,11 @@ import vectorwing.farmersdelight.common.world.feature.WildRiceFeature;
 
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.RegistryHelper.regFeature;
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
 public class ModBiomeFeatures {
-    public static final Supplier<Feature<RandomPatchConfiguration>> WILD_RICE = regFeature("wild_rice", () -> new WildRiceFeature(RandomPatchConfiguration.CODEC));
-    public static final Supplier<Feature<WildCropConfiguration>> WILD_CROP = regFeature("wild_crop", () -> new WildCropFeature(WildCropConfiguration.CODEC));
+    public static final Supplier<Feature<RandomPatchConfiguration>> WILD_RICE = registerFeature("wild_rice", () -> new WildRiceFeature(RandomPatchConfiguration.CODEC));
+    public static final Supplier<Feature<WildCropConfiguration>> WILD_CROP = registerFeature("wild_crop", () -> new WildCropFeature(WildCropConfiguration.CODEC));
 
     public static void touch() {
     }

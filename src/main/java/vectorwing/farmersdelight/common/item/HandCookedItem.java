@@ -12,11 +12,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
 import vectorwing.farmersdelight.common.utility.GameplayUtils;
-import vectorwing.farmersdelight.common.utility.RecipeUtils;
 
 import java.util.Optional;
 
@@ -31,11 +31,18 @@ public class HandCookedItem extends Item {
 		super(properties);
 	}
 
+	public static Optional<CampfireCookingRecipe> getCampfireCookingRecipe(ItemStack stack, Level level) {
+		if (stack.isEmpty()) {
+			return Optional.empty();
+		}
+		return level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SimpleContainer(stack), level);
+	}
+
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack skewerStack = player.getItemInHand(hand);
 		if (GameplayUtils.isPlayerNearHeatSource(player, level)) {
-			Optional<CampfireCookingRecipe> optional = RecipeUtils.getCampfireCookingRecipe(skewerStack, level);
+			Optional<CampfireCookingRecipe> optional = getCampfireCookingRecipe(skewerStack, level);
 			if (optional.isPresent()) {
 				skewerStack.getOrCreateTag().putInt(ModDataComponents.COOKING_TIME_LENGTH, 120);
 				player.startUsingItem(hand);
@@ -63,7 +70,7 @@ public class HandCookedItem extends Item {
 			return super.finishUsingItem(stack, level, entity);
 		}
 		if (entity instanceof Player player) {
-			Optional<CampfireCookingRecipe> optional = RecipeUtils.getCampfireCookingRecipe(stack, level);
+			Optional<CampfireCookingRecipe> optional = getCampfireCookingRecipe(stack, level);
 			optional.ifPresent((recipe) -> {
 				ItemStack resultStack = recipe.assemble(new SimpleContainer(stack));
 				if (!player.getInventory().add(resultStack)) {

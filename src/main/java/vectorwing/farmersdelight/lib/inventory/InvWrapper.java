@@ -7,10 +7,13 @@
  */
 package vectorwing.farmersdelight.lib.inventory;
 
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-
+import java.util.Iterator;
 
 public class InvWrapper extends FabricWrappedInventory {
     private final Container inv;

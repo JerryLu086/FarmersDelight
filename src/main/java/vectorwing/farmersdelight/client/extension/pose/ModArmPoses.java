@@ -15,7 +15,7 @@ public class ModArmPoses {
 
 		public static void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
 			ItemStack stack = entity.getUseItem();
-			if (!stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
+			if (!stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH)) {
 				return;
 			}
 
@@ -31,13 +31,14 @@ public class ModArmPoses {
 
 		public static void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
 			ItemStack stack = entity.getUseItem();
-			if (!stack.has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get())) {
+			var tag = stack.getOrCreateTag();
+			if (!tag.contains(ModDataComponents.SKILLET_FLIP_TIMESTAMP)) {
 				return;
 			}
 
-			long time = stack.get(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
-			float partialTicks = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-			float animation = ((entity.level().getGameTime() - time) + partialTicks) / SkilletItem.FLIP_TIME;
+			long time = tag.getLong(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
+			float partialTicks = Minecraft.getInstance().getFrameTime();
+			float animation = ((entity.level.getGameTime() - time) + partialTicks) / SkilletItem.FLIP_TIME;
 			animation = Mth.clamp(animation, 0, 1);
 
 			if (arm == HumanoidArm.LEFT) {

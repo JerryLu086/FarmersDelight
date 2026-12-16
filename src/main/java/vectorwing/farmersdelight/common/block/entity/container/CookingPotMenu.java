@@ -1,6 +1,7 @@
 package vectorwing.farmersdelight.common.block.entity.container;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -36,8 +37,8 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper> {
 	private final ContainerLevelAccess canInteractWithCallable;
 	protected final Level level;
 
-	public CookingPotMenu(final int windowId, final Inventory playerInventory, final BlockPos data) {
-		this(windowId, playerInventory, getBlockEntity(playerInventory, data), new SimpleContainerData(4));
+	public CookingPotMenu(final int windowId, final Inventory playerInventory, final FriendlyByteBuf data) {
+		this(windowId, playerInventory, getBlockEntity(playerInventory, data.readBlockPos()), new SimpleContainerData(4));
 	}
 
 	public CookingPotMenu(final int windowId, final Inventory playerInventory, final CookingPotBlockEntity blockEntity, ContainerData cookingPotData) {

@@ -1,50 +1,55 @@
 {
   "schemaVersion": 1,
-  "id": "${mod_id}",
-  "version": "${mod_version}",
-  "name": "${mod_name}",
-  "description": "${mod_description}",
-  "authors": [
-    "${mod_authors}"
-  ],
-  "contributors": [
-    "${mod_credits}"
-  ],
-  "contact": {
-    "homepage": "${mod_homepage}",
-    "sources": "${mod_github}",
-    "issues": "${mod_github}/issues"
-  },
-  "license": "${mod_license}",
-  "icon": "icon.png",
+  "id": "farmersdelight",
+  "version": "1.0.0",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "vectorwing.farmersdelight.FarmersDelight"
-    ],
-    "client": [
-      "vectorwing.farmersdelight.client.FarmersDelightClient"
+    "server": [
+      "vectorwing.farmersdelight.FarmersDelightServer"
     ],
     "fabric-datagen": [
       "vectorwing.farmersdelight.data.FarmersDelightDatagen"
     ],
+    "modmenu": [
+      "vectorwing.farmersdelight.integration.modmenu.FarmersDelightModMenu"
+    ],
     "rei_client": [
       "vectorwing.farmersdelight.integration.rei.FarmersDelightREIClientPlugin"
     ],
+    "client": [
+      "vectorwing.farmersdelight.FarmersDelightClient"
+    ],
+    "main": [
+      "vectorwing.farmersdelight.FarmersDelight"
+    ],
     "rei_server": [
       "vectorwing.farmersdelight.integration.rei.FarmersDelightREIServerPlugin"
-    ],
-    "modmenu": [
-      "vectorwing.farmersdelight.integration.modmenu.FarmersDelightModMenu"
     ]
   },
   "mixins": [
-    "${mod_id}.mixins.json"
+    "farmersdelight.mixins.json"
   ],
-  "accessWidener": "${mod_id}.classtweaker",
+  "accessWidener": "farmersdelight.classtweaker",
   "depends": {
-    "fabricloader": ">=0.19",
-    "fabric-api": "*",
-    "minecraft": ">=${minecraft_min_version} <=${minecraft_max_version}"
-  }
+    "minecraft": "~1.18.2-",
+    "fabricloader": "\u003e\u003d0.20.1",
+    "fabric-api": "\u003e\u003d0.77.0+1.18.2"
+  },
+  "description": "A cozy expansion to farming and cooking!",
+  "authors": [
+    "vectorwing"
+  ],
+  "contributors": [
+    "ChrysanthCow",
+    "MehVahdJukaar",
+    "cassiancc",
+    "JerryLu086"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/",
+    "sources": "https://github.com/JerryLu086/FarmersDelight",
+    "issues": "https://github.com/JerryLu086/FarmersDelight/issues"
+  },
+  "license": "MIT License",
+  "icon": "assets/farmersdelight/icon.png"
 }
