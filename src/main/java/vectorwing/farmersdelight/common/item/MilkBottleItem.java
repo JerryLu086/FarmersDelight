@@ -23,9 +23,9 @@ public class MilkBottleItem extends DrinkableItem {
 
 		while (itr.hasNext()) {
 			MobEffectInstance effect = itr.next();
-			if (effect.isCurativeItem(new ItemStack(Items.MILK_BUCKET))) {
+			/*if (effect.isCurativeItem(new ItemStack(Items.MILK_BUCKET))) {*/
 				compatibleEffects.add(effect.getEffect());
-			}
+			//}
 		}
 
 		if (!compatibleEffects.isEmpty()) {

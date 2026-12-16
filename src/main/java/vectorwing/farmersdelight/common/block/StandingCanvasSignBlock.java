@@ -35,7 +35,7 @@ public class StandingCanvasSignBlock extends StandingSignBlock implements Canvas
 	}
 
 	@Override
-	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @javax.annotation.Nullable LivingEntity placer, ItemStack stack) {
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
 		BlockEntity blockEntity = level.getBlockEntity(pos);
 		Block block = state.getBlock();
 		if (blockEntity instanceof SignBlockEntity && block instanceof CanvasSign) {

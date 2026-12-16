@@ -173,11 +173,11 @@ dependencies {
     modImplementation("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
     modImplementation("com.terraformersmc:modmenu:${modmenu_version}")
 
-    modImplementation("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
-    modImplementation("io.github.tropheusj:serialization-hooks:${serialization_hooks_version}")
-    modImplementation("net.minecraftforge:forgeconfigapiport-fabric:${forge_config_api_port_version}")
-
-    modImplementation("com.simibubi.create:create-fabric-${mc_version}:${create_version}")
+//    modImplementation("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
+//    modImplementation("io.github.tropheusj:serialization-hooks:${serialization_hooks_version}")
+//    modImplementation("net.minecraftforge:forgeconfigapiport-fabric:${forge_config_api_port_version}")
+//
+//    modImplementation("com.simibubi.create:create-fabric-${mc_version}:${create_version}")
 
     // In-dev QoL
 
@@ -185,11 +185,14 @@ dependencies {
     modLocalRuntime("maven.modrinth:lazydfu:${lazydfu_version}")
     modLocalRuntime("maven.modrinth:dcwa:${dcwa_version}")
 
-    modImplementation(fileTree(dir: 'libs', include: ['*.jar']))
-
     // JiJ
 
-    implementation(include("blue.endless:jankson:${jankson_version}"))
+    include(modApi(":backporting_lib-fabric:1.18.2-1.0"))
+
+    modImplementation(modApi("maven.modrinth:shader-id-dual-patcher:${siddp_version}"))
+
+    implementation(api("blue.endless:jankson:${jankson_version}"))
+    implementation(api(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${mixin_squared_version}")))
 }
 
 configurations.all {
@@ -229,8 +232,7 @@ tasks.register("generateModJson", net.fabricmc.loom.task.FabricModJsonV1Task) {
 
         // Hmm you know I feel like this might be a bit too over, but hey, at least it looks good in the Gradle ;) (or does it actually not?)
         entrypoint('main', "${mod_group}.${mod_main_class}")
-        entrypoint('client', "${mod_group}.${mod_main_class}Client")
-        entrypoint('server', "${mod_group}.${mod_main_class}Server")
+        entrypoint('client', "${mod_group}.client.${mod_main_class}Client")
         entrypoint('fabric-datagen', "${mod_group}.data.${mod_main_class}Datagen")
         entrypoint('rei_client', "${mod_group}.integration.rei.${mod_main_class}REIClientPlugin")
         entrypoint('rei_server', "${mod_group}.integration.rei.${mod_main_class}REIServerPlugin")

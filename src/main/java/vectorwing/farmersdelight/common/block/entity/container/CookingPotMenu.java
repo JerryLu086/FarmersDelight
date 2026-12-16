@@ -200,7 +200,7 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper> {
 
 	@Override
 	public RecipeBookType getRecipeBookType() {
-		return RecipeBookType.valueOf("FARMERSDELIGHT_COOKING");
+		return RecipeBookType.valueOf("FD_COOKING");
 	}
 
 	@Override

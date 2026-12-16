@@ -37,7 +37,7 @@ public record SendRecipeBookValuesPacket(boolean open, boolean filtering) implem
 		var buf = PacketByteBufs.create();
 		buf.writeBoolean(this.open);
 		buf.writeBoolean(this.filtering);
-		return null;
+		return buf;
 	}
 
 	public static class Decoder implements Packet.Decoder<SendRecipeBookValuesPacket> {

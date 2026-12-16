@@ -26,7 +26,7 @@ public class HotCocoaItem extends DrinkItem {
 
 		while (itr.hasNext()) {
 			MobEffectInstance effect = itr.next();
-			if (effect.getEffect().getCategory().equals(MobEffectCategory.HARMFUL) && effect.isCurativeItem(new ItemStack(Items.MILK_BUCKET))) {
+			if (effect.getEffect().getCategory().equals(MobEffectCategory.HARMFUL) /*&& effect.isCurativeItem(new ItemStack(Items.MILK_BUCKET))*/) {
 				compatibleEffects.add(effect.getEffect());
 			}
 		}

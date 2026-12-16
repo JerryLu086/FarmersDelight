@@ -23,8 +23,8 @@ import java.util.function.ToIntFunction;
 
 import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
-public class ModBlocks
-{
+public class ModBlocks {
+
 	private static ToIntFunction<BlockState> litBlockEmission(int lightValue) {
 		return (state) -> state.getValue(BlockStateProperties.LIT) ? lightValue : 0;
 	}
@@ -211,13 +211,13 @@ public class ModBlocks
 
 	// Pastries
 	public static final Supplier<Block> APPLE_PIE = registerBlock("apple_pie",
-			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), ModItems.APPLE_PIE_SLICE::get)); //dont kill double lambda
+			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), () -> ModItems.APPLE_PIE_SLICE.get()));
 	public static final Supplier<Block> SWEET_BERRY_CHEESECAKE = registerBlock("sweet_berry_cheesecake",
-			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), ModItems.SWEET_BERRY_CHEESECAKE_SLICE::get));
+			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), () -> ModItems.SWEET_BERRY_CHEESECAKE_SLICE.get()));
 	public static final Supplier<Block> CHOCOLATE_PIE = registerBlock("chocolate_pie",
-			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), ModItems.CHOCOLATE_PIE_SLICE::get));
+			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), () -> ModItems.CHOCOLATE_PIE_SLICE.get()));
 	public static final Supplier<Block> PUMPKIN_PIE = registerBlock("pumpkin_pie",
-			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), ModItems.PUMPKIN_PIE_SLICE::get) {
+			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), () -> ModItems.PUMPKIN_PIE_SLICE.get()) {
 				@Override
 				public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
 					return new ItemStack(Items.PUMPKIN_PIE);

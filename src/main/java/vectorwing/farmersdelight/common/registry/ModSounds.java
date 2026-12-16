@@ -7,8 +7,7 @@ import java.util.function.Supplier;
 import static vectorwing.farmersdelight.lib.Mods.*;
 import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
-public class ModSounds
-{
+public class ModSounds {
 	// Stove
 	public static final Supplier<SoundEvent> BLOCK_STOVE_CRACKLE = registerSound("block.stove.crackle",
 			() -> new SoundEvent(FARMERS_DELIGHT.path("block.stove.crackle")));

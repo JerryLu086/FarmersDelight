@@ -157,7 +157,7 @@ public class TomatoBlock extends CropBlock {
 				   ? state.is(ModBlockTags.ROPES) : state.is(ModBlocks.ROPE.get());
 	}
 
-	@javax.annotation.Nullable
+	@Nullable
 	protected BlockState getClimbingState(BlockState stateAbove) {
 		if (canClimbBlock(stateAbove))
 			return ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState();

@@ -11,7 +11,6 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializationContext;
 import java.util.Set;
-import javax.annotation.Nonnull;
 
 public record CanItemPerformAbility(ItemAbility ability) implements LootItemCondition {
 
@@ -40,12 +39,11 @@ public record CanItemPerformAbility(ItemAbility ability) implements LootItemCond
     }
 
 	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<CanItemPerformAbility> {
-		public void serialize(JsonObject json, CanItemPerformAbility itemCondition, @Nonnull JsonSerializationContext context) {
+		public void serialize(JsonObject json, CanItemPerformAbility itemCondition, JsonSerializationContext context) {
 			json.addProperty("action", itemCondition.ability.getSerializedName());
 		}
 
-		@Nonnull
-		public CanItemPerformAbility deserialize(JsonObject json, @Nonnull JsonDeserializationContext context) {
+		public CanItemPerformAbility deserialize(JsonObject json, JsonDeserializationContext context) {
 			return new CanItemPerformAbility(ItemAbility.byName(json.get("ability").getAsString()));
 		}
 	}
