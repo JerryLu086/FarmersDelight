@@ -7,12 +7,17 @@
  */
 package vectorwing.farmersdelight.lib.inventory;
 
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.Iterator;
 
 public class ItemStackHandler extends FabricWrappedInventory {
     private final NonNullList<ItemStack> stacks;
@@ -38,12 +43,10 @@ public class ItemStackHandler extends FabricWrappedInventory {
         return Math.min(getSlotLimit(slot), stack.getMaxStackSize());
     }
 
-    @Override
     public boolean isItemValid(int slot, ItemStack stack) {
         return true;
     }
 
-    @Override
     public ItemStack getStackInSlot(int slot) {
         return stacks.get(slot);
     }
@@ -138,4 +141,9 @@ public class ItemStackHandler extends FabricWrappedInventory {
     }
 
     protected void onContentsChanged(int slot) {}
+
+	@Override
+	public Iterator<? extends StorageView<ItemVariant>> iterator(TransactionContext transaction) {
+		return getSlots().stream().iterator();
+	}
 }

@@ -1,30 +1,18 @@
 package vectorwing.farmersdelight.common.block.entity;
 
-import com.google.common.base.Preconditions;
-import com.google.common.collect.Lists;
-import it.unimi.dsi.fastutil.ints.IntImmutableList;
-import it.unimi.dsi.fastutil.ints.IntList;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
+import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -32,22 +20,21 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.RecipeCraftingHolder;
+import net.minecraft.world.inventory.RecipeHolder;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import vectorwing.farmersdelight.common.block.CookingPotBlock;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu;
 import vectorwing.farmersdelight.common.block.entity.inventory.CookingPotItemHandler;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.datamap.CraftRemainderOverride;
-import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 import vectorwing.farmersdelight.common.registry.*;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
@@ -55,12 +42,21 @@ import vectorwing.farmersdelight.lib.inventory.ItemHandler;
 import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import com.google.common.base.Preconditions;
+import com.google.common.collect.Lists;
+import it.unimi.dsi.fastutil.ints.IntImmutableList;
+import it.unimi.dsi.fastutil.ints.IntList;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import java.util.stream.IntStream;
 
-public class CookingPotBlockEntity extends SyncedBlockEntity implements ExtendedScreenHandlerFactory<BlockPos>,
-	MenuProvider, HeatableBlockEntity, Nameable, RecipeCraftingHolder, Clearable {
+public class CookingPotBlockEntity extends SyncedBlockEntity
+	implements ExtendedScreenHandlerFactory, MenuProvider, HeatableBlockEntity, Nameable, RecipeHolder, Clearable {
 
 	public static final int MEAL_DISPLAY_SLOT = 6;
 	public static final int CONTAINER_SLOT = 7;
@@ -79,7 +75,10 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 	protected final ContainerData cookingPotData;
 	private final Object2IntOpenHashMap<ResourceLocation> usedRecipeTracker;
 
-	private final RecipeManager.CachedCheck<RecipeWrapper, CookingPotRecipe> quickCheck;
+	private ResourceLocation lastRecipeID;
+	private boolean checkNewRecipe;
+
+	// private final RecipeManager.CachedCheck<RecipeWrapper, CookingPotRecipe> quickCheck;
 
 	public CookingPotBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntityTypes.COOKING_POT.get(), pos, state);
@@ -89,7 +88,8 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		this.mealContainerStack = ItemStack.EMPTY;
 		this.cookingPotData = createIntArray();
 		this.usedRecipeTracker = new Object2IntOpenHashMap<>();
-		this.quickCheck = RecipeManager.createCheck(ModRecipeTypes.COOKING.get());
+		this.checkNewRecipe = true;
+		// this.quickCheck = RecipeManager.createCheck(ModRecipeTypes.COOKING.get());
 	}
 
     public static void init() {
@@ -101,7 +101,17 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 			return ItemStack.EMPTY;
 		}
 
-		return cookingPotStack.getOrDefault(ModDataComponents.MEAL.get(), ItemStackWrapper.EMPTY).getStack();
+		CompoundTag compound = cookingPotStack.getTagElement("BlockEntityTag");
+		if (compound != null) {
+			CompoundTag inventoryTag = compound.getCompound("Inventory");
+			if (inventoryTag.contains("Items", 9)) {
+				ItemStackHandler handler = new ItemStackHandler();
+				handler.deserializeNBT(inventoryTag);
+				return handler.getStackInSlot(6);
+			}
+		}
+
+		return ItemStack.EMPTY;
 	}
 
 	public static void takeServingFromItem(ItemStack cookingPotStack) {
@@ -109,57 +119,72 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 			return;
 		}
 
-		ItemStack mealStack = cookingPotStack.getOrDefault(ModDataComponents.MEAL.get(), ItemStackWrapper.EMPTY).getStack();
-		mealStack.shrink(1);
-		cookingPotStack.set(ModDataComponents.MEAL.get(), new ItemStackWrapper(mealStack));
+		CompoundTag compound = cookingPotStack.getTagElement("BlockEntityTag");
+		if (compound != null) {
+			CompoundTag inventoryTag = compound.getCompound("Inventory");
+			if (inventoryTag.contains("Items", 9)) {
+				ItemStackHandler handler = new ItemStackHandler();
+				handler.deserializeNBT(inventoryTag);
+				ItemStack newMealStack = handler.getStackInSlot(6);
+				newMealStack.shrink(1);
+				compound.remove("Inventory");
+				compound.put("Inventory", handler.serializeNBT());
+			}
+		}
 	}
 
 	public static ItemStack getContainerFromItem(ItemStack cookingPotStack) {
 		if (!cookingPotStack.is(ModItems.COOKING_POT.get())) {
 			return ItemStack.EMPTY;
 		}
-		return cookingPotStack.getOrDefault(ModDataComponents.CONTAINER.get(), ItemStackWrapper.EMPTY).getStack();
+
+		CompoundTag compound = cookingPotStack.getTagElement("BlockEntityTag");
+		if (compound != null) {
+			return ItemStack.of(compound.getCompound("Container"));
+		}
+
+		return ItemStack.EMPTY;
 	}
 
 	@Override
 	public void load(CompoundTag tag) {
 		super.load(tag);
-		inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+		inventory.deserializeNBT(tag.getCompound("Inventory"));
 		cookTime = tag.getInt("CookTime");
 		cookTimeTotal = tag.getInt("CookTimeTotal");
-		mealContainerStack = ItemStack.parseOptional(registries, tag.getCompound("Container"));
+		mealContainerStack = ItemStack.of(tag.getCompound("Container"));
 		if (tag.contains("CustomName", 8)) {
-			customName = Component.Serializer.fromJson(tag.getString("CustomName"), registries);
+			customName = Component.Serializer.fromJson(tag.getString("CustomName"));
 		}
 		CompoundTag compoundRecipes = tag.getCompound("RecipesUsed");
 		for (String key : compoundRecipes.getAllKeys()) {
-			usedRecipeTracker.put(ResourceLocation.parse(key), compoundRecipes.getInt(key));
+			usedRecipeTracker.put(new ResourceLocation(key), compoundRecipes.getInt(key));
 		}
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
-		compound.putInt("CookTime", cookTime);
-		compound.putInt("CookTimeTotal", cookTimeTotal);
-		compound.put("Container", mealContainerStack.saveOptional(registries));
+	public void saveAdditional(CompoundTag tag) {
+		super.saveAdditional(tag);
+		tag.putInt("CookTime", cookTime);
+		tag.putInt("CookTimeTotal", cookTimeTotal);
+		tag.put("Container", mealContainerStack.save(new CompoundTag()));
 		if (customName != null) {
-			compound.putString("CustomName", Component.Serializer.toJson(customName, registries));
+			tag.putString("CustomName", Component.Serializer.toJson(customName));
 		}
-		compound.put("Inventory", inventory.serializeNBT(registries));
+		tag.put("Inventory", inventory.serializeNBT());
 		CompoundTag compoundRecipes = new CompoundTag();
 		usedRecipeTracker.forEach((recipeId, craftedAmount) -> compoundRecipes.putInt(recipeId.toString(), craftedAmount));
-		compound.put("RecipesUsed", compoundRecipes);
+		tag.put("RecipesUsed", compoundRecipes);
 	}
 
-	private CompoundTag writeItems(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
-		compound.put("Container", mealContainerStack.saveOptional(registries));
-		compound.put("Inventory", inventory.serializeNBT(registries));
+	private CompoundTag writeItems(CompoundTag compound) {
+		super.saveAdditional(compound);
+		compound.put("Container", mealContainerStack.save(new CompoundTag()));
+		compound.put("Inventory", inventory.serializeNBT());
 		return compound;
 	}
 
-	public CompoundTag writeMeal(CompoundTag compound, HolderLookup.Provider registries) {
+	public CompoundTag writeMeal(CompoundTag compound) {
 		if (getMeal().isEmpty()) return compound;
 
 		ItemStackHandler drops = new ItemStackHandler(INVENTORY_SIZE);
@@ -167,17 +192,11 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 			drops.setStackInSlot(i, i == MEAL_DISPLAY_SLOT ? inventory.getStackInSlot(i) : ItemStack.EMPTY);
 		}
 		if (customName != null) {
-			compound.putString("CustomName", Component.Serializer.toJson(customName, registries));
+			compound.putString("CustomName", Component.Serializer.toJson(customName));
 		}
-		compound.put("Container", mealContainerStack.save(registries));
-		compound.put("Inventory", drops.serializeNBT(registries));
+		compound.put("Container", mealContainerStack.save(new CompoundTag()));
+		compound.put("Inventory", drops.serializeNBT());
 		return compound;
-	}
-
-	public ItemStack getAsItem() {
-		ItemStack stack = new ItemStack(ModItems.COOKING_POT.get());
-		stack.applyComponents(collectComponents());
-		return stack;
 	}
 
 	public static void cookingTick(Level level, BlockPos pos, BlockState state, CookingPotBlockEntity cookingPot) {
@@ -185,8 +204,8 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		boolean didInventoryChange = false;
 
 		if (isHeated && cookingPot.hasInput()) {
-			Optional<RecipeHolder<CookingPotRecipe>> recipe = cookingPot.getMatchingRecipe(new RecipeWrapper(cookingPot.inventory));
-			if (recipe.isPresent() && cookingPot.canCook(recipe.get().value())) {
+			Optional<CookingPotRecipe> recipe = cookingPot.getMatchingRecipe(new RecipeWrapper(cookingPot.inventory));
+			if (recipe.isPresent() && cookingPot.canCook(recipe.get())) {
 				didInventoryChange = cookingPot.processCooking(recipe.get(), cookingPot);
 			} else {
 				cookingPot.cookTime = Mth.clamp(cookingPot.cookTime - 2, 0, cookingPot.cookTimeTotal);
@@ -214,7 +233,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 
 	public static void animationTick(Level level, BlockPos pos, BlockState state, CookingPotBlockEntity cookingPot) {
 		if (cookingPot.isHeated(level, pos)) {
-			RandomSource random = level.random;
+			Random random = level.random;
 			if (random.nextFloat() < 0.2F) {
 				double x = (double) pos.getX() + 0.5D + (random.nextDouble() * 0.6D - 0.3D);
 				double y = (double) pos.getY() + 0.7D;
@@ -232,8 +251,37 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 
 	}
 
-	private Optional<RecipeHolder<CookingPotRecipe>> getMatchingRecipe(RecipeWrapper inventoryWrapper) {
-		return hasInput() ? quickCheck.getRecipeFor(inventoryWrapper, this.level) : Optional.empty();
+	private Optional<CookingPotRecipe> getMatchingRecipe(RecipeWrapper inventoryWrapper) {
+		if (level == null) return Optional.empty();
+
+		if (lastRecipeID != null) {
+			Recipe<Container> recipe = level.getRecipeManager()
+											.byType(ModRecipeTypes.COOKING.get())
+											.get(lastRecipeID);
+			if (recipe instanceof CookingPotRecipe) {
+				if (recipe.matches(inventoryWrapper, level)) {
+					return Optional.of((CookingPotRecipe) recipe);
+				}
+				if (recipe.getResultItem().sameItem(getMeal())) {
+					return Optional.empty();
+				}
+			}
+		}
+
+		if (checkNewRecipe) {
+			Optional<CookingPotRecipe> recipe = level.getRecipeManager().getRecipeFor(ModRecipeTypes.COOKING.get(), inventoryWrapper, level);
+			if (recipe.isPresent()) {
+				ResourceLocation newRecipeID = recipe.get().getId();
+				if (lastRecipeID != null && !lastRecipeID.equals(newRecipeID)) {
+					cookTime = 0;
+				}
+				lastRecipeID = newRecipeID;
+				return recipe;
+			}
+		}
+
+		checkNewRecipe = false;
+		return Optional.empty();
 	}
 
 	public ItemStack getContainer() {
@@ -253,14 +301,14 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		if (level == null) return false;
 
 		if (hasInput()) {
-			ItemStack resultStack = recipe.assemble(new RecipeWrapper(inventory), this.level.registryAccess());
+			ItemStack resultStack = recipe.assemble(new RecipeWrapper(inventory));
 			if (resultStack.isEmpty()) {
 				return false;
 			} else {
 				ItemStack storedMealStack = inventory.getStackInSlot(MEAL_DISPLAY_SLOT);
 				if (storedMealStack.isEmpty()) {
 					return true;
-				} else if (!ItemStack.isSameItemSameComponents(storedMealStack, resultStack)) {
+				} else if (!ItemStack.isSameItemSameTags(storedMealStack, resultStack)) {
 					return false;
 				} else if (storedMealStack.getCount() + resultStack.getCount() <= Math.max(64, storedMealStack.getMaxStackSize())) {
 					return true;
@@ -273,27 +321,28 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		}
 	}
 
-	private boolean processCooking(RecipeHolder<CookingPotRecipe> recipe, CookingPotBlockEntity cookingPot) {
+	private boolean processCooking(CookingPotRecipe recipe, CookingPotBlockEntity cookingPot) {
 		++cookTime;
-		cookTimeTotal = recipe.value().getCookTime();
+		cookTimeTotal = recipe.getCookTime();
 		if (cookTime < cookTimeTotal) {
 			return false;
 		}
 
 		cookTime = 0;
-		mealContainerStack = recipe.value().getOutputContainer();
-		ItemStack resultStack = recipe.value().assemble(new RecipeWrapper(inventory), this.level.registryAccess());
+		mealContainerStack = recipe.getOutputContainer();
+		ItemStack resultStack = recipe.assemble(new RecipeWrapper(inventory));
 		ItemStack storedMealStack = inventory.getStackInSlot(MEAL_DISPLAY_SLOT);
 		if (storedMealStack.isEmpty()) {
 			inventory.setStackInSlot(MEAL_DISPLAY_SLOT, resultStack.copy());
-		} else if (ItemStack.isSameItemSameComponents(storedMealStack, resultStack)) {
+		} else if (ItemStack.isSameItemSameTags(storedMealStack, resultStack)) {
 			storedMealStack.grow(resultStack.getCount());
 		}
 		cookingPot.setRecipeUsed(recipe);
 
 		for (int i = 0; i < MEAL_DISPLAY_SLOT; ++i) {
 			ItemStack slotStack = inventory.getStackInSlot(i);
-			CraftRemainderOverride override = ModDataMaps.CRAFT_REMAINDER_OVERRIDES.getData(slotStack.getItemHolder());
+			// TODO: Check if this is even the right thing.
+			CraftRemainderOverride override = ModDataMaps.CRAFT_REMAINDER_OVERRIDES.getData(slotStack.getItem().builtInRegistryHolder());
 			if (override != null) {
 				ejectIngredientRemainder(override.remainderItem().getDefaultInstance());
 			} else if (!slotStack.getRecipeRemainder().isEmpty()) {
@@ -316,33 +365,33 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 	}
 
 	@Override
-	public void setRecipeUsed(@Nullable RecipeHolder<?> recipe) {
+	public void setRecipeUsed(@Nullable Recipe<?> recipe) {
 		if (recipe != null) {
-			ResourceLocation recipeID = recipe.id();
+			ResourceLocation recipeID = recipe.getId();
 			usedRecipeTracker.addTo(recipeID, 1);
 		}
 	}
 
 	@Nullable
 	@Override
-	public RecipeHolder<?> getRecipeUsed() {
+	public Recipe<?> getRecipeUsed() {
 		return null;
 	}
 
 	@Override
-	public void awardUsedRecipes(Player player, List<ItemStack> items) {
-		List<RecipeHolder<?>> usedRecipes = getUsedRecipesAndPopExperience(player.level(), player.position());
+	public void awardUsedRecipes(Player player) {
+		List<Recipe<?>> usedRecipes = getUsedRecipesAndPopExperience(player.level, player.position());
 		player.awardRecipes(usedRecipes);
 		usedRecipeTracker.clear();
 	}
 
-	public List<RecipeHolder<?>> getUsedRecipesAndPopExperience(Level level, Vec3 pos) {
-		List<RecipeHolder<?>> list = Lists.newArrayList();
+	public List<Recipe<?>> getUsedRecipesAndPopExperience(Level level, Vec3 pos) {
+		List<Recipe<?>> list = Lists.newArrayList();
 
 		for (Object2IntMap.Entry<ResourceLocation> entry : usedRecipeTracker.object2IntEntrySet()) {
 			level.getRecipeManager().byKey(entry.getKey()).ifPresent((recipe) -> {
 				list.add(recipe);
-				splitAndSpawnExperience((ServerLevel) level, pos, entry.getIntValue(), ((CookingPotRecipe) recipe.value()).getExperience());
+				splitAndSpawnExperience((ServerLevel) level, pos, entry.getIntValue(), ((CookingPotRecipe) recipe).getExperience());
 			});
 		}
 
@@ -387,7 +436,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		int mealCount = Math.min(mealStack.getCount(), mealStack.getMaxStackSize() - outputStack.getCount());
 		if (outputStack.isEmpty()) {
 			inventory.setStackInSlot(OUTPUT_SLOT, mealStack.split(mealCount));
-		} else if (ItemStack.isSameItemSameComponents(mealStack, outputStack)) {
+		} else if (ItemStack.isSameItemSameTags(mealStack, outputStack)) {
 			mealStack.shrink(mealCount);
 			outputStack.grow(mealCount);
 		}
@@ -404,7 +453,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 			if (outputStack.isEmpty()) {
 				containerInputStack.shrink(mealCount);
 				inventory.setStackInSlot(OUTPUT_SLOT, mealStack.split(mealCount));
-			} else if (ItemStack.isSameItemSameComponents(outputStack, mealStack)) {
+			} else if (ItemStack.isSameItemSameTags(outputStack, mealStack)) {
 				mealStack.shrink(mealCount);
 				containerInputStack.shrink(mealCount);
 				outputStack.grow(mealCount);
@@ -427,7 +476,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 
 	public boolean isContainerValid(ItemStack containerItem) {
 		if (containerItem.isEmpty()) return false;
-		if (!mealContainerStack.isEmpty()) return ItemStack.isSameItem(mealContainerStack, containerItem);
+		if (!mealContainerStack.isEmpty()) return ItemStack.isSame(mealContainerStack, containerItem);
 		return false;
 	}
 
@@ -467,35 +516,8 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-		return writeItems(new CompoundTag(), registries);
-	}
-
-	@Override
-	protected void applyImplicitComponents(BlockEntity.DataComponentInput componentInput) {
-		super.applyImplicitComponents(componentInput);
-		this.customName = componentInput.get(DataComponents.CUSTOM_NAME);
-		getInventory().setStackInSlot(MEAL_DISPLAY_SLOT, componentInput.getOrDefault(ModDataComponents.MEAL.get(), ItemStackWrapper.EMPTY).getStack());
-		this.mealContainerStack = componentInput.getOrDefault(ModDataComponents.CONTAINER.get(), ItemStackWrapper.EMPTY).getStack();
-	}
-
-	@Override
-	protected void collectImplicitComponents(DataComponentMap.Builder components) {
-		super.collectImplicitComponents(components);
-		components.set(DataComponents.CUSTOM_NAME, this.customName);
-		if (!getMeal().isEmpty()) {
-			components.set(ModDataComponents.MEAL.get(), new ItemStackWrapper(getMeal()));
-		}
-		if (!getContainer().isEmpty()) {
-			components.set(ModDataComponents.CONTAINER.get(), new ItemStackWrapper(getContainer()));
-		}
-	}
-
-	@Override
-	public void removeComponentsFromTag(CompoundTag tag) {
-		tag.remove("CustomName");
-		tag.remove("meal");
-		tag.remove("container");
+	public CompoundTag getUpdateTag() {
+		return writeItems(new CompoundTag());
 	}
 
 	private ItemStackHandler createHandler() {
@@ -548,10 +570,10 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		};
 	}
 
-    @Override
-    public BlockPos getScreenOpeningData(ServerPlayer serverPlayer) {
-        return this.getBlockPos();
-    }
+	@Override
+	public void writeScreenOpeningData(ServerPlayer player, FriendlyByteBuf buf) {
+		buf.writeBlockPos(this.getBlockPos());
+	}
 
 	@Override
 	public void clearContent() {

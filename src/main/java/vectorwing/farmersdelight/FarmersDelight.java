@@ -8,19 +8,15 @@ import vectorwing.farmersdelight.common.block.RichSoilBlock;
 import vectorwing.farmersdelight.common.block.entity.CabinetBlockEntity;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
-import vectorwing.farmersdelight.common.crafting.condition.VanillaCrateEnabledCondition;
-import vectorwing.farmersdelight.common.crafting.ingredient.ItemAbilityIngredient;
-import vectorwing.farmersdelight.common.event.CommonModBusEvents;
 import vectorwing.farmersdelight.common.event.VillagerEvents;
 import vectorwing.farmersdelight.common.item.DogFoodItem;
 import vectorwing.farmersdelight.common.item.HorseFeedItem;
 import vectorwing.farmersdelight.common.item.KnifeItem;
-import vectorwing.farmersdelight.common.network.ModNetworking;
+import vectorwing.farmersdelight.common.networking.ModNetworking;
 import vectorwing.farmersdelight.common.registry.*;
 import vectorwing.farmersdelight.common.world.VillageStructures;
 import vectorwing.farmersdelight.lib.CanItemPerformAbility;
 import vectorwing.farmersdelight.lib.CompostableHelper;
-import vectorwing.farmersdelight.lib.LootModificationEvents;
 import vectorwing.farmersdelight.lib.datamap.RefabricatedDataMapReloadListener;
 
 import org.apache.logging.log4j.LogManager;
@@ -38,6 +34,7 @@ public class FarmersDelight implements ModInitializer {
 		ModSounds.touch();
 		ModBlocks.touch();
 		ModItems.touch();
+		ModEnchantments.touch();
 		ModEffects.touch();
 		ModParticleTypes.touch();
 		ModDataComponents.touch();

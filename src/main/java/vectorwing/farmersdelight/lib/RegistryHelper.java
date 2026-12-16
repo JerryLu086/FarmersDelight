@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -70,6 +71,10 @@ public class RegistryHelper {
 
 	public static <B extends MobEffect> Supplier<B> registerEffect(String name, Supplier<B> supplier) {
 		return register(name, supplier, Registry.MOB_EFFECT);
+	}
+
+	public static <B extends Enchantment> Supplier<B> registerEnchantment(String name, Supplier<B> supplier) {
+		return register(name, supplier, Registry.ENCHANTMENT);
 	}
 
 	public static <B extends Item> Supplier<B> registerItem(String name, Supplier<B> supplier) {

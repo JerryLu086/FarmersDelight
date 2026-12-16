@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.RecipeBook;
 import net.minecraft.stats.ServerRecipeBook;
-import vectorwing.farmersdelight.common.network.payload.SendRecipeBookValuesPacket;
+import vectorwing.farmersdelight.common.networking.packets.SendRecipeBookValuesPacket;
 import vectorwing.farmersdelight.lib.FDRecipeBookTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

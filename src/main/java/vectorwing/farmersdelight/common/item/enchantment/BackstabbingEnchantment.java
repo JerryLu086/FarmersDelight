@@ -8,14 +8,38 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.mutable.MutableFloat;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
+import vectorwing.farmersdelight.common.registry.ModEnchantments;
 
-public class BackstabbingEnchantment
-{
+public class BackstabbingEnchantment extends Enchantment {
+	public BackstabbingEnchantment(Rarity rarity, EnchantmentCategory category, EquipmentSlot... applicableSlots) {
+		super(rarity, category, applicableSlots);
+	}
+
+	@Override
+	public int getMinLevel() {
+		return 1;
+	}
+
+	@Override
+	public int getMaxLevel() {
+		return 3;
+	}
+
+	@Override
+	public int getMinCost(int enchantmentLevel) {
+		return 15 + (enchantmentLevel - 1) * 9;
+	}
+
+	@Override
+	public int getMaxCost(int enchantmentLevel) {
+		return super.getMinCost(enchantmentLevel) + 50;
+	}
+
 	/**
 	 * Determines whether the attacker is facing a 90-100 degree cone behind the target's looking direction.
 	 */
@@ -38,20 +62,17 @@ public class BackstabbingEnchantment
 		/*
 		 * Moved impl to LivingEntityMixin because PortingLib does not support
 		 * stacking values within their LivingHurtEvent equivalent.
+		 * ... Did you say Porting Lib? Well good news for you lol.
 		 */
 		public static float onKnifeBackstab(LivingEntity entity, DamageSource source, float amount) {
 			Entity attacker = source.getEntity();
 			if (attacker instanceof LivingEntity living && isLookingBehindTarget(entity, source.getSourcePosition())) {
-				Level level = attacker.level();
+				Level level = attacker.level;
 				if (level instanceof ServerLevel serverLevel) {
-					ItemStack weapon = living.getWeaponItem(); // since you play a sound on success, we record the original to do a change check later
-					MutableFloat dmg = new MutableFloat(amount);
-					EnchantmentHelper.runIterationOnItem(weapon, (enchantment, powerLevel) -> {
-						enchantment.value().modifyDamageFilteredValue(ModDataComponents.BACKSTABBING.get(), serverLevel, powerLevel, weapon, attacker, source, dmg);
-					});
-
-					if (amount != dmg.getValue()) {
-						amount = dmg.getValue();
+					ItemStack weapon = living.getMainHandItem();
+					int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.BACKSTABBING.get(), weapon);
+					if (enchantmentLevel > 0) {
+						amount = getBackstabbingDamagePerLevel(amount, enchantmentLevel);
 						serverLevel.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.BLOCKS, 1.0F, 1.0F);
 					}
 				}

@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.network.payload;
+package vectorwing.farmersdelight.common.networking.packets;
 
 
 import net.minecraft.client.ClientRecipeBook;

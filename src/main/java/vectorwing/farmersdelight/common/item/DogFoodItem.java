@@ -1,10 +1,10 @@
 package vectorwing.farmersdelight.common.item;
 
-import com.google.common.collect.Lists;
-import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModParticleTypes;
@@ -30,6 +31,7 @@ import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
 import org.jetbrains.annotations.Nullable;
+import com.google.common.collect.Lists;
 import java.util.List;
 
 public class DogFoodItem extends ConsumableItem
@@ -47,8 +49,7 @@ public class DogFoodItem extends ConsumableItem
 		UseEntityCallback.EVENT.register(DogFoodItem.DogFoodEvent::onDogFoodApplied);
 	}
 
-	public static class DogFoodEvent
-	{
+	public static class DogFoodEvent {
 		public static InteractionResult onDogFoodApplied(Player player, Level level, InteractionHand hand, Entity target,
 														 @Nullable EntityHitResult entityHitResult) {
 			if (player.isSpectator())
@@ -64,13 +65,13 @@ public class DogFoodItem extends ConsumableItem
                     for (MobEffectInstance effect : EFFECTS) {
                         entity.addEffect(new MobEffectInstance(effect));
                     }
-                    entity.level().playSound(null, target.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
+                    entity.level.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 0.8F, 0.8F);
 
                     for (int i = 0; i < 5; ++i) {
                         double xSpeed = MathUtils.RAND.nextGaussian() * 0.02D;
                         double ySpeed = MathUtils.RAND.nextGaussian() * 0.02D;
                         double zSpeed = MathUtils.RAND.nextGaussian() * 0.02D;
-                        entity.level().addParticle(ModParticleTypes.STAR.get(), entity.getRandomX(1.0D), entity.getRandomY() + 0.5D, entity.getRandomZ(1.0D), xSpeed, ySpeed, zSpeed);
+                        entity.level.addParticle(ModParticleTypes.STAR.get(), entity.getRandomX(1.0D), entity.getRandomY() + 0.5D, entity.getRandomZ(1.0D), xSpeed, ySpeed, zSpeed);
                     }
 
                     if (itemStack.getRecipeRemainder() != ItemStack.EMPTY && !player.isCreative()) {
@@ -86,7 +87,7 @@ public class DogFoodItem extends ConsumableItem
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag isAdvanced) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
         if (!Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
             return;
         }
@@ -95,17 +96,17 @@ public class DogFoodItem extends ConsumableItem
         tooltip.add(textWhenFeeding.withStyle(ChatFormatting.GRAY));
 
         for (MobEffectInstance effectInstance : EFFECTS) {
-            MutableComponent effectDescription = Component.literal(" ");
-            MutableComponent effectName = Component.translatable(effectInstance.getDescriptionId());
+            MutableComponent effectDescription = new TextComponent(" ");
+            MutableComponent effectName = new TranslatableComponent(effectInstance.getDescriptionId());
             effectDescription.append(effectName);
-            MobEffect effect = effectInstance.getEffect().value();
+			MobEffect effect = effectInstance.getEffect();
 
             if (effectInstance.getAmplifier() > 0) {
-                effectDescription.append(" ").append(Component.translatable("potion.potency." + effectInstance.getAmplifier()));
+                effectDescription.append(" ").append(new TranslatableComponent("potion.potency." + effectInstance.getAmplifier()));
             }
 
             if (effectInstance.getDuration() > 20) {
-                effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F, context.tickRate())).append(")");
+                effectDescription.append(" (").append(MobEffectUtil.formatDuration(effectInstance, 1.0F)).append(")");
             }
 
             tooltip.add(effectDescription.withStyle(effect.getCategory().getTooltipFormatting()));

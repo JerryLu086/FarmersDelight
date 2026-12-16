@@ -1,6 +1,5 @@
 package vectorwing.farmersdelight.common.block.entity.container;
 
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -8,23 +7,24 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import vectorwing.farmersdelight.FarmersDelight;
+import com.mojang.datafixers.util.Pair;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
-import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
-import vectorwing.farmersdelight.common.tags.ModItemTags;
-import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModMenuTypes;
-import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
+import vectorwing.farmersdelight.common.tags.ModItemTags;
 import vectorwing.farmersdelight.lib.inventory.ItemHandlerSlot;
+import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
+import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
 import java.util.Objects;
 
-public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecipe> {
-	public static final ResourceLocation EMPTY_CONTAINER_SLOT_BOWL = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MOD_ID, "item/empty_container_slot_bowl");
+import static vectorwing.farmersdelight.lib.Mods.*;
+
+public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper> {
+	public static final ResourceLocation EMPTY_CONTAINER_SLOT_BOWL = FARMERS_DELIGHT.path("item/empty_container_slot_bowl");
 
 	public static final int INDEX_MEAL = 6;
 	public static final int INDEX_CONTAINER = 7;
@@ -45,7 +45,7 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 		this.blockEntity = blockEntity;
 		this.inventory = blockEntity.getInventory();
 		this.cookingPotData = cookingPotData;
-		this.level = playerInventory.player.level();
+		this.level = playerInventory.player.level;
 		this.canInteractWithCallable = ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos());
 
 		// Ingredient Slots - 2 Rows x 3 Columns
@@ -96,7 +96,7 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 	private static CookingPotBlockEntity getBlockEntity(final Inventory playerInventory, final BlockPos data) {
 		Objects.requireNonNull(playerInventory, "playerInventory cannot be null");
 		Objects.requireNonNull(data, "data cannot be null");
-		final BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(data);
+		final BlockEntity blockEntity = playerInventory.player.level.getBlockEntity(data);
 		if (blockEntity instanceof CookingPotBlockEntity cookingPot) {
 			return cookingPot;
 		}
@@ -173,8 +173,8 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 	}
 
 	@Override
-	public boolean recipeMatches(RecipeHolder<CookingPotRecipe> recipe) {
-		return recipe.value().matches(new RecipeWrapper(inventory), level);
+	public boolean recipeMatches(Recipe<? super RecipeWrapper> recipe) {
+		return recipe.matches(new RecipeWrapper(inventory), level);
 	}
 
 	@Override

@@ -13,5 +13,4 @@ public class ModDataMaps {
 		RecipeUtils.FDLocation("mushroom_colonies"), Registry.BLOCK_REGISTRY, MushroomColony.CODEC, MushroomColony.MUSHROOM_COLONY_CODEC, false);
 	public static final RefabricatedDataMapType<Item, CraftRemainderOverride> CRAFT_REMAINDER_OVERRIDES = new RefabricatedDataMapType<>(
 		RecipeUtils.FDLocation("craft_remainder_overrides"), Registry.ITEM_REGISTRY, CraftRemainderOverride.CODEC, CraftRemainderOverride.CRAFT_REMAINDER_CODEC, false);
-
 }

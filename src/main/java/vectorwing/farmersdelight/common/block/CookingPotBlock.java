@@ -2,6 +2,7 @@ package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -134,12 +135,16 @@ public class CookingPotBlock extends Block implements SimpleWaterloggedBlock, En
 	@Override
 	public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
 		ItemStack stack = super.getCloneItemStack(level, pos, state);
-
-		Optional<CookingPotBlockEntity> cookingPot = level.getBlockEntity(pos, ModBlockEntityTypes.COOKING_POT.get());
-		if (cookingPot.isPresent()) {
-			stack = cookingPot.get().getAsItem();
+		CookingPotBlockEntity cookingPotEntity = (CookingPotBlockEntity) level.getBlockEntity(pos);
+		if (cookingPotEntity != null) {
+			CompoundTag nbt = cookingPotEntity.writeMeal(new CompoundTag());
+			if (!nbt.isEmpty()) {
+				stack.addTagElement("BlockEntityTag", nbt);
+			}
+			if (cookingPotEntity.hasCustomName()) {
+				stack.setHoverName(cookingPotEntity.getCustomName());
+			}
 		}
-
 		return stack;
 	}
 

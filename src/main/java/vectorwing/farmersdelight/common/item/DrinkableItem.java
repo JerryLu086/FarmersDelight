@@ -1,10 +1,9 @@
 package vectorwing.farmersdelight.common.item;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.UseAnim;
@@ -29,16 +28,18 @@ public class DrinkableItem extends ConsumableItem
 		return UseAnim.DRINK;
 	}
 
+	// FIXME: Why?
 	@Override
-	public int getUseDuration(ItemStack stack, LivingEntity entity) {
+	public int getUseDuration(ItemStack stack) {
 		return 32;
 	}
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack heldStack = player.getItemInHand(hand);
-		if (heldStack.get(DataComponents.FOOD) != null) {
-			if (player.canEat(heldStack.get(DataComponents.FOOD).canAlwaysEat())) {
+		FoodProperties food = heldStack.getItem().getFoodProperties();
+		if (food != null) {
+			if (food.canAlwaysEat()) {
 				player.startUsingItem(hand);
 				return InteractionResultHolder.consume(heldStack);
 			} else {

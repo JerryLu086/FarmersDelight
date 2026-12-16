@@ -7,8 +7,7 @@ import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.lib.inventory.ItemHandlerSlot;
 import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
-public class CookingPotResultSlot extends ItemHandlerSlot
-{
+public class CookingPotResultSlot extends ItemHandlerSlot {
 	public final CookingPotBlockEntity cookingPot;
 	private final Player player;
 	private int removeCount;
@@ -48,10 +47,10 @@ public class CookingPotResultSlot extends ItemHandlerSlot
 
 	@Override
 	protected void checkTakeAchievements(ItemStack stack) {
-		stack.onCraftedBy(this.player.level(), this.player, this.removeCount);
+		stack.onCraftedBy(this.player.level, this.player, this.removeCount);
 
-		if (!this.player.level().isClientSide) {
-			cookingPot.awardUsedRecipes(this.player, cookingPot.getDroppableInventory());
+		if (!this.player.level.isClientSide) {
+			cookingPot.awardUsedRecipes(this.player);
 		}
 
 		this.removeCount = 0;

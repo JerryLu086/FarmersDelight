@@ -1,8 +1,6 @@
 package vectorwing.farmersdelight.common.block.entity;
 
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
@@ -65,29 +64,20 @@ public class CabinetBlockEntity extends RandomizableContainerBlockEntity
         );
     }
 
-//	@SubscribeEvent
-//	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-//		event.registerBlockEntity(
-//				Capabilities.ItemHandler.BLOCK,
-//				ModBlockEntityTypes.CABINET.get(),
-//				(be, context) -> new InvWrapper(be)
-//		);
-//	}
-
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
-		if (!trySaveLootTable(compound)) {
-			ContainerHelper.saveAllItems(compound, contents, registries);
+	public void load(CompoundTag compound) {
+		super.load(compound);
+		contents = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+		if (!tryLoadLootTable(compound)) {
+			ContainerHelper.loadAllItems(compound, contents);
 		}
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
-		contents = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
-		if (!tryLoadLootTable(compound)) {
-			ContainerHelper.loadAllItems(compound, contents, registries);
+	public void saveAdditional(CompoundTag compound) {
+		super.saveAdditional(compound);
+		if (!trySaveLootTable(compound)) {
+			ContainerHelper.saveAllItems(compound, contents);
 		}
 	}
 

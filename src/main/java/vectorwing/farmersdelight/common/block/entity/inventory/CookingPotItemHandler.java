@@ -16,8 +16,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
 
-public class CookingPotItemHandler implements ItemHandler
-{
+public class CookingPotItemHandler implements ItemHandler {
 	private static final int SLOTS_INPUT = 6;
 	private static final int SLOT_CONTAINER_INPUT = 7;
 	private static final int SLOT_MEAL_OUTPUT = 8;
@@ -69,10 +68,16 @@ public class CookingPotItemHandler implements ItemHandler
         return slot == SLOT_MEAL_OUTPUT ? itemHandler.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
     }
 
-    @Override
+	@Override
+	public List<SingleSlotStorage<ItemVariant>> getSlots() {
+		return itemHandler.getSlots();
+	}
+
+	@Override
     public SingleSlotStorage<ItemVariant> getSlot(int slot) {
         return itemHandler.getSlot(slot);
     }
+
     @Override
     public long insert(ItemVariant resource, long maxAmount, TransactionContext transaction) {
         StoragePreconditions.notBlankNotNegative(resource, maxAmount);
@@ -100,7 +105,7 @@ public class CookingPotItemHandler implements ItemHandler
     }
 
     @Override
-    public Iterator<StorageView<ItemVariant>> iterator() {
+    public Iterator<? extends StorageView<ItemVariant>> iterator(TransactionContext transaction) {
         if (side == null || side.equals(Direction.UP))
             return itemHandler.getSlots().subList(0, SLOTS_INPUT).stream().map(storageView -> (StorageView<ItemVariant>)storageView).iterator();
         return Stream.of(itemHandler.getSlots().get(SLOT_MEAL_OUTPUT)).map(storageView -> (StorageView<ItemVariant>)storageView).iterator();

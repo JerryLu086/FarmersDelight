@@ -1,8 +1,8 @@
-package vectorwing.farmersdelight.common.network;
+package vectorwing.farmersdelight.common.networking;
 
-import vectorwing.farmersdelight.common.network.payload.FlipSkilletPacket;
-import vectorwing.farmersdelight.common.network.payload.RichSoilBoostParticlesPacket;
-import vectorwing.farmersdelight.common.network.payload.SendRecipeBookValuesPacket;
+import vectorwing.farmersdelight.common.networking.packets.FlipSkilletPacket;
+import vectorwing.farmersdelight.common.networking.packets.RichSoilBoostParticlesPacket;
+import vectorwing.farmersdelight.common.networking.packets.SendRecipeBookValuesPacket;
 import jerrylu086.backporting_lib.networking.UnlimitedNetworks;
 
 public class ModNetworking {

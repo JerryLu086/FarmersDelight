@@ -74,9 +74,4 @@ public abstract class FabricWrappedInventory implements ItemHandler {
         }
         return amount;
     }
-
-	@Override
-    public Iterator<? extends StorageView<ItemVariant>> iterator(TransactionContext transaction) {
-        return getSlots().stream().iterator();
-    }
 }

@@ -1,8 +1,6 @@
 package vectorwing.farmersdelight.common.block.entity;
 
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -15,7 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import vectorwing.farmersdelight.FarmersDelight;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import vectorwing.farmersdelight.common.block.BasketBlock;
 import vectorwing.farmersdelight.common.block.entity.inventory.BasketInvWrapper;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
@@ -39,30 +37,21 @@ public class BasketBlockEntity extends RandomizableContainerBlockEntity implemen
         );
     }
 
-//	@SubscribeEvent
-//	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-//		event.registerBlockEntity(
-//				Capabilities.ItemHandler.BLOCK,
-//				ModBlockEntityTypes.BASKET.get(),
-//				(be, context) -> new BasketInvWrapper(be)
-//		);
-//	}
-
 	@Override
-	protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void load(CompoundTag compound) {
+		super.load(compound);
 		this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
 		if (!this.tryLoadLootTable(compound)) {
-			ContainerHelper.loadAllItems(compound, this.items, registries);
+			ContainerHelper.loadAllItems(compound, this.items);
 		}
 		this.transferCooldown = compound.getInt("TransferCooldown");
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
+	public void saveAdditional(CompoundTag compound) {
+		super.saveAdditional(compound);
 		if (!this.trySaveLootTable(compound)) {
-			ContainerHelper.saveAllItems(compound, this.items, registries);
+			ContainerHelper.saveAllItems(compound, this.items);
 		}
 
 		compound.putInt("TransferCooldown", this.transferCooldown);

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.datamap.MushroomColony;
-import vectorwing.farmersdelight.common.network.payload.RichSoilBoostParticlesPacket;
+import vectorwing.farmersdelight.common.networking.packets.RichSoilBoostParticlesPacket;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModDataMaps;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
