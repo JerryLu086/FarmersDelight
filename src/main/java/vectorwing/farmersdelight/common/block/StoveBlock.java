@@ -1,31 +1,24 @@
 package vectorwing.farmersdelight.common.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.block.entity.StoveBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 
-public class StoveBlock extends AbstractStoveBlock
-{
-	public static final MapCodec<StoveBlock> CODEC = simpleCodec(StoveBlock::new);
+import org.jetbrains.annotations.Nullable;
+import java.util.Random;
 
-	@Override
-	public MapCodec<StoveBlock> codec() {
-        return CODEC;
-    }
+public class StoveBlock extends AbstractStoveBlock {
 
 	public StoveBlock(BlockBehaviour.Properties properties) {
 		super(properties);
@@ -42,7 +35,7 @@ public class StoveBlock extends AbstractStoveBlock
 	}
 
 	@Override
-	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+	public void animateTick(BlockState state, Level level, BlockPos pos, Random random) {
 		if (!state.getValue(LIT)) return;
 		double x = (double) pos.getX() + 0.5D;
 		double y = pos.getY();

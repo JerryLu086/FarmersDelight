@@ -14,11 +14,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.lib.ItemAbility;
-import vectorwing.farmersdelight.lib.inventory.ItemHandler;
-import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.lib.ItemAbility;
+import io.github.fabricators_of_create.porting_lib.transfer.item.ItemStackHandler;
 
 import java.util.Optional;
 
@@ -42,19 +41,19 @@ public class ItemUtils
 	}
 
 	public static void dropItems(Level level, BlockPos pos, ItemStackHandler inventory) {
-        for (int slot = 0; slot < inventory.getSlotCount(); slot++)
+        for (int slot = 0; slot < inventory.getSlots(); slot++)
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(),
                     inventory.extractItem(slot, inventory.getSlotLimit(slot), false));
 	}
 
 	public static void clearItems(ItemStackHandler inventory) {
-		for (int i = 0; i < inventory.getSlotCount(); i++) {
+		for (int i = 0; i < inventory.getSlots(); i++) {
 			inventory.setStackInSlot(i, ItemStack.EMPTY);
 		}
 	}
 
-	public static boolean doesInventoryHaveItems(ItemHandler inventory) {
-        for (int i = 0; i < inventory.getSlotCount(); ++i) {
+	public static boolean doesInventoryHaveItems(ItemStackHandler inventory) {
+        for (int i = 0; i < inventory.getSlots(); ++i) {
             if (!inventory.getStackInSlot(i).isEmpty())
                 return true;
         }

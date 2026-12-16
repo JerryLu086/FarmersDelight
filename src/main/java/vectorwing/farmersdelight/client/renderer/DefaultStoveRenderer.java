@@ -20,34 +20,34 @@ public class DefaultStoveRenderer<T extends AbstractStoveBlockEntity> implements
 	public DefaultStoveRenderer(BlockEntityRendererProvider.Context context) {}
 
 	@Override
-	public void render(T stove, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
+	public void render(T stove, float partialTicks, PoseStack pose, MultiBufferSource buffer, int packedLight, int packedOverlay) {
 		Direction direction = stove.getBlockState().getValue(StoveBlock.FACING).getOpposite();
 
 		var items = stove.getItems();
 		int posLong = (int) stove.getBlockPos().asLong();
 
-		for (int i = 0; i < items.getSlotCount(); ++i) {
-			ItemStack stoveStack = items.getStackInSlot(i);
+		for (int i = 0; i < items.size(); ++i) {
+			ItemStack stoveStack = items.get(i);
 			if (stoveStack.isEmpty()) continue;
 
-			poseStack.pushPose();
+			pose.pushPose();
 
 			// Center item above the stove
-			poseStack.translate(0.5D, 1.02D, 0.5D);
+			pose.translate(0.5D, 1.02D, 0.5D);
 
 			// Rotate item to face the stove's front side
 			float f = -direction.toYRot();
-			poseStack.mulPose(Vector3f.YP.rotationDegrees(f));
+			pose.mulPose(Vector3f.YP.rotationDegrees(f));
 
 			// Rotate item flat on the stove. Use X and Y from now on
-			poseStack.mulPose(Vector3f.XP.rotationDegrees(90.0F));
+			pose.mulPose(Vector3f.XP.rotationDegrees(90.0F));
 
 			// Neatly align items according to their index
 			Vec2 itemOffset = stove.getStoveItemOffset(i);
-			poseStack.translate(itemOffset.x, itemOffset.y, 0.0D);
+			pose.translate(itemOffset.x, itemOffset.y, 0.0D);
 
 			// Resize the items
-			poseStack.scale(SIZE, SIZE, SIZE);
+			pose.scale(SIZE, SIZE, SIZE);
 
 			Minecraft.getInstance()
 					 .getItemRenderer()
@@ -58,11 +58,11 @@ public class DefaultStoveRenderer<T extends AbstractStoveBlockEntity> implements
 							 stove.getLevel(),
 							 stove.getBlockPos().above()),
 						 packedOverlay,
-						 poseStack,
+						 pose,
 						 buffer,
 						 posLong + i);
 
-			poseStack.popPose();
+			pose.popPose();
 		}
 	}
 }

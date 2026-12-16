@@ -1,16 +1,19 @@
 package vectorwing.farmersdelight.common.block;
 
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.FireChargeItem;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -29,11 +32,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModDamageTypes;
-import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.MathUtils;
-import vectorwing.farmersdelight.lib.ItemAbility;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -100,7 +102,8 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 	}
 
 	protected InteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (ItemAbility.SHOVEL_DIG.canPerformAction(heldStack)) {
+		// Why is there not even tool tags in vanilla? 1.18 moment?
+		if (heldStack.is(ConventionalItemTags.SHOVELS)) {
 			if (!level.isClientSide()) {
 				level.levelEvent(null, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
 			}
@@ -126,7 +129,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		if (!(level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity))
 			return InteractionResult.PASS;
 
-		var maybeRecipe = stoveEntity.getCookingRecipe(heldStack);
+		var maybeRecipe = stoveEntity.findMatchingRecipe(heldStack);
 		if (maybeRecipe.isEmpty()) return InteractionResult.PASS;
 		if (level.isClientSide) return InteractionResult.CONSUME;
 		boolean placeFoodSuccess = stoveEntity.placeFood(player, player.getAbilities().instabuild ? heldStack.copy() : heldStack, maybeRecipe.get());
@@ -187,7 +190,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 		if (state.is(newState.getBlock())) return;
 		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
-			ItemUtils.dropItems(level, pos, stoveEntity.getItems());
+			Containers.dropContents(level, pos, stoveEntity.getItems());
 		}
 		super.onRemove(state, level, pos, newState, isMoving);
 	}

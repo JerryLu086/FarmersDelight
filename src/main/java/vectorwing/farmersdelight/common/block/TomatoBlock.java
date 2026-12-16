@@ -1,16 +1,14 @@
 package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import java.util.Random;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,7 +21,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -33,11 +30,13 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
-import org.jetbrains.annotations.Nullable;;
+import org.jetbrains.annotations.Nullable;
+import java.util.Random;
 
 @SuppressWarnings("deprecation")
 public class TomatoBlock extends CropBlock {
 	public static final IntegerProperty VINE_AGE = BlockStateProperties.AGE_3;
+	// Hmm hard decision, considering I'm on 1.18, removing this is like now or never.
 	public static final BooleanProperty ROPELOGGED = BooleanProperty.create("ropelogged");
 	private static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D);
 
@@ -50,17 +49,14 @@ public class TomatoBlock extends CropBlock {
 		super(properties);
 	}
 
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-		int age = state.getValue(getAgeProperty());
-		boolean isMature = age == getMaxAge();
-		return !isMature && stack.is(Items.BONE_MEAL) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : super.useItemOn(stack, state, level, pos, player, hand, hitResult);
-	}
-
 	@Override
-	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		int age = state.getValue(getAgeProperty());
 		boolean isMature = age == getMaxAge();
-		if (isMature) {
+
+		if (!isMature && player.getItemInHand(hand).is(Items.BONE_MEAL)) {
+			return InteractionResult.PASS;
+		} else if (isMature) {
 			int quantity = 1 + level.random.nextInt(2);
 			popResource(level, pos, new ItemStack(ModItems.TOMATO.get(), quantity));
 
@@ -72,7 +68,7 @@ public class TomatoBlock extends CropBlock {
 			level.setBlock(pos, state.setValue(getAgeProperty(), 0), 2);
 			return InteractionResult.SUCCESS;
 		} else {
-			return super.useWithoutItem(state, level, pos, player, hit);
+			return super.use(state, level, pos, player, hand, hit);
 		}
 	}
 
@@ -99,10 +95,11 @@ public class TomatoBlock extends CropBlock {
 			level.setBlockAndUpdate(pos, ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState().setValue(VINE_AGE, this.getAge(state)));
 			return;
 		}
+
 		if (level.getRawBrightness(pos, 0) >= 9) {
 			int age = this.getAge(state);
 			if (age < this.getMaxAge()) {
-				float speed = getGrowthSpeed(state.getBlock(), level, pos);
+				float speed = 5.0f;
 				if (random.nextInt((int) (25.0F / speed) + 1) == 0) {
 					level.setBlock(pos, state.setValue(getAgeProperty(), age + 1), 2);
 				}
@@ -141,31 +138,40 @@ public class TomatoBlock extends CropBlock {
 		builder.add(VINE_AGE, ROPELOGGED);
 	}
 
-
-	public boolean canClimbBlock(BlockState stateAbove) {
-		return Configuration.ENABLE_TOMATO_VINE_CLIMBING_TAGGED_ROPES.get() ? stateAbove.is(ModTags.Blocks.ROPES) : stateAbove.is(ModBlocks.ROPE.get());
+	protected int getMaxHeight() {
+		return 3;
 	}
 
-	@Nullable
-	public BlockState getClimbingState(BlockState stateAbove) {
-		if (this.canClimbBlock(stateAbove)){
-			return ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState();
+	protected int distanceToBottom(BlockGetter level, BlockPos pos) {
+		int distance = 0;
+		MutableBlockPos mutable = pos.below().mutable();
+		while (level.getBlockState(mutable).getBlock() instanceof TomatoBlock) {
+			distance++;
+			mutable.move(Direction.DOWN, 1);
 		}
+		return distance;
+	}
+
+	protected boolean canClimbBlock(BlockState state) {
+		return Configuration.ENABLE_TOMATO_VINE_CLIMBING_TAGGED_ROPES.get()
+				   ? state.is(ModTags.Blocks.ROPES) : state.is(ModBlocks.ROPE.get());
+	}
+
+	@javax.annotation.Nullable
+	protected BlockState getClimbingState(BlockState stateAbove) {
+		if (canClimbBlock(stateAbove))
+			return ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState();
 		return null;
 	}
 
-	public void climbRopeAbove(ServerLevel level, BlockPos pos) {
-		BlockPos posAbove = pos.above();
-		BlockState stateAbove = level.getBlockState(posAbove);
-		BlockState climbingState = getClimbingState(stateAbove);
-		if (climbingState != null) {
-			int vineHeight;
-			for (vineHeight = 1; level.getBlockState(pos.below(vineHeight)).is(this); ++vineHeight) {
-			}
-			if (vineHeight < 3) {
-				level.setBlockAndUpdate(posAbove, climbingState);
-			}
-		}
+	protected void climbRopeAbove(Level level, BlockPos pos) {
+		BlockPos above = pos.above();
+		if (distanceToBottom(level, above) >= getMaxHeight())
+			return;
+
+		BlockState climbingState = getClimbingState(level.getBlockState(above));
+		if (climbingState != null)
+			level.setBlockAndUpdate(above, climbingState);
 	}
 
 	@Override
@@ -174,51 +180,67 @@ public class TomatoBlock extends CropBlock {
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-		if (!this.isMaxAge(state)) {
-			return true;
-		}
-
-		BlockPos.MutableBlockPos mutablePos = pos.mutable();
-		for (int height = 0; height < 2; height++) {
-			mutablePos.move(Direction.UP);
-			BlockState nextState = level.getBlockState(mutablePos);
-			if (canClimbBlock(nextState)) {
-				return true;
-			}
-			if (nextState.getBlock() instanceof HangingTomatoBlock) {
-				if (!isMaxAge(nextState)) {
+	public boolean isValidBonemealTarget(BlockGetter level, BlockPos pos, BlockState state, boolean isClient) {
+		int distance = distanceToBottom(level, pos);
+		if (distance >= getMaxHeight())
+			return false;
+		BlockPos bottom = pos.below(distance);
+		MutableBlockPos mutable = bottom.mutable();
+		for (int offset = 0; offset < getMaxHeight(); offset++) {
+			BlockState currentState = level.getBlockState(mutable);
+			if (currentState.getBlock() instanceof TomatoBlock) {
+				if (!isMaxAge(currentState))
 					return true;
-				}
 			} else {
-				return false;
+				return canClimbBlock(currentState);
 			}
+			mutable.move(Direction.UP);
 		}
 		return false;
 	}
 
 	@Override
 	public void performBonemeal(ServerLevel level, Random random, BlockPos pos, BlockState state) {
-		// TODO: Remove this conversion, as well as the ropelogged state, in future versions.
-		if (state.is(ModBlocks.TOMATO_CROP.get()) && state.getValue(ROPELOGGED)) {
-			level.setBlockAndUpdate(pos, ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState().setValue(VINE_AGE, this.getAge(state)));
-			return;
+		BlockPos topPos = pos;
+		if (!checkAndGrow(level, pos, state)) {
+			int offset = 1;
+			int toGrowBelow = distanceToBottom(level, pos);
+			int toGrowAbove = getMaxHeight() - toGrowBelow - 1;
+
+			while (toGrowBelow > 0 || toGrowAbove > 0) {
+
+				if (toGrowAbove > 0) {
+					BlockPos above = pos.above(offset);
+					BlockState stateAbove = level.getBlockState(above);
+					if (stateAbove.getBlock() instanceof TomatoBlock) {
+						topPos = above;
+						if (checkAndGrow(level, above, stateAbove)) break;
+					}
+					toGrowAbove--;
+				}
+
+				if (toGrowBelow > 0) {
+					BlockPos below = pos.below(offset);
+					BlockState stateBelow = level.getBlockState(below);
+					if (stateBelow.getBlock() instanceof TomatoBlock) {
+						if (checkAndGrow(level, below, stateBelow)) break;
+					}
+					toGrowBelow--;
+				}
+
+				offset++;
+			}
 		}
 
-		int newAge = this.getAge(state) + this.getBonemealAgeIncrease(level);
-		if (newAge <= this.getMaxAge()) {
-			level.setBlockAndUpdate(pos, state.setValue(getAgeProperty(), newAge));
-			if (random.nextFloat() < 0.3F) {
-				climbRopeAbove(level, pos);
-			}
-		} else {
-			BlockState aboveState = level.getBlockState(pos.above());
-			if (canClimbBlock(level.getBlockState(pos.above()))) {
-				climbRopeAbove(level, pos);
-			} else if (aboveState.is(ModBlocks.TOMATO_CROP_ON_ROPE.get()) && isValidBonemealTarget(level, pos, aboveState)) {
-				performBonemeal(level, random, pos.above(), aboveState);
-			}
-		}
+		if (random.nextFloat() < 0.3F)
+			climbRopeAbove(level, topPos);
+	}
+
+	protected boolean checkAndGrow(Level level, BlockPos pos, BlockState state) {
+		if (this.isMaxAge(state))
+			return false;
+		int newAge = Math.min(this.getMaxAge(), this.getAge(state) + this.getBonemealAgeIncrease(level));
+		return level.setBlockAndUpdate(pos, state.setValue(getAgeProperty(), newAge));
 	}
 
 	@Override

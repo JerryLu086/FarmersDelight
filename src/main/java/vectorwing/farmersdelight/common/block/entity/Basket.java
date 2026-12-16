@@ -13,8 +13,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.stream.Collectors;
 
-public interface Basket extends Container
-{
+public interface Basket extends Container {
 	VoxelShape[] COLLECTION_AREA_SHAPES = {
 			Block.box(0.0D, -16.0D, 0.0D, 16.0D, 16.0D, 16.0D),    // down
 			Block.box(0.0D, 0.0D, 0.0D, 16.0D, 32.0D, 16.0D),        // up
@@ -172,6 +171,6 @@ public interface Basket extends Container
 	 * @return if the two {@link ItemStack} can be merged (with remainders).
 	 */
 	static boolean canMergeItems(ItemStack stack1, ItemStack stack2) {
-		return stack1.getCount() <= stack1.getMaxStackSize() && ItemStack.isSameItemSameComponents(stack1, stack2);
+		return stack1.getCount() <= stack1.getMaxStackSize() && ItemStack.isSameItemSameTags(stack1, stack2);
 	}
 }
