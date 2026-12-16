@@ -1,8 +1,9 @@
 package vectorwing.farmersdelight;
 
+import jerrylu086.backporting_lib.config.Configurator;
 import net.fabricmc.api.ModInitializer;
 import vectorwing.farmersdelight.common.CommonSetup;
-import vectorwing.farmersdelight.common.Configuration;
+import vectorwing.farmersdelight.common.ConfigObject;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.block.RichSoilBlock;
 import vectorwing.farmersdelight.common.block.entity.CabinetBlockEntity;
@@ -29,7 +30,8 @@ public class FarmersDelight implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		Configuration.touch();
+		// Configuration.touch();
+		Configurator.registerData(MOD_ID + "-common", () -> ConfigObject.LOCAL_FILE, () -> ConfigObject.INSTANCE);
 
 		ModSounds.touch();
 		ModBlocks.touch();
