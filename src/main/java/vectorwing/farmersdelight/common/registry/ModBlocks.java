@@ -219,7 +219,6 @@ public class ModBlocks
 	public static final Supplier<Block> PUMPKIN_PIE = registerBlock("pumpkin_pie",
 			() -> new PieBlock(Block.Properties.copy(Blocks.CAKE), ModItems.PUMPKIN_PIE_SLICE::get) {
 				@Override
-				@SuppressWarnings("deprecation")
 				public @NotNull ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
 					return new ItemStack(Items.PUMPKIN_PIE);
 				}

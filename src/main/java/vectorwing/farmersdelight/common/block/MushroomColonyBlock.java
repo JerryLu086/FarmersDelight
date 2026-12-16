@@ -60,6 +60,7 @@ public class MushroomColonyBlock extends BushBlock implements BonemealableBlock 
 
 		if (age > 0) {
 			ItemStack mushroomStack = getCloneItemStack(level, pos, state);
+			// FIXME FIXME FIXME FIXME FIXME
 			if (heldStack.is(ConventionalItemTags.SHEARS)) {
 				level.setBlock(pos, state.setValue(COLONY_AGE, age - 1), 2);
 				level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);

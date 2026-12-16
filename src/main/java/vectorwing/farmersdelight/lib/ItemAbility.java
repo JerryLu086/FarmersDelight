@@ -1,31 +1,40 @@
 package vectorwing.farmersdelight.lib;
 
-// Keeping so I can take reference and replace by tags
-public enum ItemAbility {
-    // //just contains stuff fd has. Could have been hardcoded, Hoping that keeping like this will make it easier to merge
-    // SWORD_DIG, SHOVEL_DIG, PICKAXE_DIG,
-    // SHEARS_CARVE, SHEARS_DIG, SHEARS_HARVEST,
-    // AXE_DIG, AXE_STRIP,
-	// HOE_DIG,
-	// KNIFE_DIG, KNIFE_HARVEST; //just add needed ones, same names as neo so we can keep the recipe as is
-	//
-    // @Override
-    // public String getSerializedName() {
-    //     return this.name().toLowerCase(Locale.ROOT);
-    // }
-	//
-    // public static final Codec<ItemAbility> CODEC = StringRepresentable.fromEnum(ItemAbility::values);
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
+import vectorwing.farmersdelight.common.tag.CommonTags;
 
-    // public boolean canPerformAction(@NotNull ItemStack stack) {
-    //     //item ability -> tag
-    //     return switch (this) {
-	// 		case SHEARS_CARVE, SHEARS_HARVEST, SHEARS_DIG -> stack.is(ConventionalItemTags.SHEAR_TOOLS);
-    //         case SWORD_DIG -> stack.is(ItemTags.SWORDS);
-    //         case SHOVEL_DIG -> stack.is(ItemTags.SHOVELS);
-    //         case PICKAXE_DIG -> stack.is(ItemTags.PICKAXES);
-    //         case AXE_DIG, AXE_STRIP -> stack.is(ItemTags.AXES);
-	// 		case HOE_DIG -> stack.is(ItemTags.HOES);
-	// 		case KNIFE_DIG, KNIFE_HARVEST -> stack.is(CommonTags.Items.TOOLS_KNIFE);
-    //     };
-    // }
+import org.jetbrains.annotations.NotNull;
+import java.util.Locale;
+
+// Keeping so I can take reference and replace by tags
+// Well okay I think it's time to bring it back :/
+public enum ItemAbility implements StringRepresentable {
+    SWORD_DIG, SHOVEL_DIG, PICKAXE_DIG,
+    SHEARS_CARVE, SHEARS_DIG, SHEARS_HARVEST,
+    AXE_DIG, AXE_STRIP,
+	HOE_DIG,
+	KNIFE_DIG, KNIFE_HARVEST;
+
+    @Override
+    public String getSerializedName() {
+        return this.name().toLowerCase(Locale.ROOT);
+    }
+
+    public static final Codec<ItemAbility> CODEC = EnumUtils.fromEnum(ItemAbility::values);
+
+    public boolean canPerformAction(@NotNull ItemStack stack) {
+        //item ability -> tag
+        return switch (this) {
+			case SHEARS_CARVE, SHEARS_HARVEST, SHEARS_DIG -> stack.is(ConventionalItemTags.SHEARS);
+            case SWORD_DIG -> stack.is(ConventionalItemTags.SWORDS);
+            case SHOVEL_DIG -> stack.is(ConventionalItemTags.SHOVELS);
+            case PICKAXE_DIG -> stack.is(ConventionalItemTags.PICKAXES);
+            case AXE_DIG, AXE_STRIP -> stack.is(ConventionalItemTags.AXES);
+			case HOE_DIG -> stack.is(ConventionalItemTags.HOES);
+			case KNIFE_DIG, KNIFE_HARVEST -> stack.is(CommonTags.Items.TOOLS_KNIFE);
+        };
+    }
 }

@@ -5,7 +5,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.fabricmc.fabric.api.client.itemgroup.FabricItemGroupBuilder;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.item.*;
 import vectorwing.farmersdelight.common.utility.TextUtils;
@@ -17,29 +16,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import static vectorwing.farmersdelight.lib.Mods.*;
+import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
 @SuppressWarnings("unused")
 public class ModItems {
 	public static LinkedHashSet<Supplier<Item>> CREATIVE_TAB_ITEMS = Sets.newLinkedHashSet();
 
 	public static Supplier<Item> registerWithTab(final String name, final Supplier<Item> supplier) {
-		Supplier<Item> newItem = regItem(name, supplier);
+		Supplier<Item> newItem = registerItem(name, supplier);
 		CREATIVE_TAB_ITEMS.add(newItem);
 		return newItem;
 	}
 
 	public static Supplier<Item> registerHidden(final String name, final Supplier<Item> supplier) {
-		return regItem(name, supplier);
+		return registerItem(name, supplier);
 	}
 
 	// Helper methods
 	public static Item.Properties basicItem() {
 		return new Item.Properties();
-	}
-
-	public static Item.Properties knifeItem(Tier tier) {
-		return new Item.Properties().attributes(KnifeItem.createAttributes(tier, 0.5F, -2.0F));
 	}
 
 	public static Item.Properties foodItem(FoodProperties food) {
@@ -60,7 +55,7 @@ public class ModItems {
 	public static final Supplier<Item> COOKING_POT = registerWithTab("cooking_pot",
 		() -> new CookingPotItem(ModBlocks.COOKING_POT.get(), basicItem().stacksTo(1)));
 	public static final Supplier<Item> SKILLET = registerWithTab("skillet",
-		() -> new SkilletItem(ModBlocks.SKILLET.get(), basicItem().stacksTo(1).attributes(SkilletItem.createAttributes(SkilletItem.SKILLET_TIER, 5.0F, -3.1F))));
+		() -> new SkilletItem(ModBlocks.SKILLET.get(), basicItem().stacksTo(1)));
 	public static final Supplier<Item> CUTTING_BOARD = registerWithTab("cutting_board",
 		() -> new BlockItem(ModBlocks.CUTTING_BOARD.get(), basicItem()));
 	public static final Supplier<Item> WOODEN_BASKET = registerWithTab("wooden_basket",
@@ -129,10 +124,6 @@ public class ModItems {
 		() -> new BlockItem(ModBlocks.DARK_OAK_CABINET.get(), basicItem()));
 	public static final Supplier<Item> MANGROVE_CABINET = registerWithTab("mangrove_cabinet",
 		() -> new BlockItem(ModBlocks.MANGROVE_CABINET.get(), basicItem()));
-	public static final Supplier<Item> CHERRY_CABINET = registerWithTab("cherry_cabinet",
-		() -> new BlockItem(ModBlocks.CHERRY_CABINET.get(), basicItem()));
-	public static final Supplier<Item> BAMBOO_CABINET = registerWithTab("bamboo_cabinet",
-		() -> new BlockItem(ModBlocks.BAMBOO_CABINET.get(), basicItem()));
 	public static final Supplier<Item> CRIMSON_CABINET = registerWithTab("crimson_cabinet",
 		() -> new BlockItem(ModBlocks.CRIMSON_CABINET.get(), basicItem()));
 	public static final Supplier<Item> WARPED_CABINET = registerWithTab("warped_cabinet",
@@ -196,15 +187,15 @@ public class ModItems {
 
 	// Tools
 	public static final Supplier<Item> FLINT_KNIFE = registerWithTab("flint_knife",
-		() -> new KnifeItem(ModMaterials.FLINT, knifeItem(ModMaterials.FLINT)));
+		() -> new KnifeItem(ModMaterials.FLINT, 0.5F, -2.0F, basicItem()));
 	public static final Supplier<Item> IRON_KNIFE = registerWithTab("iron_knife",
-		() -> new KnifeItem(Tiers.IRON, knifeItem(Tiers.IRON)));
+		() -> new KnifeItem(Tiers.IRON, 0.5F, -2.0F, basicItem()));
 	public static final Supplier<Item> DIAMOND_KNIFE = registerWithTab("diamond_knife",
-		() -> new KnifeItem(Tiers.DIAMOND, knifeItem(Tiers.DIAMOND)));
+		() -> new KnifeItem(Tiers.DIAMOND, 0.5F, -2.0F, basicItem()));
 	public static final Supplier<Item> NETHERITE_KNIFE = registerWithTab("netherite_knife",
-		() -> new KnifeItem(Tiers.NETHERITE, knifeItem(Tiers.NETHERITE).fireResistant()));
+		() -> new KnifeItem(Tiers.NETHERITE, 0.5F, -2.0F, basicItem().fireResistant()));
 	public static final Supplier<Item> GOLDEN_KNIFE = registerWithTab("golden_knife",
-		() -> new KnifeItem(Tiers.GOLD, knifeItem(Tiers.GOLD)));
+		() -> new KnifeItem(Tiers.GOLD, 0.5F, -2.0F, basicItem()));
 
 	public static final Supplier<Item> STRAW = registerWithTab("straw", () -> new Item(basicItem()));
 	public static final Supplier<Item> CANVAS = registerWithTab("canvas", () -> new Item(basicItem()));
