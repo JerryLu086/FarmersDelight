@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -34,12 +35,14 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
-import vectorwing.farmersdelight.common.registry.ModDamageTypes;
 import vectorwing.farmersdelight.common.utility.MathUtils;
 
 import org.jetbrains.annotations.Nullable;
 
 public abstract class AbstractStoveBlock extends BaseEntityBlock {
+
+	public static final DamageSource STOVE_BURN = new DamageSource(".stove").setIsFire();
+
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
@@ -183,7 +186,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		if (!entity.getBoundingBox().intersects(GRILLING_AREA.bounds().move(pos.above()))) return;
 		if (entity.isSteppingCarefully()) return;
 		if (!(entity instanceof LivingEntity)) return;
-		entity.hurt(ModDamageTypes.getSimpleDamageSource(level, ModDamageTypes.STOVE_BURN), 1.0F);
+		entity.hurt(STOVE_BURN, 1.0F);
 	}
 
 	@Override
