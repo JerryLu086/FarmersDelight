@@ -2,20 +2,19 @@ package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import java.util.Random;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.datamap.MushroomColony;
-import vectorwing.farmersdelight.common.network.payload.RichSoilBoostParticlesPayload;
+import vectorwing.farmersdelight.common.network.payload.RichSoilBoostParticlesPacket;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModDataMaps;
 import vectorwing.farmersdelight.common.tag.ModTags;
+
+import java.util.Random;
 
 public class RichSoilBlock extends Block {
 	public RichSoilBlock(Properties properties) {
@@ -64,9 +63,8 @@ public class RichSoilBlock extends Block {
 		if (plantState.getBlock() instanceof BonemealableBlock growable) {
 			if (growable.isValidBonemealTarget(level, plantPos, plantState, false)) {
 				growable.performBonemeal(level, level.random, plantPos, plantState);
-				for (ServerPlayer player : level.getChunkSource().chunkMap.getPlayers(level.getChunkAt(plantPos).getPos(), false)) {
-					// ServerPlayNetworking.send(player, new RichSoilBoostParticlesPayload(plantPos)); // FIXME
-				}
+				new RichSoilBoostParticlesPacket(plantPos).send(
+					level.getChunkSource().chunkMap.getPlayers(level.getChunkAt(plantPos).getPos(), false));
 				return true;
 			}
 		}
