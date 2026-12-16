@@ -5,8 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LevelReader;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
-public class GameplayUtils
-{
+public class GameplayUtils {
 	public static boolean isPlayerNearHeatSource(Player player, LevelReader level) {
 		if (player.isOnFire()) {
 			return true;

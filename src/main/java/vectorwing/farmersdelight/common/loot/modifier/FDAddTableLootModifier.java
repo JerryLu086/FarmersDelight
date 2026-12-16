@@ -29,9 +29,4 @@ public class FDAddTableLootModifier extends LootModifier {
 		}
 		return generatedLoot;
 	}
-
-//	@Override
-	public MapCodec<?> codec() {
-		return null;
-	}
 }

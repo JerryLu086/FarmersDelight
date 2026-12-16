@@ -53,26 +53,32 @@ public class FarmersDelight implements ModInitializer {
 		ModCreativeTabs.touch();
 
 		VillageStructures.init();
-		CommonModBusEvents.init();
+		// CommonModBusEvents.init();
 		VillagerEvents.init();
 
 		CommonSetup.init();
 
 		// new stuff
-		VanillaCrateEnabledCondition.init();
+		// VanillaCrateEnabledCondition.init();
 		CanItemPerformAbility.init();
-		LootModificationEvents.init();
+		// LootModificationEvents.init();
 		ModBiomeModifiers.init();
+
+		// FIXME FIXME FIXME FIXME FIXME
+
 		CabinetBlockEntity.init();
 		CookingPotBlockEntity.init();
 		CuttingBoardBlock.init();
 		CuttingBoardBlockEntity.init();
+
+		// FIXME FIXME FIXME FIXME FIXME
+
 		DogFoodItem.init();
 		HorseFeedItem.init();
 		KnifeItem.init();
 		ModNetworking.init();
 		RichSoilBlock.init();
-		ItemAbilityIngredient.touch();
+		// ItemAbilityIngredient.touch();
 
 		CompostableHelper.apply();
 		RefabricatedDataMapReloadListener.init();

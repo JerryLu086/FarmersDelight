@@ -1,11 +1,5 @@
 package vectorwing.farmersdelight.lib;
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonSerializationContext;
-
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
@@ -13,17 +7,17 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
-import javax.annotation.Nonnull;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonSerializationContext;
 import java.util.Set;
-import java.util.function.Supplier;
+import javax.annotation.Nonnull;
 
 public record CanItemPerformAbility(ItemAbility ability) implements LootItemCondition {
 
 	public static final LootItemConditionType TYPE = new LootItemConditionType(new CanItemPerformAbility.Serializer());
 
-    public static void init() {
-
-    }
+    public static void init() {}
 
 	public static LootItemCondition.Builder canItemPerformAbility(ItemAbility ability) {
 		return () -> new CanItemPerformAbility(ability);
@@ -47,12 +41,12 @@ public record CanItemPerformAbility(ItemAbility ability) implements LootItemCond
 
 	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<CanItemPerformAbility> {
 		public void serialize(JsonObject json, CanItemPerformAbility itemCondition, @Nonnull JsonSerializationContext context) {
-			json.addProperty("action", itemCondition.action.name());
+			json.addProperty("action", itemCondition.ability.getSerializedName());
 		}
 
 		@Nonnull
 		public CanItemPerformAbility deserialize(JsonObject json, @Nonnull JsonDeserializationContext context) {
-			return new CanItemPerformAbility(ItemAbility.get(json.get("action").getAsString()));
+			return new CanItemPerformAbility(ItemAbility.byName(json.get("ability").getAsString()));
 		}
 	}
 }

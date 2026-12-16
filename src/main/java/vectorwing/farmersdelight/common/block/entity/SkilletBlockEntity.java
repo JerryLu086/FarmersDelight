@@ -8,12 +8,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Clearable;
+import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +38,8 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 
     private ItemStack skilletStack;
     private int fireAspectLevel;
-	
+
+	// TODO: Find all places that call this.
 	private ResourceLocation lastRecipeID;
 
 	// TODO: Evaluate if it's sensible to port recipe cached check.
@@ -93,12 +96,12 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
     }
 
     private void cookAndOutputItems(ItemStack cookingStack, Level level) {
-        ++cookingTime;
+        cookingTime++;
         if (cookingTime >= cookingTimeTotal) {
 			SimpleContainer wrapper = new SimpleContainer(cookingStack);
 			Optional<CampfireCookingRecipe> recipe = getMatchingRecipe(wrapper);
             if (recipe.isPresent()) {
-                ItemStack resultStack = recipe.get().value().assemble(new SingleRecipeInput(cookingStack), level.registryAccess());
+                ItemStack resultStack = recipe.get().assemble(new SimpleContainer(cookingStack));
                 Direction direction = getBlockState().getValue(SkilletBlock.FACING).getClockWise();
                 ItemUtils.spawnItemEntity(level, resultStack.copy(),
                         worldPosition.getX() + 0.5, worldPosition.getY() + 0.3, worldPosition.getZ() + 0.5,
@@ -118,19 +121,20 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
         return isHeated(Objects.requireNonNull(level), worldPosition);
     }
 
-	private Optional<CampfireCookingRecipe> getMatchingRecipe(Container recipeWrapper) {
+	// TODO: Util method to get cooking recipe that is static.
+	private Optional<CampfireCookingRecipe> getMatchingRecipe(Container wrapper) {
 		if (level == null) return Optional.empty();
 
 		if (lastRecipeID != null) {
-			Recipe<Container> recipe = ((RecipeManagerAccessor) level.getRecipeManager())
-										   .getRecipeMap(RecipeType.CAMPFIRE_COOKING)
-										   .get(lastRecipeID);
-			if (recipe instanceof CampfireCookingRecipe && recipe.matches(recipeWrapper, level)) {
+			Recipe<Container> recipe = level.getRecipeManager()
+											.byType(RecipeType.CAMPFIRE_COOKING)
+											.get(lastRecipeID);
+			if (recipe instanceof CampfireCookingRecipe && recipe.matches(wrapper, level)) {
 				return Optional.of((CampfireCookingRecipe) recipe);
 			}
 		}
 
-		Optional<CampfireCookingRecipe> recipe = level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, recipeWrapper, level);
+		Optional<CampfireCookingRecipe> recipe = level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, wrapper, level);
 		if (recipe.isPresent()) {
 			lastRecipeID = recipe.get().getId();
 			return recipe;
@@ -138,10 +142,6 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 
 		return Optional.empty();
 	}
-
-    // private Optional<RecipeHolder<CampfireCookingRecipe>> getMatchingRecipe(ItemStack stack) {
-    //     return this.quickCheck.getRecipeFor(new SingleRecipeInput(stack), Preconditions.checkNotNull(this.level));
-    // }
 
 	@Override
 	public void load(CompoundTag compound) {
@@ -159,9 +159,8 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
         compound.put("Inventory", inventory.serializeNBT(registries));
         compound.putInt("CookTime", cookingTime);
         compound.putInt("CookTimeTotal", cookingTimeTotal);
-        if (!skilletStack.isEmpty()) {
-            compound.put("Skillet", skilletStack.save(registries));
-        }
+        if (!skilletStack.isEmpty())
+            compound.put("Skillet", skilletStack.save(new CompoundTag()));
     }
 
     public ItemStack getSkilletAsItem() {
@@ -170,12 +169,12 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 
 	public void setSkilletItem(ItemStack stack) {
 		skilletStack = stack.copy();
-		fireAspectLevel = ItemUtils.getValidatedEnchantmentLevel(Enchantments.FIRE_ASPECT, level.registryAccess(), stack);
+		fireAspectLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
 		inventoryChanged();
 	}
 
     public ItemStack addItemToCook(ItemStack addedStack, Player player) {
-        Optional<RecipeHolder<CampfireCookingRecipe>> recipe = getMatchingRecipe(addedStack);
+        Optional<CampfireCookingRecipe> recipe = getMatchingRecipe(new SimpleContainer(addedStack));
         if (recipe.isPresent() && getStoredStack().isEmpty()) {
             if (getBlockState().getValue(SkilletBlock.WATERLOGGED)) {
                 player.displayClientMessage(TextUtils.block("skillet.underwater"), true);
@@ -184,7 +183,7 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
             boolean wasEmpty = getStoredStack().isEmpty();
             ItemStack remainderStack = inventory.insertItem(0, addedStack.copy(), false);
             if (!ItemStack.matches(remainderStack, addedStack)) {
-                cookingTimeTotal = SkilletBlock.getSkilletCookingTime(recipe.get().value().getCookingTime(), fireAspectLevel);
+                cookingTimeTotal = SkilletBlock.getSkilletCookingTime(recipe.get().getCookingTime(), fireAspectLevel);
                 cookingTime = 0;
                 if (wasEmpty && level != null && isHeated(level, worldPosition)) {
                     level.playSound(null, worldPosition.getX() + 0.5F, worldPosition.getY() + 0.5F, worldPosition.getZ() + 0.5F, ModSounds.BLOCK_SKILLET_ADD_FOOD.get(), SoundSource.BLOCKS, 0.8F, 1.0F);

@@ -8,6 +8,7 @@ import java.util.function.Function;
 // I don't get it :weirdchamp:
 // At least this is some braindead-level backport, not so bad.
 // Also, TODO: Move this to the lib?
+// Wait there's also the enum shi, ugh.
 public class CodecHelper {
 
 	public static <T> Codec<T> withAlternative(final Codec<T> primary, final Codec<? extends T> alternative) {

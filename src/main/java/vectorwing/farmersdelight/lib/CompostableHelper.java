@@ -8,6 +8,8 @@ import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 
+// TODO: Hmm I really wonder if I can change this you know.
+//  Well yeah I totally could, heheheha.
 //This is hacky and tbh not even needed but hey
 public class CompostableHelper {
 

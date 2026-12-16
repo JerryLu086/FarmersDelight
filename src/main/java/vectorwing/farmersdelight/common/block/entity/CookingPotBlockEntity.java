@@ -59,8 +59,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
-public class CookingPotBlockEntity extends SyncedBlockEntity implements ExtendedScreenHandlerFactory<BlockPos>, MenuProvider, HeatableBlockEntity, Nameable, RecipeCraftingHolder, Clearable
-{
+public class CookingPotBlockEntity extends SyncedBlockEntity implements ExtendedScreenHandlerFactory<BlockPos>,
+	MenuProvider, HeatableBlockEntity, Nameable, RecipeCraftingHolder, Clearable {
+
 	public static final int MEAL_DISPLAY_SLOT = 6;
 	public static final int CONTAINER_SLOT = 7;
 	public static final int OUTPUT_SLOT = 8;
@@ -95,24 +96,6 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
         ItemStorage.SIDED.registerForBlockEntity(CookingPotBlockEntity::getStorage, ModBlockEntityTypes.COOKING_POT.get());
     }
 
-    /*
-  
-	@SubscribeEvent
-	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-		event.registerBlockEntity(
-			Capabilities.ItemHandler.BLOCK,
-			ModBlockEntityTypes.COOKING_POT.get(),
-			(be, context) -> {
-				if (context == Direction.UP) {
-					return be.inputHandler;
-				}
-				return be.outputHandler;
-			}
-		);
-	}
-
-    */
-
 	public static ItemStack getMealFromItem(ItemStack cookingPotStack) {
 		if (!cookingPotStack.is(ModItems.COOKING_POT.get())) {
 			return ItemStack.EMPTY;
@@ -139,16 +122,16 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
-		inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
-		cookTime = compound.getInt("CookTime");
-		cookTimeTotal = compound.getInt("CookTimeTotal");
-		mealContainerStack = ItemStack.parseOptional(registries, compound.getCompound("Container"));
-		if (compound.contains("CustomName", 8)) {
-			customName = Component.Serializer.fromJson(compound.getString("CustomName"), registries);
+	public void load(CompoundTag tag) {
+		super.load(tag);
+		inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+		cookTime = tag.getInt("CookTime");
+		cookTimeTotal = tag.getInt("CookTimeTotal");
+		mealContainerStack = ItemStack.parseOptional(registries, tag.getCompound("Container"));
+		if (tag.contains("CustomName", 8)) {
+			customName = Component.Serializer.fromJson(tag.getString("CustomName"), registries);
 		}
-		CompoundTag compoundRecipes = compound.getCompound("RecipesUsed");
+		CompoundTag compoundRecipes = tag.getCompound("RecipesUsed");
 		for (String key : compoundRecipes.getAllKeys()) {
 			usedRecipeTracker.put(ResourceLocation.parse(key), compoundRecipes.getInt(key));
 		}
