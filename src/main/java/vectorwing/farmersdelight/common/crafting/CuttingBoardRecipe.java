@@ -34,7 +34,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 	private final Ingredient input;
 	private final Ingredient tool;
 	private final NonNullList<ChanceResult> results;
-	private final String soundEvent;
+	private final String soundId;
 
 	public CuttingBoardRecipe(ResourceLocation id, String group, Ingredient input, Ingredient tool, NonNullList<ChanceResult> results, String soundEvent) {
 		this.id = id;
@@ -42,7 +42,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 		this.input = input;
 		this.tool = tool;
 		this.results = results;
-		this.soundEvent = soundEvent;
+		this.soundId = soundEvent;
 	}
 
 	@Override
@@ -107,8 +107,8 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 		return results;
 	}
 
-	public String getSoundEvent() {
-		return this.soundEvent;
+	public String getSoundId() {
+		return this.soundId;
 	}
 
 	protected int getMaxInputCount() {
@@ -141,7 +141,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 		if (!this.group.equals(that.group)) 			  return false;
 		if (!this.input.equals(that.input)) 			  return false;
 		if (!this.tool.equals(that.tool)) 				  return false;
-		if (!this.soundEvent.equals(that.soundEvent)) 	  return false;
+		if (!this.soundId.equals(that.soundId)) 	  return false;
 		if (!this.getResults().equals(that.getResults())) return false;
 
 		return true;
@@ -153,7 +153,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 		result = 31 * result + input.hashCode();
 		result = 31 * result + tool.hashCode();
 		result = 31 * result + getResults().hashCode();
-		result = 31 * result + (soundEvent != null ? soundEvent.hashCode() : 0);
+		result = 31 * result + (soundId != null ? soundId.hashCode() : 0);
 		return result;
 	}
 
@@ -227,7 +227,7 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 			for (ChanceResult result : recipe.results) {
 				result.write(buffer);
 			}
-			buffer.writeUtf(recipe.soundEvent);
+			buffer.writeUtf(recipe.soundId);
 		}
 	}
 }

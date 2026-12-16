@@ -2,11 +2,11 @@ package vectorwing.farmersdelight.common.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,10 +15,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.Clearable;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -29,8 +31,6 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
-import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipeInput;
-import vectorwing.farmersdelight.common.registry.ModAdvancements;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
@@ -46,10 +46,9 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 
-public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Clearable
-{
+public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Clearable {
 	private final ItemStackHandler inventory;
-	private final RecipeManager.CachedCheck<CuttingBoardRecipeInput, CuttingBoardRecipe> quickCheck;
+	// private final RecipeManager.CachedCheck<CuttingBoardRecipeInput, CuttingBoardRecipe> quickCheck;
 	private ResourceLocation lastRecipeID;
 	private boolean isItemCarvingBoard;
 
@@ -57,7 +56,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		super(ModBlockEntityTypes.CUTTING_BOARD.get(), pos, state);
 		inventory = createHandler();
 		isItemCarvingBoard = false;
-		quickCheck = RecipeManager.createCheck(ModRecipeTypes.CUTTING.get());
+		// quickCheck = RecipeManager.createCheck(ModRecipeTypes.CUTTING.get());
 	}
 
     public static void init() {
@@ -70,26 +69,28 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
     }
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void load(CompoundTag compound) {
+		super.load(compound);
 		isItemCarvingBoard = compound.getBoolean("IsItemCarved");
-		inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
+		inventory.deserializeNBT(compound.getCompound("Inventory"));
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
-		compound.put("Inventory", inventory.serializeNBT(registries));
+	public void saveAdditional(CompoundTag compound) {
+		super.saveAdditional(compound);
+		compound.put("Inventory", inventory.serializeNBT());
 		compound.putBoolean("IsItemCarved", isItemCarvingBoard);
 	}
 
 	public boolean processStoredItemUsingTool(ItemStack toolStack, @Nullable Player player) {
+		if (level == null) return false;
+
 		if (isItemCarvingBoard) return false;
 
-		Optional<RecipeHolder<CuttingBoardRecipe>> matchingRecipe = getMatchingRecipe(toolStack, player);
+		Optional<CuttingBoardRecipe> matchingRecipe = getMatchingRecipe(new RecipeWrapper(inventory), toolStack, player);
 
 		matchingRecipe.ifPresent(recipe -> {
-			List<ItemStack> results = recipe.value().rollResults(level.random, ItemUtils.getValidatedEnchantmentLevel(Enchantments.FORTUNE, level.registryAccess(), toolStack), new RecipeWrapper(inventory));
+			List<ItemStack> results = recipe.rollResults(level.random, EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, toolStack), new RecipeWrapper(inventory));
 			for (ItemStack resultStack : results) {
 				Direction direction = getBlockState().getValue(CuttingBoardBlock.FACING).getCounterClockWise();
 				ItemUtils.spawnItemEntity(level, resultStack.copy(),
@@ -97,23 +98,23 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 						direction.getStepX() * 0.2F, 0.0F, direction.getStepZ() * 0.2F);
 			}
 			if (!level.isClientSide) {
-				toolStack.hurtAndBreak(1, (ServerLevel) level, (ServerPlayer) player, (item) -> {
-				});
 				if (player != null) {
+					toolStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 					player.awardStat(Stats.ITEM_USED.get(toolStack.getItem()));
 				}
 			}
 			if (level instanceof ServerLevel serverLevel) {
 				spawnCuttingParticles(serverLevel, getBlockPos(), getStoredItem());
 			}
-			playProcessingSound(recipe.value().getSoundEvent().orElse(null), toolStack, getStoredItem());
+			playProcessingSound(recipe.getSoundId(), toolStack, getStoredItem());
 			inventory.extractItem(0, 1, false);
 			if (player instanceof ServerPlayer) {
-				ModAdvancements.USE_CUTTING_BOARD.get().trigger((ServerPlayer) player);
+				// FIXME
+				// ModAdvancements.USE_CUTTING_BOARD.get().trigger((ServerPlayer) player);
 				if (!getStoredItem().isEmpty()) {
 					player.displayClientMessage(TextUtils.block("cutting_board.remaining_items", getStoredItem().getCount()), true);
 				} else {
-					player.displayClientMessage(Component.empty(), true);
+					player.displayClientMessage(TextComponent.EMPTY, true);
 				}
 			}
 		});
@@ -121,26 +122,41 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		return matchingRecipe.isPresent();
 	}
 
-	private Optional<RecipeHolder<CuttingBoardRecipe>> getMatchingRecipe(ItemStack toolStack, @Nullable Player player) {
-		Optional<RecipeHolder<CuttingBoardRecipe>> recipe = quickCheck.getRecipeFor(new CuttingBoardRecipeInput(getStoredItem(), toolStack), level);
-		if (recipe.isPresent()) {
-			if (recipe.get().value().getTool().test(toolStack)) {
-				return recipe;
-			} else if (player != null) {
-				player.displayClientMessage(TextUtils.block("cutting_board.invalid_item"), true);
+	private Optional<CuttingBoardRecipe> getMatchingRecipe(RecipeWrapper recipeWrapper, ItemStack toolStack, @Nullable Player player) {
+		if (level == null) return Optional.empty();
+
+		if (lastRecipeID != null) {
+			Recipe<Container> recipe = level.getRecipeManager()
+											.byType(ModRecipeTypes.CUTTING.get())
+											.get(lastRecipeID);
+			if (recipe instanceof CuttingBoardRecipe && recipe.matches(recipeWrapper, level) && ((CuttingBoardRecipe) recipe).getTool().test(toolStack)) {
+				return Optional.of((CuttingBoardRecipe) recipe);
 			}
-		} else if (player != null) {
-			player.displayClientMessage(TextUtils.block("cutting_board.invalid_tool"), true);
 		}
 
-		return Optional.empty();
+		List<CuttingBoardRecipe> recipeList = level.getRecipeManager().getRecipesFor(ModRecipeTypes.CUTTING.get(), recipeWrapper, level);
+		if (recipeList.isEmpty()) {
+			if (player != null)
+				player.displayClientMessage(TextUtils.getTranslation("block.cutting_board.invalid_item"), true);
+			return Optional.empty();
+		}
+		Optional<CuttingBoardRecipe> recipe = recipeList.stream().filter(cuttingRecipe -> cuttingRecipe.getTool().test(toolStack)).findFirst();
+		if (!recipe.isPresent()) {
+			if (player != null)
+				player.displayClientMessage(TextUtils.getTranslation("block.cutting_board.invalid_tool"), true);
+			return Optional.empty();
+		}
+		lastRecipeID = recipe.get().getId();
+		return recipe;
 	}
 
 	public void spawnCuttingParticles(ServerLevel level, BlockPos pos, ItemStack stack) {
 		level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack), pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, 5, 0.1, 0.1, 0.1, 0.05D);
 	}
 
-	public void playProcessingSound(@Nullable SoundEvent sound, ItemStack tool, ItemStack boardItem) {
+	public void playProcessingSound(String id, ItemStack tool, ItemStack boardItem) {
+		SoundEvent sound = Registry.SOUND_EVENT.get(new ResourceLocation(id));
+
 		if (sound != null) {
 			playSound(sound, 1.0F, 1.0F);
 		} else if (tool.is(ConventionalItemTags.SHEARS)) {

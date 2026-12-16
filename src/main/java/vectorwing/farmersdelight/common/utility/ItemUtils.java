@@ -1,31 +1,21 @@
 package vectorwing.farmersdelight.common.utility;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.tags.ModItemTags;
 import vectorwing.farmersdelight.lib.ItemAbility;
-import io.github.fabricators_of_create.porting_lib.transfer.item.ItemStackHandler;
-
-import java.util.Optional;
+import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
 /**
  * Util for handling ItemStacks and inventories containing them.
  */
-public class ItemUtils
-{
+public class ItemUtils {
 	/**
 	 * Shorthand method for checking if the given stack either has a required ToolAction, or is otherwise part of a given tag.
 	 * @param toolAction The ToolAction to check for
@@ -41,19 +31,19 @@ public class ItemUtils
 	}
 
 	public static void dropItems(Level level, BlockPos pos, ItemStackHandler inventory) {
-        for (int slot = 0; slot < inventory.getSlots(); slot++)
+        for (int slot = 0; slot < inventory.getSlots().size(); slot++)
             Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(),
                     inventory.extractItem(slot, inventory.getSlotLimit(slot), false));
 	}
 
 	public static void clearItems(ItemStackHandler inventory) {
-		for (int i = 0; i < inventory.getSlots(); i++) {
+		for (int i = 0; i < inventory.getSlots().size(); i++) {
 			inventory.setStackInSlot(i, ItemStack.EMPTY);
 		}
 	}
 
 	public static boolean doesInventoryHaveItems(ItemStackHandler inventory) {
-        for (int i = 0; i < inventory.getSlots(); ++i) {
+        for (int i = 0; i < inventory.getSlots().size(); ++i) {
             if (!inventory.getStackInSlot(i).isEmpty())
                 return true;
         }
@@ -64,22 +54,5 @@ public class ItemUtils
 		ItemEntity entity = new ItemEntity(level, x, y, z, stack);
 		entity.setDeltaMovement(xMotion, yMotion, zMotion);
 		level.addFreshEntity(entity);
-	}
-
-	/**
-	 * Checks if the enchantment is registered, and if so, gets that enchantment's level on the passed stack. Defaults to 0 in all edge cases.
-	 * @param enchantment The ResourceKey for the enchantment
-	 * @param registries The provider for registry lookup
-	 * @param stack The stack to be queried
-	 * @return The enchantment's level, if the stack is enchanted with it. Returns 0 if not, or if the enchantment is disabled.
-	 */
-	public static int getValidatedEnchantmentLevel(ResourceKey<Enchantment> enchantment, HolderLookup.Provider registries, ItemStack stack) {
-		Optional<Holder.Reference<Enchantment>> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).get( enchantment);
-		return fortune.map(e->ItemUtils.getEnchantmentLevel(stack, e)).orElse(0);
-	}
-
-	public static int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
-		ItemEnchantments itemenchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-		return itemenchantments.getLevel(enchantment);
 	}
 }

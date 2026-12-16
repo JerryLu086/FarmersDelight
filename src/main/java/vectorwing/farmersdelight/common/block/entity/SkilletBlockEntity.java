@@ -26,6 +26,7 @@ import vectorwing.farmersdelight.common.registry.ModParticleTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
+import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -39,10 +40,10 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
     private ItemStack skilletStack;
     private int fireAspectLevel;
 
-	// TODO: Find all places that call this.
 	private ResourceLocation lastRecipeID;
 
 	// TODO: Evaluate if it's sensible to port recipe cached check.
+	//  I don't think it is though.
     // private final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck;
 
     public SkilletBlockEntity(BlockPos pos, BlockState state) {
@@ -146,17 +147,17 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 	@Override
 	public void load(CompoundTag compound) {
 		super.load(compound);
-		inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
+		inventory.deserializeNBT(compound.getCompound("Inventory"));
 		cookingTime = compound.getInt("CookTime");
 		cookingTimeTotal = compound.getInt("CookTimeTotal");
-		skilletStack = ItemStack.parseOptional(registries, compound.getCompound("Skillet"));
-		fireAspectLevel = ItemUtils.getValidatedEnchantmentLevel(Enchantments.FIRE_ASPECT, registries, skilletStack);
+		skilletStack = ItemStack.of(compound.getCompound("Skillet"));
+		fireAspectLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, skilletStack);
 	}
 
     @Override
     public void saveAdditional(CompoundTag compound) {
         super.saveAdditional(compound);
-        compound.put("Inventory", inventory.serializeNBT(registries));
+        compound.put("Inventory", inventory.serializeNBT());
         compound.putInt("CookTime", cookingTime);
         compound.putInt("CookTimeTotal", cookingTimeTotal);
         if (!skilletStack.isEmpty())
