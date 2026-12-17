@@ -10,6 +10,11 @@ accessible method net/minecraft/world/item/crafting/RecipeManager byType (Lnet/m
 
 accessible class net/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentVisitor
 
+accessible field net/minecraft/world/item/Item maxStackSize I
+mutable field net/minecraft/world/item/Item maxStackSize I
+accessible field net/minecraft/world/item/Item foodProperties Lnet/minecraft/world/food/FoodProperties;
+mutable field net/minecraft/world/item/Item foodProperties Lnet/minecraft/world/food/FoodProperties;
+
 accessible field net/minecraft/world/entity/Mob goalSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
 
 accessible field net/minecraft/world/entity/npc/Villager WANTED_ITEMS Ljava/util/Set;

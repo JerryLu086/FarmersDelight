@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
 public class ModBlockEntityTypes {
+
 	public static final Supplier<BlockEntityType<StoveBlockEntity>> STOVE = registerBlockEntity("stove",
 			() -> BlockEntityType.Builder.of(StoveBlockEntity::new, ModBlocks.STOVE.get()).build(null));
 	public static final Supplier<BlockEntityType<CookingPotBlockEntity>> COOKING_POT = registerBlockEntity("cooking_pot",
@@ -26,7 +27,6 @@ public class ModBlockEntityTypes {
 							ModBlocks.JUNGLE_CABINET.get(),
 							ModBlocks.ACACIA_CABINET.get(),
 							ModBlocks.DARK_OAK_CABINET.get(),
-							ModBlocks.MANGROVE_CABINET.get(),
 							ModBlocks.CRIMSON_CABINET.get(),
 							ModBlocks.WARPED_CABINET.get())
 					.build(null));

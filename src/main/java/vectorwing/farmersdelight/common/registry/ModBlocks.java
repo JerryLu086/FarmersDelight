@@ -23,6 +23,7 @@ import java.util.function.ToIntFunction;
 
 import static vectorwing.farmersdelight.lib.RegistryHelper.*;
 
+@SuppressWarnings({"Convert2MethodRef", "FunctionalExpressionCanBeFolded"})
 public class ModBlocks {
 
 	private static ToIntFunction<BlockState> litBlockEmission(int lightValue) {
@@ -111,8 +112,6 @@ public class ModBlocks {
 	public static final Supplier<Block> ACACIA_CABINET = registerBlock("acacia_cabinet",
 			() -> new CabinetBlock(Block.Properties.copy(Blocks.BARREL)));
 	public static final Supplier<Block> DARK_OAK_CABINET = registerBlock("dark_oak_cabinet",
-			() -> new CabinetBlock(Block.Properties.copy(Blocks.BARREL)));
-	public static final Supplier<Block> MANGROVE_CABINET = registerBlock("mangrove_cabinet",
 			() -> new CabinetBlock(Block.Properties.copy(Blocks.BARREL)));
 	public static final Supplier<Block> CRIMSON_CABINET = registerBlock("crimson_cabinet",
 			() -> new CabinetBlock(Block.Properties.copy(Blocks.BARREL)));

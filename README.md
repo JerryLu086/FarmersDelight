@@ -1,6 +1,6 @@
 # Farmer's Delight - Rotten Tomato Edition
 
-Broke man's 1.18.2 Fabric port of the mod because legacy Fabric edition is weird as hell. \*Have a stroke an almost dies\*
+Broke man's 1.18.2 Fabric port of the mod because legacy Fabric edition is weird as hell. \*Have a stroke and almost dies\*
 
 Original (Neo)Forge mod: https://github.com/vectorwing/FarmersDelight
 

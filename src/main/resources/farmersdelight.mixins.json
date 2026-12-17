@@ -10,6 +10,7 @@
   "package": "vectorwing.farmersdelight.common.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BowlFoodItemMixin",
     "CampfireBlockMixin",
     "DispenserBlockMixin",
     "FarmBlockMixin",
@@ -19,6 +20,7 @@
     "PlayerMixin",
     "SecondaryPoiSensorMixin",
     "TrunkPlacerMixin",
+    "debug.RegistryAccessMixin",
     "enums.EnchantmentCategoryMixin",
     "enums.RecipeBookTypeMixin",
     "refabricated.FenceGateBlockMixin",
@@ -26,6 +28,7 @@
     "refabricated.LivingEntityMixin",
     "refabricated.PlayerMixin",
     "refabricated.RecipeBookSettingsMixin",
+    "refabricated.ReloadableServerResourcesMixin",
     "refabricated.ServerRecipeBookMixin",
     "vegetations.BushBlockMixin",
     "vegetations.CactusBlockMixin",

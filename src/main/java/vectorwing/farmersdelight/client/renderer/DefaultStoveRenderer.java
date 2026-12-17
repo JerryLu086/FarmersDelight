@@ -27,8 +27,8 @@ public class DefaultStoveRenderer<T extends AbstractStoveBlockEntity> implements
 		int posLong = (int) stove.getBlockPos().asLong();
 
 		for (int i = 0; i < items.size(); ++i) {
-			ItemStack stoveStack = items.get(i);
-			if (stoveStack.isEmpty()) continue;
+			ItemStack ingredientStack = items.get(i);
+			if (ingredientStack.isEmpty()) continue;
 
 			pose.pushPose();
 
@@ -52,7 +52,7 @@ public class DefaultStoveRenderer<T extends AbstractStoveBlockEntity> implements
 			Minecraft.getInstance()
 					 .getItemRenderer()
 					 .renderStatic(
-						 stoveStack,
+						 ingredientStack,
 						 TransformType.FIXED,
 						 LevelRenderer.getLightColor(
 							 stove.getLevel(),

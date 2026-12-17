@@ -10,15 +10,16 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializationContext;
+
+import vectorwing.farmersdelight.common.registry.ModLootConditions;
+
 import java.util.Set;
 
 public record CanItemPerformAbility(ItemAbility ability) implements LootItemCondition {
 
-	public static final LootItemConditionType TYPE = new LootItemConditionType(new CanItemPerformAbility.Serializer());
-
     public static void init() {}
 
-	public static LootItemCondition.Builder canItemPerformAbility(ItemAbility ability) {
+	public static LootItemCondition.Builder builder(ItemAbility ability) {
 		return () -> new CanItemPerformAbility(ability);
 	}
 
@@ -35,7 +36,7 @@ public record CanItemPerformAbility(ItemAbility ability) implements LootItemCond
 
     @Override
     public LootItemConditionType getType() {
-        return TYPE;
+        return ModLootConditions.CAN_ITEM_PERFORM_ABILITY.get();
     }
 
 	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<CanItemPerformAbility> {

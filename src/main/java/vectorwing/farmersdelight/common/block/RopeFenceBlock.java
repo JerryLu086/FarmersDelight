@@ -39,13 +39,11 @@ public class RopeFenceBlock extends CrossCollisionBlock {
 
 	@Override
 	public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		ItemStack stack = player.getItemInHand(hand);
-		if (stack.isEmpty())
-			return !level.isClientSide() ? LeadItem.bindPlayerMobs(player, level, pos) : InteractionResult.PASS;
 		if (level.isClientSide) {
-			return stack.is(Items.LEAD) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+			ItemStack itemStack = player.getItemInHand(hand);
+			return itemStack.is(Items.LEAD) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		} else {
-			return super.use(state, level, pos, player, hand, hit);
+			return LeadItem.bindPlayerMobs(player, level, pos);
 		}
 	}
 

@@ -61,6 +61,10 @@ public class RegistryHelper {
 		return register(name, supplier, Registry.LOOT_FUNCTION_TYPE);
 	}
 
+	public static <B extends LootItemConditionType> Supplier<B> registerLootCondition(String name, Supplier<B> supplier) {
+		return register(name, supplier, Registry.LOOT_CONDITION_TYPE);
+	}
+
 	public static <B extends Feature<?>> Supplier<B> registerFeature(String name, Supplier<B> supplier) {
 		return register(name, supplier, Registry.FEATURE);
 	}
@@ -83,9 +87,5 @@ public class RegistryHelper {
 
 	public static <B extends Block> Supplier<B> registerBlock(String name, Supplier<B> supplier) {
 		return register(name, supplier, Registry.BLOCK);
-	}
-
-	public static <B extends LootItemConditionType> Supplier<B> registerLootCondition(String name, Supplier<B> supplier) {
-		return register(name, supplier, Registry.LOOT_CONDITION_TYPE);
 	}
 }
