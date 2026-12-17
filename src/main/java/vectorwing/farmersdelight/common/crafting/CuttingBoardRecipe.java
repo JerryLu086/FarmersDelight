@@ -20,13 +20,16 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+
+import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
 // TODO: Mimic CraftingContainer and make a CuttingContainer?
-public class CuttingBoardRecipe implements Recipe<Container> {
+public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 	public static final int MAX_RESULTS = 4;
 
 	private final ResourceLocation id;
@@ -46,12 +49,12 @@ public class CuttingBoardRecipe implements Recipe<Container> {
 	}
 
 	@Override
-	public boolean matches(Container container, Level level) {
+	public boolean matches(RecipeWrapper container, Level level) {
 		return this.input.test(container.getItem(0)) && this.tool.test(container.getItem(1));
 	}
 
 	@Override
-	public ItemStack assemble(Container container) {
+	public ItemStack assemble(RecipeWrapper container) {
 		return this.results.get(0).stack().copy();
 	}
 

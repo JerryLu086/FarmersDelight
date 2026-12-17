@@ -15,7 +15,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.Clearable;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -126,9 +125,9 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		if (level == null) return Optional.empty();
 
 		if (lastRecipeID != null) {
-			Recipe<Container> recipe = level.getRecipeManager()
-											.byType(ModRecipeTypes.CUTTING.get())
-											.get(lastRecipeID);
+			Recipe<RecipeWrapper> recipe = level.getRecipeManager()
+												.byType(ModRecipeTypes.CUTTING.get())
+												.get(lastRecipeID);
 			if (recipe instanceof CuttingBoardRecipe && recipe.matches(recipeWrapper, level) && ((CuttingBoardRecipe) recipe).getTool().test(toolStack)) {
 				return Optional.of((CuttingBoardRecipe) recipe);
 			}

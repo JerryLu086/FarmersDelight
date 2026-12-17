@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.item.ItemStack;
 
-// TODO: Check where this was used.
 /**
  * Refabricated: Wrapper for ItemStackHandler.
  */
@@ -30,7 +29,7 @@ public class RecipeWrapper implements Container {
         for (int value : handler.getInputSlotIndexes()) {
             ItemStack itemstack = handler.getStackInSlot(value);
             if (!itemstack.isEmpty()) {
-                ++ingredientAmount;
+                ingredientAmount++;
                 stackedContents.accountStack(itemstack, 1);
             }
         }
