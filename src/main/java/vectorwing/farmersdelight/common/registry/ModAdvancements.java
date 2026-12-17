@@ -1,8 +1,14 @@
 package vectorwing.farmersdelight.common.registry;
 
+import net.minecraft.advancements.CriteriaTriggers;
+import vectorwing.farmersdelight.common.advancement.CuttingBoardTrigger;
+
+// Huh
 public class ModAdvancements {
-	// public static final Supplier<CuttingBoardTrigger> USE_CUTTING_BOARD = regTrigger("use_cutting_board", CuttingBoardTrigger::new);
-	//
+
+	public static CuttingBoardTrigger CUTTING_BOARD = new CuttingBoardTrigger();
+
 	public static void touch() {
+		CriteriaTriggers.register(CUTTING_BOARD);
 	}
 }

@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
+import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.StoveBlock;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
 
@@ -29,6 +30,7 @@ public class DefaultStoveRenderer<T extends AbstractStoveBlockEntity> implements
 		for (int i = 0; i < items.size(); ++i) {
 			ItemStack ingredientStack = items.get(i);
 			if (ingredientStack.isEmpty()) continue;
+			FarmersDelight.LOGGER.info("DOING {}", ingredientStack);
 
 			pose.pushPose();
 

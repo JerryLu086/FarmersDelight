@@ -3,9 +3,11 @@ package vectorwing.farmersdelight.client;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -24,8 +26,8 @@ import vectorwing.farmersdelight.client.gui.CookingPotTooltip;
 import vectorwing.farmersdelight.client.renderer.SkilletItemRenderer;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.FoodValues;
-import vectorwing.farmersdelight.common.networking.ModNetworking;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
+import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModMenuTypes;
 import vectorwing.farmersdelight.common.utility.TextUtils;
@@ -44,12 +46,11 @@ public class FarmersDelightClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.COOKING_POT.get(), CookingPotScreen::new);
 
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.SKILLET.get(), new SkilletItemRenderer());
-        // could have been done with item renderer but this way we can have easier control over item positioning using the model json
-		// FIXME
-        // ItemProperties.register(ModItems.SKILLET.get(), ResourceLocation.withDefaultNamespace("cooking"),
-        //         (stack, world, entity, s) -> stack.getOrDefault(ModDataComponents.SKILLET_INGREDIENT.get(), ItemStackWrapper.EMPTY).getStack().isEmpty() ? 0 : 1);
+		ItemProperties.register(ModItems.SKILLET.get(), new ResourceLocation("cooking"),
+			(stack, world, entity, s) -> ItemStack.of(stack.getOrCreateTag().getCompound(ModDataComponents.SKILLET_INGREDIENT)).isEmpty() ? 0 : 1);
 
         // Obscure Fabric event to the rescue!
+		// FIXME: Mixin time, or uh, possibly just a backport in the lib, I dunno.
         // ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {
         //     if (player != null && !player.isSpectator() && player.isUsingItem() && player.getUseItem().getItem() instanceof SkilletItem && clickCount != 0 && !player.getUseItem().has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get())) {
         //         ClientPlayNetworking.send(FlipSkilletPayload.INSTANCE);

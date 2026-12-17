@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.lib;
 
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.advancements.critereon.*;
 import net.minecraft.advancements.critereon.EntityEquipmentPredicate.Builder;
 import net.minecraft.core.Registry;
@@ -28,6 +29,7 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.tags.ModItemTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags.EntityTypes;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
 
@@ -77,14 +79,10 @@ public class LootModificationEvents {
     }
 
     private static void modifyTable(ResourceManager resourceManager, LootTables lootManager, ResourceLocation id, LootTable.Builder tableBuilder, LootTableSource source) {
-        TagUtils.setLootTableResourceManager(resourceManager);
-
 		chestLoot(resourceManager, lootManager, id, tableBuilder, source);
         scavengingLoot(resourceManager, lootManager, id, tableBuilder, source);
         slicingLoot(resourceManager, lootManager, id, tableBuilder, source);
         straw(resourceManager, lootManager, id, tableBuilder, source);
-
-		TagUtils.resetEarlyTagCollections();
     }
 
     private static void chestLoot(ResourceManager resourceManager, LootTables lootManager, ResourceLocation id, LootTable.Builder tableBuilder, LootTableSource source) {
@@ -188,11 +186,11 @@ public class LootModificationEvents {
 
         // scavenging_leather
         if (id.getPath().startsWith("entities/")) {
-            var entityType = Registry.ENTITY_TYPE.getOptional(id);
+            var entityType = Registry.ENTITY_TYPE.getOptional(new ResourceLocation(id.getNamespace(), id.getPath().substring("entities/".length())));
             // Make sure we only add to the necessary entity loot tables by loading the tag early.
             // Otherwise, you'd be modifying every entity with a condition that's never true, which seems like a no-no.
             // TODO: Figure out if we need to even load the tag early or if we should modify no matter what with a `this` entity property.
-            if (entityType.isPresent() && TagUtils.isDropsLeatherTag(entityType.get())) {
+			if (entityType.isPresent() && EarlyTagLoader.isTaggedWith(entityType.get(), EntityTypes.DROPS_LEATHER, Registry.ENTITY_TYPE, resourceManager)) {
                 tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(Items.LEATHER)
                         .when(LootItemEntityPropertyCondition.hasProperties(EntityTarget.KILLER, EntityPredicate.Builder.entity().equipment(
                                 EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(ModItemTags.KNIVES).build()).build())))));
@@ -214,11 +212,24 @@ public class LootModificationEvents {
         }
 
         // scavenging_shulker_shell
-        if (id.equals(ENTITIES_SHULKER)) {
-            tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(Items.SHULKER_SHELL)
-                    .when(LootItemEntityPropertyCondition.hasProperties(EntityTarget.KILLER, EntityPredicate.Builder.entity().equipment(
-                            EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(ModItemTags.KNIVES).build()).build())))));
-        }
+        // if (id.equals(ENTITIES_SHULKER)) {
+        //     tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(Items.SHULKER_SHELL)/*
+        //             .when(LootItemEntityPropertyCondition.hasProperties(EntityTarget.KILLER, EntityPredicate.Builder.entity().equipment(
+        //                     EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(ModItemTags.KNIVES).build()).build())))*/));
+        // }
+
+		if (id.equals(ENTITIES_SHULKER)) {
+			tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(Items.GLOW_ITEM_FRAME)
+																  .when(LootItemEntityPropertyCondition.hasProperties(EntityTarget.KILLER, EntityPredicate.Builder.entity().equipment(
+																	  EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(ConventionalItemTags.AXES).build()).build())))));
+		}
+
+		// scavenging_shulker_shell
+		// if (id.equals(ENTITIES_SHULKER)) {
+		// 	tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(Items.SHULKER_SHELL)/*
+        //             .when(LootItemEntityPropertyCondition.hasProperties(EntityTarget.KILLER, EntityPredicate.Builder.entity().equipment(
+        //                     EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(ModItemTags.KNIVES).build()).build())))*/));
+		// }
 
         // scavenging_string
         // TODO: Figure out if this needs a tag similar to the Drops Leather tag.
@@ -238,8 +249,8 @@ public class LootModificationEvents {
             pastrySlicing(tableBuilder, Blocks.CAKE, ModItems.CAKE_SLICE.get(), CakeBlock.BITES, 7);
         // slicing_candle_cake
         if (id.getPath().startsWith("blocks/")) {
-            var block = Registry.BLOCK.getOptional(id);
-            if (block.isPresent() && TagUtils.isCandleDropsCakeSliceTag(block.get())) {
+			var block = Registry.BLOCK.getOptional(new ResourceLocation(id.getNamespace(), id.getPath().substring("blocks/".length())));
+            if (block.isPresent() && EarlyTagLoader.isTaggedWith(block.get(), ModBlockTags.DROPS_CAKE_SLICE, Registry.BLOCK, resourceManager)) {
                 tableBuilder.withPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.CAKE_SLICE.get()).apply(SetItemCountFunction.setCount(ConstantValue.exactly(7.0F)))
                         .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ModItemTags.KNIVES)))));
             }

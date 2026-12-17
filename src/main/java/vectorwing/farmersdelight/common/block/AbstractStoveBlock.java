@@ -39,6 +39,8 @@ import vectorwing.farmersdelight.common.utility.MathUtils;
 
 import org.jetbrains.annotations.Nullable;
 
+import vectorwing.farmersdelight.lib.ItemAbility;
+
 public abstract class AbstractStoveBlock extends BaseEntityBlock {
 
 	public static final DamageSource STOVE_BURN = new DamageSource(".stove").setIsFire();
@@ -105,8 +107,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 	}
 
 	protected InteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		// Why is there not even tool tags in vanilla? 1.18 moment?
-		if (heldStack.is(ConventionalItemTags.SHOVELS)) {
+		if (ItemAbility.SHOVEL_DIG.canPerformAction(heldStack)) {
 			if (!level.isClientSide()) {
 				level.levelEvent(null, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
 			}

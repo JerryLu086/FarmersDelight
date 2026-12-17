@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "environment": "*",
   "entrypoints": {
+    "fabric-datagen": [
+      "vectorwing.farmersdelight.data.FarmersDelightDatagen"
+    ],
     "modmenu": [
       "vectorwing.farmersdelight.integration.modmenu.FarmersDelightModMenu"
     ],

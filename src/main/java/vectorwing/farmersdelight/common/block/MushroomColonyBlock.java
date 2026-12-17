@@ -31,6 +31,7 @@ import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.SoilUtils;
+import vectorwing.farmersdelight.lib.ItemAbility;
 
 import java.util.Random;
 
@@ -60,8 +61,7 @@ public class MushroomColonyBlock extends BushBlock implements BonemealableBlock 
 
 		if (age > 0) {
 			ItemStack mushroomStack = getCloneItemStack(level, pos, state);
-			// FIXME FIXME FIXME FIXME FIXME
-			if (heldStack.is(ConventionalItemTags.SHEARS)) {
+			if (ItemUtils.isValidTool(heldStack, ItemAbility.SHEARS_HARVEST, ConventionalItemTags.SHEARS)) {
 				level.setBlock(pos, state.setValue(COLONY_AGE, age - 1), 2);
 				level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);
 				popResource(level, pos, mushroomStack);
@@ -72,7 +72,7 @@ public class MushroomColonyBlock extends BushBlock implements BonemealableBlock 
 
 				return InteractionResult.sidedSuccess(level.isClientSide);
 			}
-			// FIXME FIXME FIXME FIXME FIXME
+			// FIXME REMOVEME FIXME REMOVEME FIXME REMOVEME FIXME REMOVEME FIXME REMOVEME
 			if (ItemUtils.isKnife(heldStack)) {
 				int colonyAge = state.getValue(COLONY_AGE);
 				mushroomStack.setCount(colonyAge);
