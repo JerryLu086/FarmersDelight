@@ -23,3 +23,17 @@ Heheheha
 ### Depending on Farmer's Delight - Rotten Tomato Edition
 
 Nah you don't, get out.
+
+### TODO:
+- Worldgen biome tags
+- Conventional tag port (lib)
+- Skillet flip
+- Cooking pot tooltip
+- Enchantment allow list backport (lib)
+- Path finding node method (lib)
+- Include Serialization Hooks 
+- Tomato projectile DFU message suppression
+- Fuel & compostables registry
+- Dump rich soil survive tag
+- Resource key hit mess cleanup
+- Datamap datagen

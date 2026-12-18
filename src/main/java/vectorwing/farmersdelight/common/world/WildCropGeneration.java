@@ -37,7 +37,7 @@ import java.util.List;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
 
-@SuppressWarnings("SameParameterValue")
+// FIXME: Hot mess
 public class WildCropGeneration {
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_SANDY_SHRUB =

@@ -19,8 +19,8 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import java.util.ArrayList;
 import java.util.List;
 
-public class VillageStructures
-{
+public class VillageStructures {
+
     public static void init() {
         // As the config cannot be loaded on init, we must do this.
         ServerLifecycleEvents.SERVER_STARTING.register(VillageStructures::addNewVillageBuilding);
