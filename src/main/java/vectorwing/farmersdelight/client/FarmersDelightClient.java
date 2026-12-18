@@ -1,16 +1,12 @@
 package vectorwing.farmersdelight.client;
 
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -19,15 +15,12 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import vectorwing.farmersdelight.client.event.ClientSetupEvents;
 import vectorwing.farmersdelight.client.gui.CookingPotScreen;
-import vectorwing.farmersdelight.client.gui.CookingPotTooltip;
 import vectorwing.farmersdelight.client.renderer.SkilletItemRenderer;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.FoodValues;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModMenuTypes;
 import vectorwing.farmersdelight.common.utility.TextUtils;
@@ -39,14 +32,8 @@ public class FarmersDelightClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ItemTooltipCallback.EVENT.register(FarmersDelightClient::addTooltipToVanillaSoups);
-        TooltipComponentCallback.EVENT.register(FarmersDelightClient::registerCustomTooltipRenderers);
-        ClientSetupEvents.onRegisterRenderers();
-        ClientSetupEvents.registerParticles();
-
 		ClientSetupEvents.init();
-
         MenuScreens.register(ModMenuTypes.COOKING_POT.get(), CookingPotScreen::new);
-
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.SKILLET.get(), new SkilletItemRenderer());
 
         // Obscure Fabric event to the rescue!
@@ -109,12 +96,5 @@ public class FarmersDelightClient implements ClientModInitializer {
 				lines.add(effectText.withStyle(instance.getEffect().getCategory().getTooltipFormatting()));
 			}
 		}
-	}
-
-	public static ClientTooltipComponent registerCustomTooltipRenderers(TooltipComponent data) {
-		if (CookingPotTooltip.CookingPotTooltipComponent.class.isAssignableFrom(data.getClass())) {
-			return new CookingPotTooltip((CookingPotTooltip.CookingPotTooltipComponent) data);
-		}
-		return null;
 	}
 }

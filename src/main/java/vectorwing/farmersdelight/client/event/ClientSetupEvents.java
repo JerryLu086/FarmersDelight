@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback;
 import net.fabricmc.fabric.api.event.client.ClientSpriteRegistryCallback;
 import net.fabricmc.fabric.api.event.client.ClientSpriteRegistryCallback.Registry;
 import vectorwing.farmersdelight.client.gui.CookingPotTooltip;
@@ -30,10 +31,13 @@ import vectorwing.farmersdelight.common.registry.*;
 public class ClientSetupEvents {
 
 	public static void init() {
-		ItemProperties.register(ModItems.SKILLET.get(), new ResourceLocation("cooking"),
-			(stack, world, entity, s) -> ItemStack.of(stack.getOrCreateTag().getCompound(ModDataComponents.SKILLET_INGREDIENT)).isEmpty() ? 0 : 1);
+		registerRenderers();
+		registerParticles();
 		ClientSpriteRegistryCallback.event(InventoryMenu.BLOCK_ATLAS).register(ClientSetupEvents::registerInventorySprites);
 		ClientSpriteRegistryCallback.event(Sheets.SIGN_SHEET).register(ClientSetupEvents::registerCanvasSignSprites);
+		TooltipComponentCallback.EVENT.register(ClientSetupEvents::registerCustomTooltipRenderers);
+		ItemProperties.register(ModItems.SKILLET.get(), new ResourceLocation("cooking"),
+			(stack, world, entity, s) -> ItemStack.of(stack.getOrCreateTag().getCompound(ModDataComponents.SKILLET_INGREDIENT)).isEmpty() ? 0 : 1);
 	}
 
 	public static void registerInventorySprites(TextureAtlas atlasTexture, Registry registry) {
@@ -54,7 +58,7 @@ public class ClientSetupEvents {
         return null;
     }
 
-    public static void onRegisterRenderers() {
+    public static void registerRenderers() {
         EntityRendererRegistry.register(ModEntityTypes.ROTTEN_TOMATO.get(), ThrownItemRenderer::new);
 		BlockEntityRendererRegistry.register(ModBlockEntityTypes.STOVE.get(), DefaultStoveRenderer<StoveBlockEntity>::new);
 		BlockEntityRendererRegistry.register(ModBlockEntityTypes.CUTTING_BOARD.get(), CuttingBoardRenderer::new);

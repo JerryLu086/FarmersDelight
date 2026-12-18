@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.data.map;
+package vectorwing.farmersdelight.data.misc;
 
 import net.minecraft.core.Holder;
 import net.minecraft.data.DataProvider;
@@ -25,17 +25,17 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-public class DatamapGen implements DataProvider {
+public class DataMapGen implements DataProvider {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private final FabricDataGenerator generator;
 
-	public DatamapGen(FabricDataGenerator generator) {
+	public DataMapGen(FabricDataGenerator generator) {
 		this.generator = generator;
 	}
 
 	private static final List<Consumer<BiConsumer<String, JsonElement>>> SUBMITTERS = List.of(
-		DatamapGen::colonies,
-		DatamapGen::craftRemainderOverrides
+		DataMapGen::colonies,
+		DataMapGen::craftRemainderOverrides
 	);
 
 	private static void colonies(BiConsumer<String, JsonElement> consumer) {

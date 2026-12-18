@@ -27,9 +27,9 @@ Nah you don't, get out.
 ### TODO:
 - Conventional tag port (lib)
 - Skillet flip
-- Cooking pot tooltip
 - Enchantment allow list backport (lib)
 - Path finding node method (lib)
 - Include Serialization Hooks 
 - Tomato projectile DFU message suppression (well seems like you can't?)
 - Dump rich soil survive tag
+- Create recipe gen? or actually unnecessary?

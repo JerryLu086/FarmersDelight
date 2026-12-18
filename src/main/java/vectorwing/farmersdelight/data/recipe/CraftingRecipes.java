@@ -65,10 +65,10 @@ public class CraftingRecipes extends FabricRecipeProvider {
 		SpecialRecipeBuilder.special((SimpleRecipeSerializer<?>) ModRecipeSerializers.DOUGH.get()).save(output, FarmersDelight.MOD_ID + ":wheat_dough_from_water");
 	}
 
-	public static void canvasSignDyeing(Consumer<FinishedRecipe> output, ItemLike canvasSign, Item dye /*TagKey<Item> dyeTag*/) {
+	public static void canvasSignDyeing(Consumer<FinishedRecipe> output, ItemLike canvasSign, TagKey<Item> dyeTag) {
 		ShapelessRecipeBuilder.shapeless(canvasSign, 1)
 			.requires(ModItemTags.CANVAS_SIGNS)
-			.requires(dye)
+			.requires(dyeTag)
 			.unlockedBy("has_canvas_sign", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.CANVAS_SIGN.get()))
 			.group("fd_canvas_sign")
 			.save(output);
@@ -168,22 +168,22 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.unlockedBy("has_canvas", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.CANVAS.get()))
 			.save(output);
 
-		canvasSignDyeing(output, ModItems.WHITE_CANVAS_SIGN.get(), Items.WHITE_DYE);
-		canvasSignDyeing(output, ModItems.ORANGE_CANVAS_SIGN.get(), Items.ORANGE_DYE);
-		canvasSignDyeing(output, ModItems.MAGENTA_CANVAS_SIGN.get(), Items.MAGENTA_DYE);
-		canvasSignDyeing(output, ModItems.LIGHT_BLUE_CANVAS_SIGN.get(), Items.LIGHT_BLUE_DYE);
-		canvasSignDyeing(output, ModItems.YELLOW_CANVAS_SIGN.get(), Items.YELLOW_DYE);
-		canvasSignDyeing(output, ModItems.LIME_CANVAS_SIGN.get(), Items.LIME_DYE);
-		canvasSignDyeing(output, ModItems.PINK_CANVAS_SIGN.get(), Items.PINK_DYE);
-		canvasSignDyeing(output, ModItems.GRAY_CANVAS_SIGN.get(), Items.GRAY_DYE);
-		canvasSignDyeing(output, ModItems.LIGHT_GRAY_CANVAS_SIGN.get(), Items.LIGHT_GRAY_DYE);
-		canvasSignDyeing(output, ModItems.CYAN_CANVAS_SIGN.get(), Items.CYAN_DYE);
-		canvasSignDyeing(output, ModItems.PURPLE_CANVAS_SIGN.get(), Items.PURPLE_DYE);
-		canvasSignDyeing(output, ModItems.BLUE_CANVAS_SIGN.get(), Items.BLUE_DYE);
-		canvasSignDyeing(output, ModItems.BROWN_CANVAS_SIGN.get(), Items.BROWN_DYE);
-		canvasSignDyeing(output, ModItems.GREEN_CANVAS_SIGN.get(), Items.GREEN_DYE);
-		canvasSignDyeing(output, ModItems.RED_CANVAS_SIGN.get(), Items.RED_DYE);
-		canvasSignDyeing(output, ModItems.BLACK_CANVAS_SIGN.get(), Items.BLACK_DYE);
+		canvasSignDyeing(output, ModItems.WHITE_CANVAS_SIGN.get(), ConventionalItemTags.WHITE_DYES);
+		canvasSignDyeing(output, ModItems.ORANGE_CANVAS_SIGN.get(), ConventionalItemTags.ORANGE_DYES);
+		canvasSignDyeing(output, ModItems.MAGENTA_CANVAS_SIGN.get(), ConventionalItemTags.MAGENTA_DYES);
+		canvasSignDyeing(output, ModItems.LIGHT_BLUE_CANVAS_SIGN.get(), ConventionalItemTags.LIGHT_BLUE_DYES);
+		canvasSignDyeing(output, ModItems.YELLOW_CANVAS_SIGN.get(), ConventionalItemTags.YELLOW_DYES);
+		canvasSignDyeing(output, ModItems.LIME_CANVAS_SIGN.get(), ConventionalItemTags.LIME_DYES);
+		canvasSignDyeing(output, ModItems.PINK_CANVAS_SIGN.get(), ConventionalItemTags.PINK_DYES);
+		canvasSignDyeing(output, ModItems.GRAY_CANVAS_SIGN.get(), ConventionalItemTags.GRAY_DYES);
+		canvasSignDyeing(output, ModItems.LIGHT_GRAY_CANVAS_SIGN.get(), ConventionalItemTags.LIGHT_GRAY_DYES);
+		canvasSignDyeing(output, ModItems.CYAN_CANVAS_SIGN.get(), ConventionalItemTags.CYAN_DYES);
+		canvasSignDyeing(output, ModItems.PURPLE_CANVAS_SIGN.get(), ConventionalItemTags.PURPLE_DYES);
+		canvasSignDyeing(output, ModItems.BLUE_CANVAS_SIGN.get(), ConventionalItemTags.BLUE_DYES);
+		canvasSignDyeing(output, ModItems.BROWN_CANVAS_SIGN.get(), ConventionalItemTags.BROWN_DYES);
+		canvasSignDyeing(output, ModItems.GREEN_CANVAS_SIGN.get(), ConventionalItemTags.GREEN_DYES);
+		canvasSignDyeing(output, ModItems.RED_CANVAS_SIGN.get(), ConventionalItemTags.RED_DYES);
+		canvasSignDyeing(output, ModItems.BLACK_CANVAS_SIGN.get(), ConventionalItemTags.BLACK_DYES);
 	}
 
 	private void recipesBlocks(Consumer<FinishedRecipe> output) {
