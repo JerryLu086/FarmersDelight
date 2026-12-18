@@ -41,7 +41,7 @@ public class LootModificationEvents {
 
     private static final ResourceLocation BLOCKS_CAKE = MC.path("blocks/cake");
     private static final ResourceLocation BLOCKS_PUMPKIN = MC.path("blocks/pumpkin");
-    private static final ResourceLocation BLOCKS_SHORT_GRASS = MC.path("blocks/short_grass");
+    private static final ResourceLocation BLOCKS_SHORT_GRASS = MC.path("blocks/grass");
     private static final ResourceLocation BLOCKS_TALL_GRASS = MC.path("blocks/tall_grass");
     private static final ResourceLocation ENTITIES_CAVE_SPIDER = MC.path("entities/cave_spider");
     private static final ResourceLocation ENTITIES_CHICKEN = MC.path("entities/chicken");

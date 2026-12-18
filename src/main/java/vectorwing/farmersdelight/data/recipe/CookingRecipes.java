@@ -1,5 +1,7 @@
 package vectorwing.farmersdelight.data.recipe;
 
+import io.github.tropheusj.serialization_hooks.ingredient.CombinedIngredient;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -121,7 +123,10 @@ public class CookingRecipes extends FabricRecipeProvider {
 
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BONE_BROTH.get(), 1, NORMAL_COOKING, SMALL_EXP)
 				.addIngredient(Items.BONE)
-				.addIngredient(whatEverThisIngredientIs2_0)
+				.addIngredient(
+					new CombinedIngredient(
+						Ingredient.of(Items.GLOW_BERRIES, Items.HANGING_ROOTS, Items.GLOW_LICHEN)/*,
+						Ingredient.of(ConventionalItemTags.MU)*/))
 				.unlockedByItems("has_bone", Items.BONE)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);

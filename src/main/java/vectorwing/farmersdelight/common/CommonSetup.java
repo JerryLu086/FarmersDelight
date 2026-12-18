@@ -9,6 +9,8 @@ import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import vectorwing.farmersdelight.common.registry.ModItems;
+import vectorwing.farmersdelight.lib.ItemAbilityIngredient;
+import io.github.tropheusj.serialization_hooks.ingredient.IngredientDeserializer;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
@@ -25,6 +27,8 @@ public class CommonSetup {
         registerItemSetAdditions();
 		registerFuels();
 		registerCompostables();
+		// *cries*
+		Registry.register(IngredientDeserializer.REGISTRY, ItemAbilityIngredient.Deserializer.ID, ItemAbilityIngredient.Deserializer.INSTANCE);
 	}
 
 	public static void registerResourceConditions() {
