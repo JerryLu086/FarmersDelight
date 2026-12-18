@@ -34,7 +34,7 @@ import java.util.Random;
 import java.util.stream.Collectors;
 
 // TODO: Mimic CraftingContainer and make a CuttingContainer?
-public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
+public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	public static final int MAX_RESULTS = 4;
 
 	private final ResourceLocation id;
@@ -54,12 +54,12 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 	}
 
 	@Override
-	public boolean matches(RecipeWrapper container, Level level) {
-		return this.input.test(container.getItem(0)) && this.tool.test(container.getItem(1));
+	public boolean matches(CuttingBoardRecipeInput container, Level level) {
+		return this.input.test(container.item()) && this.tool.test(container.tool());
 	}
 
 	@Override
-	public ItemStack assemble(RecipeWrapper container) {
+	public ItemStack assemble(CuttingBoardRecipeInput container) {
 		return this.results.get(0).stack().copy();
 	}
 

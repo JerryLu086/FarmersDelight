@@ -2,7 +2,10 @@ package vectorwing.farmersdelight.data;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.minecraft.data.loot.BlockLoot;
 import vectorwing.farmersdelight.data.advancement.AdvancementGen;
+import vectorwing.farmersdelight.data.loot.BlockLootGen;
+import vectorwing.farmersdelight.data.loot.ChestLootGen;
 import vectorwing.farmersdelight.data.recipe.CookingRecipes;
 import vectorwing.farmersdelight.data.recipe.CraftingRecipes;
 import vectorwing.farmersdelight.data.recipe.CuttingRecipes;
@@ -23,6 +26,9 @@ public class FarmersDelightDatagen implements DataGeneratorEntrypoint {
 		gen.addProvider(SmeltingRecipes::new);
 		gen.addProvider(CuttingRecipes::new);
 		gen.addProvider(CookingRecipes::new);
+
+		gen.addProvider(ChestLootGen::new);
+		gen.addProvider(BlockLootGen::new);
 
 		gen.addProvider(AdvancementGen::new);
     }

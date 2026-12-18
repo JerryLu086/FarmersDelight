@@ -36,7 +36,7 @@ public class CuttingCategory implements DisplayCategory<CuttingDisplay> {
 
     @Override
     public Component getTitle() {
-        return new TranslatableComponent("farmersdelight.jei.cutting");
+        return new TranslatableComponent("jei.farmersdelight.cutting");
     }
 
     @Override
@@ -80,7 +80,7 @@ public class CuttingCategory implements DisplayCategory<CuttingDisplay> {
             if (!ingredient.isEmpty()) {
                 float chance = output.second();
                 if (chance < 1.0F) {
-                    ingredient = ingredient.map(stack -> stack.copy().tooltip(TextUtils.getTranslation("jei.chance", chance < 0.01 ? "<1" : (int) (chance * 100))
+                    ingredient = ingredient.map(stack -> stack.copy().tooltip(TextUtils.JEI("chance", chance < 0.01 ? "<1" : (int) (chance * 100))
                             .withStyle(ChatFormatting.GOLD)));
                 }
             }

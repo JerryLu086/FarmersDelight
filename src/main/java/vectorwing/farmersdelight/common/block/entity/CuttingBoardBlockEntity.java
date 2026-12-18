@@ -30,6 +30,8 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
+import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipeInput;
+import vectorwing.farmersdelight.common.registry.ModAdvancements;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
@@ -86,7 +88,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 
 		if (isItemCarvingBoard) return false;
 
-		Optional<CuttingBoardRecipe> matchingRecipe = getMatchingRecipe(new RecipeWrapper(inventory), toolStack, player);
+		Optional<CuttingBoardRecipe> matchingRecipe = getMatchingRecipe(new CuttingBoardRecipeInput(inventory.getStackInSlot(0), toolStack), toolStack, player);
 
 		matchingRecipe.ifPresent(recipe -> {
 			List<ItemStack> results = recipe.rollResults(level.random, EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, toolStack), new RecipeWrapper(inventory));
@@ -108,8 +110,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 			playProcessingSound(recipe.getSoundEvent().orElse(null), toolStack, getStoredItem());
 			inventory.extractItem(0, 1, false);
 			if (player instanceof ServerPlayer) {
-				// FIXME
-				// ModAdvancements.USE_CUTTING_BOARD.get().trigger((ServerPlayer) player);
+				ModAdvancements.CUTTING_BOARD.trigger((ServerPlayer) player);
 				if (!getStoredItem().isEmpty()) {
 					player.displayClientMessage(TextUtils.block("cutting_board.remaining_items", getStoredItem().getCount()), true);
 				} else {
@@ -121,13 +122,13 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		return matchingRecipe.isPresent();
 	}
 
-	private Optional<CuttingBoardRecipe> getMatchingRecipe(RecipeWrapper recipeWrapper, ItemStack toolStack, @Nullable Player player) {
+	private Optional<CuttingBoardRecipe> getMatchingRecipe(CuttingBoardRecipeInput recipeWrapper, ItemStack toolStack, @Nullable Player player) {
 		if (level == null) return Optional.empty();
 
 		if (lastRecipeID != null) {
-			Recipe<RecipeWrapper> recipe = level.getRecipeManager()
-												.byType(ModRecipeTypes.CUTTING.get())
-												.get(lastRecipeID);
+			Recipe<CuttingBoardRecipeInput> recipe = level.getRecipeManager()
+														  .byType(ModRecipeTypes.CUTTING.get())
+														  .get(lastRecipeID);
 			if (recipe instanceof CuttingBoardRecipe && recipe.matches(recipeWrapper, level) && ((CuttingBoardRecipe) recipe).getTool().test(toolStack)) {
 				return Optional.of((CuttingBoardRecipe) recipe);
 			}
@@ -136,13 +137,13 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		List<CuttingBoardRecipe> recipeList = level.getRecipeManager().getRecipesFor(ModRecipeTypes.CUTTING.get(), recipeWrapper, level);
 		if (recipeList.isEmpty()) {
 			if (player != null)
-				player.displayClientMessage(TextUtils.getTranslation("block.cutting_board.invalid_item"), true);
+				player.displayClientMessage(TextUtils.block("cutting_board.invalid_item"), true);
 			return Optional.empty();
 		}
 		Optional<CuttingBoardRecipe> recipe = recipeList.stream().filter(cuttingRecipe -> cuttingRecipe.getTool().test(toolStack)).findFirst();
 		if (!recipe.isPresent()) {
 			if (player != null)
-				player.displayClientMessage(TextUtils.getTranslation("block.cutting_board.invalid_tool"), true);
+				player.displayClientMessage(TextUtils.block("cutting_board.invalid_tool"), true);
 			return Optional.empty();
 		}
 		lastRecipeID = recipe.get().getId();

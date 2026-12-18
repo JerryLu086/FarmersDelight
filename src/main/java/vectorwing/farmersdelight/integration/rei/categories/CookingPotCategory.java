@@ -37,7 +37,7 @@ public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
 
     @Override
     public Component getTitle() {
-        return new TranslatableComponent("farmersdelight.jei.cooking");
+        return new TranslatableComponent("jei.farmersdelight.cooking");
     }
 
     @Override
@@ -88,7 +88,7 @@ public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
 
         widgets.add(Widgets.createSlot(new Point(startPoint.x + 95, startPoint.y + 39)).entries(resultStack.get(0)));
 
-		// FIXME: This does not look right enough to me.
+		// Nevermind this works
         // Arrow
         int startTime = Minecraft.getInstance().player.tickCount;
         widgets.add(Widgets.createDrawableWidget((graphics, matrices, mouseX, mouseY, delta) -> {

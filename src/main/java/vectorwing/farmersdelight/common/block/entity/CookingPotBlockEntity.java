@@ -532,6 +532,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity
 
 			@Override
 			protected void onContentsChanged(int slot) {
+				if (slot >= 0 && slot < MEAL_DISPLAY_SLOT) checkNewRecipe = true;
 				inventoryChanged();
 			}
 

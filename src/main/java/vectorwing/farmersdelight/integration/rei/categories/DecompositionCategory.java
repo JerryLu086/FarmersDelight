@@ -37,7 +37,7 @@ public class DecompositionCategory implements DisplayCategory<DecompositionDispl
 
     @Override
     public Component getTitle() {
-        return new TranslatableComponent("farmersdelight.jei.decomposition");
+        return new TranslatableComponent("jei.farmersdelight.decomposition");
     }
 
     @Override

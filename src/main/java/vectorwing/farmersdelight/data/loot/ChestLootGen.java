@@ -13,6 +13,7 @@ import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunctio
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import vectorwing.farmersdelight.common.registry.ModChestLootTables;
@@ -22,8 +23,8 @@ import java.util.function.BiConsumer;
 
 public class ChestLootGen extends SimpleFabricLootTableProvider {
 
-	public ChestLootGen(FabricDataGenerator dataGenerator, LootContextParamSet lootContextType) {
-		super(dataGenerator, lootContextType);
+	public ChestLootGen(FabricDataGenerator dataGenerator) {
+		super(dataGenerator, LootContextParamSets.CHEST);
 	}
 
 	@Override
