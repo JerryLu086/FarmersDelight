@@ -1,7 +1,6 @@
 package vectorwing.farmersdelight.common.world.filter;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -16,17 +15,16 @@ import vectorwing.farmersdelight.common.registry.ModPlacementModifiers;
 import java.util.Random;
 
 public class BiomeTagFilter extends PlacementFilter {
-	public static final Codec<BiomeTagFilter> CODEC = RecordCodecBuilder.create((builder) ->
-			builder.group(
-					TagKey.codec(Registry.BIOME_REGISTRY).fieldOf("biome_tag").forGetter((instance) -> instance.biomeTag)
-			).apply(builder, BiomeTagFilter::new));
+	public static final Codec<BiomeTagFilter> CODEC = RecordCodecBuilder.create(
+		instance -> instance.group(TagKey.codec(Registry.BIOME_REGISTRY).fieldOf("biome_tag").forGetter(filter -> filter.biomeTag))
+							.apply(instance, BiomeTagFilter::new));
 	private final TagKey<Biome> biomeTag;
 
 	private BiomeTagFilter(TagKey<Biome> biomeTag) {
 		this.biomeTag = biomeTag;
 	}
 
-	public static BiomeTagFilter biomeIsInTag(TagKey<Biome> biomeTag) {
+	public static BiomeTagFilter create(TagKey<Biome> biomeTag) {
 		return new BiomeTagFilter(biomeTag);
 	}
 

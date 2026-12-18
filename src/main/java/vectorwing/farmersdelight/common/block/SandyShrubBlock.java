@@ -1,7 +1,6 @@
 package vectorwing.farmersdelight.common.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
@@ -46,8 +45,7 @@ public class SandyShrubBlock extends BushBlock implements BonemealableBlock {
 
 	@Override
 	public void performBonemeal(ServerLevel level, Random random, BlockPos pos, BlockState state) {
-		level.registryAccess().registry(Registry.CONFIGURED_FEATURE_REGISTRY).flatMap(
-			value -> value.getHolder(WildCropGeneration.FEATURE_PATCH_SANDY_SHRUB)).ifPresent(
-				value -> value.value().place(level, level.getChunkSource().getGenerator(), random, pos.above()));
+		// Is this even safe?
+		WildCropGeneration.FEATURE_PATCH_SANDY_SHRUB.value().place(level, level.getChunkSource().getGenerator(), random, pos.above());
 	}
 }

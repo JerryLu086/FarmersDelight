@@ -9,6 +9,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
+import vectorwing.farmersdelight.common.world.WildCropGeneration;
 import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
 import org.jetbrains.annotations.NotNull;
@@ -35,6 +36,8 @@ public class ModBiomeModifiers {
 	}
 
 	public static void init() {
+		WildCropGeneration.init();
+
 		BiomeModifications.addFeature(new FDBiomeSelector(FDRefabricatedTags.Biomes.HAS_BROWN_MUSHROOM_COLONY),
 			GenerationStep.Decoration.VEGETAL_DECORATION, BROWN_MUSHROOM_COLONIES);
 		BiomeModifications.addFeature(new FDBiomeSelector(FDRefabricatedTags.Biomes.HAS_RED_MUSHROOM_COLONY),
