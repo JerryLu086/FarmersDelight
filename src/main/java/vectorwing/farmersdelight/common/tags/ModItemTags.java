@@ -44,7 +44,6 @@ public class ModItemTags {
 	public static final TagKey<Item> CABINETS = create("cabinets");
 	public static final TagKey<Item> CABINETS_WOODEN = create("cabinets/wooden");
 	public static final TagKey<Item> CANVAS_SIGNS = create("canvas_signs");
-	public static final TagKey<Item> HANGING_CANVAS_SIGNS = create("hanging_canvas_signs");
 	public static final TagKey<Item> KNIVES = create("tools/knives");
 	public static final TagKey<Item> MUSHROOM_COLONIES = create("mushroom_colonies");
 	public static final TagKey<Item> WILD_CROPS = create("wild_crops");

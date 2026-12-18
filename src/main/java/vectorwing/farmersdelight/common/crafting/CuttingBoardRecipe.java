@@ -1,8 +1,12 @@
 package vectorwing.farmersdelight.common.crafting;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +29,7 @@ import vectorwing.farmersdelight.lib.inventory.RecipeWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Collectors;
 
@@ -37,15 +42,15 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 	private final Ingredient input;
 	private final Ingredient tool;
 	private final NonNullList<ChanceResult> results;
-	private final String soundId;
+	private final Optional<SoundEvent> soundEvent;
 
-	public CuttingBoardRecipe(ResourceLocation id, String group, Ingredient input, Ingredient tool, NonNullList<ChanceResult> results, String soundEvent) {
+	public CuttingBoardRecipe(ResourceLocation id, String group, Ingredient input, Ingredient tool, NonNullList<ChanceResult> results, Optional<SoundEvent> soundEvent) {
 		this.id = id;
 		this.group = group;
 		this.input = input;
 		this.tool = tool;
 		this.results = results;
-		this.soundId = soundEvent;
+		this.soundEvent = soundEvent;
 	}
 
 	@Override
@@ -110,8 +115,8 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 		return results;
 	}
 
-	public String getSoundId() {
-		return this.soundId;
+	public Optional<SoundEvent> getSoundEvent() {
+		return this.soundEvent;
 	}
 
 	protected int getMaxInputCount() {
@@ -144,7 +149,7 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 		if (!this.group.equals(that.group)) 			  return false;
 		if (!this.input.equals(that.input)) 			  return false;
 		if (!this.tool.equals(that.tool)) 				  return false;
-		if (!this.soundId.equals(that.soundId)) 	  return false;
+		if (!this.soundEvent.equals(that.soundEvent)) 	  return false;
 		if (!this.getResults().equals(that.getResults())) return false;
 
 		return true;
@@ -156,7 +161,7 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 		result = 31 * result + input.hashCode();
 		result = 31 * result + tool.hashCode();
 		result = 31 * result + getResults().hashCode();
-		result = 31 * result + (soundId != null ? soundId.hashCode() : 0);
+		result = 31 * result + (soundEvent.map(Object::hashCode).orElse(0));
 		return result;
 	}
 
@@ -164,10 +169,10 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 
 		@Override
 		public CuttingBoardRecipe fromJson(ResourceLocation recipeId, JsonObject json) {
-			final String groupIn = GsonHelper.getAsString(json, "group", "");
-			final NonNullList<Ingredient> inputItemsIn = readIngredients(GsonHelper.getAsJsonArray(json, "ingredients"));
-			final JsonObject toolObject = GsonHelper.getAsJsonObject(json, "tool");
-			final Ingredient toolIn = Ingredient.fromJson(toolObject);
+			String groupIn = GsonHelper.getAsString(json, "group", "");
+			NonNullList<Ingredient> inputItemsIn = readIngredients(GsonHelper.getAsJsonArray(json, "ingredients"));
+			JsonObject toolObject = GsonHelper.getAsJsonObject(json, "tool");
+			Ingredient toolIn = Ingredient.fromJson(toolObject);
 			if (inputItemsIn.isEmpty()) {
 				throw new JsonParseException("No ingredients for cutting recipe");
 			} else if (toolIn.isEmpty()) {
@@ -179,8 +184,13 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 				if (results.size() > 4) {
 					throw new JsonParseException("Too many results for cutting recipe! The maximum quantity of unique results is " + MAX_RESULTS);
 				} else {
-					final String soundID = GsonHelper.getAsString(json, "sound", "");
-					return new CuttingBoardRecipe(recipeId, groupIn, inputItemsIn.get(0), toolIn, results, soundID);
+					String id = GsonHelper.getAsString(json, "sound", "");
+					Optional<SoundEvent> soundEvent = Optional.empty();
+					Optional<Holder<SoundEvent>> holder = Registry.SOUND_EVENT.getHolder(ResourceKey.create(Registry.SOUND_EVENT_REGISTRY, new ResourceLocation(id)));
+					if (holder.isPresent() && holder.get().isBound()) {
+						soundEvent = Optional.of(holder.get().value());
+					}
+					return new CuttingBoardRecipe(recipeId, groupIn, inputItemsIn.get(0), toolIn, results, soundEvent);
 				}
 			}
 		}
@@ -216,9 +226,15 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 			for (int j = 0; j < resultsIn.size(); ++j) {
 				resultsIn.set(j, ChanceResult.read(buffer));
 			}
-			String soundEventIn = buffer.readUtf();
+			Optional<SoundEvent> soundEvent = Optional.empty();
+			if (buffer.readBoolean()) {
+				Optional<Holder<SoundEvent>> holder = Registry.SOUND_EVENT.getHolder(ResourceKey.create(Registry.SOUND_EVENT_REGISTRY, buffer.readResourceLocation()));
+				if (holder.isPresent() && holder.get().isBound()) {
+					soundEvent = Optional.of(holder.get().value());
+				}
+			}
 
-			return new CuttingBoardRecipe(recipeId, groupIn, inputItemIn, toolIn, resultsIn, soundEventIn);
+			return new CuttingBoardRecipe(recipeId, groupIn, inputItemIn, toolIn, resultsIn, soundEvent);
 		}
 
 		@Override
@@ -230,7 +246,15 @@ public class CuttingBoardRecipe implements Recipe<RecipeWrapper> {
 			for (ChanceResult result : recipe.results) {
 				result.write(buffer);
 			}
-			buffer.writeUtf(recipe.soundId);
+			if (recipe.getSoundEvent().isPresent()) {
+				Optional<ResourceKey<SoundEvent>> resourceKey = Registry.SOUND_EVENT.getResourceKey(recipe.getSoundEvent().get());
+				resourceKey.ifPresentOrElse(rk -> {
+					buffer.writeBoolean(true);
+					buffer.writeResourceLocation(rk.location());
+				}, () -> buffer.writeBoolean(false));
+			} else {
+				buffer.writeBoolean(false);
+			}
 		}
 	}
 }

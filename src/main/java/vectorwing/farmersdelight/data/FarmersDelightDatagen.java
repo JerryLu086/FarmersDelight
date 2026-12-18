@@ -9,8 +9,8 @@ import vectorwing.farmersdelight.data.tags.ItemTagGen;
 public class FarmersDelightDatagen implements DataGeneratorEntrypoint {
     @Override
     public void onInitializeDataGenerator(FabricDataGenerator gen) {
+		gen.addProvider(BlockTagGen::new);
 		gen.addProvider(ItemTagGen::new);
-        gen.addProvider(BlockTagGen::new);
 		gen.addProvider(EntityTypeTagGen::new);
     }
 }

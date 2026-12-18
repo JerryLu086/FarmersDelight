@@ -105,7 +105,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 			if (level instanceof ServerLevel serverLevel) {
 				spawnCuttingParticles(serverLevel, getBlockPos(), getStoredItem());
 			}
-			playProcessingSound(recipe.getSoundId(), toolStack, getStoredItem());
+			playProcessingSound(recipe.getSoundEvent().orElse(null), toolStack, getStoredItem());
 			inventory.extractItem(0, 1, false);
 			if (player instanceof ServerPlayer) {
 				// FIXME
@@ -153,9 +153,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack), pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, 5, 0.1, 0.1, 0.1, 0.05D);
 	}
 
-	public void playProcessingSound(String id, ItemStack tool, ItemStack boardItem) {
-		SoundEvent sound = Registry.SOUND_EVENT.get(new ResourceLocation(id));
-
+	public void playProcessingSound(@Nullable SoundEvent sound, ItemStack tool, ItemStack boardItem) {
 		if (sound != null) {
 			playSound(sound, 1.0F, 1.0F);
 		} else if (tool.is(ConventionalItemTags.SHEARS)) {

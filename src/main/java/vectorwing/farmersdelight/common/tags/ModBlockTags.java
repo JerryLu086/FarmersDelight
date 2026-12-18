@@ -55,10 +55,10 @@ public class ModBlockTags {
 	public static final TagKey<Block> ROPES = create("ropes");
 	public static final TagKey<Block> WILD_CROPS = create("wild_crops");
 
-
-	public static final TagKey<Block> CREATE_BRITTLE = create(CREATE, "brittle");
-	public static final TagKey<Block> CREATE_FAN_TRANSPARENT = create(CREATE, "fan_transparent");
-	public static final TagKey<Block> CREATE_PASSIVE_BOILER_HEATERS = create(CREATE, "passive_boiler_heaters");
+	// Create
+	public static final TagKey<Block> BRITTLE = create(CREATE, "brittle");
+	public static final TagKey<Block> FAN_TRANSPARENT = create(CREATE, "fan_transparent");
+	public static final TagKey<Block> PASSIVE_BOILER_HEATERS = create(CREATE, "passive_boiler_heaters");
 
 	public static TagKey<Block> create(String path) {
 		return TagKey.create(Registry.BLOCK_REGISTRY, FARMERS_DELIGHT.path(path));
