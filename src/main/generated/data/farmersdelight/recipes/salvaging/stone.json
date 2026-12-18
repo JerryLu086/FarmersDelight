@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    }
+  ],
+  "tool": {
+    "tag": "c:pickaxes"
+  },
+  "result": [
+    {
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}

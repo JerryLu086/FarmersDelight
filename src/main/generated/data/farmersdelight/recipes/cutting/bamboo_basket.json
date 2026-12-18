@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "farmersdelight:bamboo_basket"
+    }
+  ],
+  "tool": {
+    "tag": "c:axes"
+  },
+  "result": [
+    {
+      "item": "farmersdelight:canvas"
+    },
+    {
+      "item": "minecraft:bamboo"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cooked_vegetable_skewer_from_campfire_cooking"
+    ]
+  },
+  "criteria": {
+    "cooked_vegetable_skewer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:vegetable_skewer"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "farmersdelight:cooked_vegetable_skewer_from_campfire_cooking"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cooked_vegetable_skewer",
+      "has_the_recipe"
+    ]
+  ]
+}

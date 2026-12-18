@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "farmersdelight:glow_berries_from_bag"
+    ]
+  },
+  "criteria": {
+    "has_glow_berries_bag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:glow_berries_bag"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "farmersdelight:glow_berries_from_bag"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_glow_berries_bag",
+      "has_the_recipe"
+    ]
+  ]
+}

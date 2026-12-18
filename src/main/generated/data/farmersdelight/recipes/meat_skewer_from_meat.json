@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
+    [
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "minecraft:mutton"
+      },
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "item": "farmersdelight:bacon"
+      },
+      {
+        "item": "farmersdelight:minced_beef"
+      },
+      {
+        "item": "farmersdelight:chicken_cuts"
+      },
+      {
+        "item": "farmersdelight:mutton_chops"
+      }
+    ],
+    [
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "minecraft:mutton"
+      },
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "item": "farmersdelight:bacon"
+      },
+      {
+        "item": "farmersdelight:minced_beef"
+      },
+      {
+        "item": "farmersdelight:chicken_cuts"
+      },
+      {
+        "item": "farmersdelight:mutton_chops"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:meat_skewer"
+  }
+}

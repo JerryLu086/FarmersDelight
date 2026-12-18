@@ -15,8 +15,8 @@ import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class ItemTagGen extends ItemTagProvider {
 
-    public ItemTagGen(FabricDataGenerator dataGenerator) {
-        super(dataGenerator);
+    public ItemTagGen(FabricDataGenerator dataGenerator, BlockTagProvider p) {
+        super(dataGenerator, p);
     }
 
     @Override

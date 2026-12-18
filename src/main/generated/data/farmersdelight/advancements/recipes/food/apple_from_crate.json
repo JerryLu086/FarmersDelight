@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "farmersdelight:apple_from_crate"
+    ]
+  },
+  "criteria": {
+    "has_apple_crate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:apple_crate"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "farmersdelight:apple_from_crate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_apple_crate",
+      "has_the_recipe"
+    ]
+  ]
+}

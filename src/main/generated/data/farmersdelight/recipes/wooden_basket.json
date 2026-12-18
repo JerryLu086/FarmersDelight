@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "/ /",
+    "# #",
+    "/#/"
+  ],
+  "key": {
+    "/": {
+      "item": "minecraft:stick"
+    },
+    "#": {
+      "item": "farmersdelight:canvas"
+    }
+  },
+  "result": {
+    "item": "farmersdelight:wooden_basket"
+  }
+}

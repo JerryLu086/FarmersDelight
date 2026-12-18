@@ -1,20 +1,17 @@
 package vectorwing.farmersdelight.data.recipe;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import vectorwing.farmersdelight.FarmersDelight;
-import vectorwing.farmersdelight.common.crafting.ingredient.ItemAbilityIngredient;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tags.CommonTags;
@@ -311,17 +308,17 @@ public class CuttingRecipes extends FabricRecipeProvider {
 		 * Generates an axe-stripping recipe for the pair of given logs, with custom sound and a Tree Bark result attached.
 		 */
 	private static void stripLogForBark(Consumer<FinishedRecipe> output, ItemLike log, ItemLike strippedLog) {
-		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(log), new ItemAbilityIngredient(ItemAbility.AXE_STRIP).toVanilla(), strippedLog)
+		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(log), Ingredient.of(ConventionalItemTags.AXES) /*new ItemAbilityIngredient(ItemAbility.AXE_STRIP).toVanilla()*/, strippedLog)
 				.addResult(ModItems.TREE_BARK.get())
 				.addSound(SoundEvents.AXE_STRIP)
 				.saveToFD(output);
 	}
 
 	private static Ingredient matchesTool(ItemAbility toolAction, TagKey<Item> fallbackTag) {
-		return DefaultCustomIngredients.any(new ItemAbilityIngredient(toolAction).toVanilla(), Ingredient.of(fallbackTag));
+		return /*DefaultCustomIngredients.any(new ItemAbilityIngredient(toolAction).toVanilla(),*/ Ingredient.of(fallbackTag)/*)*/;
 	}
 
 	private static ResourceLocation salvagingRecipe(String name) {
-		return ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "salvaging/" + name);
+		return FARMERS_DELIGHT.path("salvaging/" + name);
 	}
 }

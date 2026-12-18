@@ -1,0 +1,79 @@
+{
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "misc",
+  "ingredients": [
+    {
+      "tag": "c:crops/cabbage"
+    },
+    [
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "minecraft:mutton"
+      },
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "item": "farmersdelight:bacon"
+      },
+      {
+        "item": "farmersdelight:minced_beef"
+      },
+      {
+        "item": "farmersdelight:chicken_cuts"
+      },
+      {
+        "item": "farmersdelight:mutton_chops"
+      },
+      {
+        "item": "farmersdelight:salmon_slice"
+      },
+      {
+        "item": "farmersdelight:cod_slice"
+      },
+      {
+        "item": "minecraft:cod"
+      },
+      {
+        "item": "minecraft:salmon"
+      },
+      {
+        "item": "farmersdelight:onion"
+      },
+      {
+        "item": "farmersdelight:tomato"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:beetroot"
+      },
+      {
+        "item": "minecraft:golden_carrot"
+      },
+      {
+        "item": "minecraft:potato"
+      },
+      {
+        "item": "minecraft:red_mushroom"
+      },
+      {
+        "item": "minecraft:brown_mushroom"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:cabbage_rolls"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

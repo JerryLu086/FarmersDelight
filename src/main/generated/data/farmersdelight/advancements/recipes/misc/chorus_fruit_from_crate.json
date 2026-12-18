@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "farmersdelight:chorus_fruit_from_crate"
+    ]
+  },
+  "criteria": {
+    "has_chorus_fruit_crate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:chorus_fruit_crate"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "farmersdelight:chorus_fruit_from_crate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_chorus_fruit_crate",
+      "has_the_recipe"
+    ]
+  ]
+}

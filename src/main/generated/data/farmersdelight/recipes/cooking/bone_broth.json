@@ -1,0 +1,31 @@
+{
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    [
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:hanging_roots"
+      },
+      {
+        "item": "minecraft:glow_lichen"
+      },
+      {
+        "item": "minecraft:red_mushroom"
+      },
+      {
+        "item": "minecraft:brown_mushroom"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:bone_broth"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "farmersdelight:egg_from_carton"
+    ]
+  },
+  "criteria": {
+    "has_egg_carton": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:egg_carton"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "farmersdelight:egg_from_carton"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_egg_carton",
+      "has_the_recipe"
+    ]
+  ]
+}

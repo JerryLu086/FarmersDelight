@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "farmersdelight:vegetable_skewer"
+  },
+  "result": "farmersdelight:cooked_vegetable_skewer",
+  "experience": 0.35,
+  "cookingtime": 100
+}

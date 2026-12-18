@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    [
+      {
+        "item": "minecraft:milk_bucket"
+      },
+      {
+        "item": "farmersdelight:milk_bottle"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:onion_soup"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

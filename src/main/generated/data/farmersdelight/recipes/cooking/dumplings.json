@@ -1,0 +1,44 @@
+{
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "misc",
+  "ingredients": [
+    {
+      "tag": "c:foods/dough"
+    },
+    {
+      "tag": "c:crops/cabbage"
+    },
+    {
+      "tag": "c:crops/onion"
+    },
+    [
+      {
+        "item": "farmersdelight:chicken_cuts"
+      },
+      {
+        "item": "minecraft:chicken"
+      },
+      {
+        "item": "farmersdelight:bacon"
+      },
+      {
+        "item": "minecraft:porkchop"
+      },
+      {
+        "item": "farmersdelight:minced_beef"
+      },
+      {
+        "item": "minecraft:beef"
+      },
+      {
+        "item": "minecraft:brown_mushroom"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:dumplings",
+    "count": 2
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

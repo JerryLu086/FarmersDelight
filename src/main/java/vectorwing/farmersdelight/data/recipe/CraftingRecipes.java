@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.data.recipe;
 
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.*;
@@ -19,6 +20,7 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 import vectorwing.farmersdelight.common.tags.CommonTags;
+import vectorwing.farmersdelight.common.tags.ConventionalTags;
 import vectorwing.farmersdelight.common.tags.ModItemTags;
 
 import java.util.function.Consumer;
@@ -27,6 +29,22 @@ import static vectorwing.farmersdelight.lib.Mods.*;
 
 // Extend FabricRecipeProvider to allow conditional recipes.
 public class CraftingRecipes extends FabricRecipeProvider {
+
+	// I'm dead, this version lacks so many tags lol.
+	public static Ingredient veggieFoods() {
+		return Ingredient.of(ModItems.ONION.get(), ModItems.TOMATO.get(), Items.CARROT, Items.BEETROOT, Items.GOLDEN_CARROT, Items.POTATO);
+	}
+
+	public static Ingredient rawMeat() {
+		return Ingredient.of(
+			Items.BEEF, Items.CHICKEN, Items.CHICKEN, Items.MUTTON, Items.PORKCHOP,
+			ModItems.BACON.get(), ModItems.MINCED_BEEF.get(), ModItems.CHICKEN_CUTS.get(), ModItems.MUTTON_CHOPS.get()
+		);
+	}
+
+	public static Ingredient mushrooms() {
+		return Ingredient.of(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);
+	}
 
 	public CraftingRecipes(FabricDataGenerator dataGenerator) {
 		super(dataGenerator);
@@ -47,10 +65,10 @@ public class CraftingRecipes extends FabricRecipeProvider {
 		SpecialRecipeBuilder.special((SimpleRecipeSerializer<?>) ModRecipeSerializers.DOUGH.get()).save(output, FarmersDelight.MOD_ID + ":wheat_dough_from_water");
 	}
 
-	public static void canvasSignDyeing(Consumer<FinishedRecipe> output, ItemLike canvasSign, TagKey<Item> dyeTag) {
+	public static void canvasSignDyeing(Consumer<FinishedRecipe> output, ItemLike canvasSign, Item dye /*TagKey<Item> dyeTag*/) {
 		ShapelessRecipeBuilder.shapeless(canvasSign, 1)
 			.requires(ModItemTags.CANVAS_SIGNS)
-			.requires(dyeTag)
+			.requires(dye)
 			.unlockedBy("has_canvas_sign", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.CANVAS_SIGN.get()))
 			.group("fd_canvas_sign")
 			.save(output);
@@ -100,8 +118,8 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("www")
 			.define('m', ConventionalTags.DRINKS_MILK)
 			.define('s', Items.SUGAR)
-			.define('e', ConventionalItemTags.EGGS)
-			.define('w', ConventionalItemTags.WHEAT_CROPS)
+			.define('e', Items.EGG) // Uhh
+			.define('w', Items.WHEAT)
 			.unlockedBy("has_milk_bottle", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.MILK_BOTTLE.get()))
 			.group("cake")
 			.save(output, FARMERS_DELIGHT.path("cake_from_milk_bottle"));
@@ -150,22 +168,22 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.unlockedBy("has_canvas", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.CANVAS.get()))
 			.save(output);
 
-		canvasSignDyeing(output, ModItems.WHITE_CANVAS_SIGN.get(), ConventionalItemTags.WHITE_DYES);
-		canvasSignDyeing(output, ModItems.ORANGE_CANVAS_SIGN.get(),ConventionalItemTags.ORANGE_DYES);
-		canvasSignDyeing(output, ModItems.MAGENTA_CANVAS_SIGN.get(), ConventionalItemTags.MAGENTA_DYES);
-		canvasSignDyeing(output, ModItems.LIGHT_BLUE_CANVAS_SIGN.get(), ConventionalItemTags.LIGHT_BLUE_DYES);
-		canvasSignDyeing(output, ModItems.YELLOW_CANVAS_SIGN.get(), ConventionalItemTags.YELLOW_DYES);
-		canvasSignDyeing(output, ModItems.LIME_CANVAS_SIGN.get(), ConventionalItemTags.LIME_DYES);
-		canvasSignDyeing(output, ModItems.PINK_CANVAS_SIGN.get(), ConventionalItemTags.PINK_DYES);
-		canvasSignDyeing(output, ModItems.GRAY_CANVAS_SIGN.get(), ConventionalItemTags.GRAY_DYES);
-		canvasSignDyeing(output, ModItems.LIGHT_GRAY_CANVAS_SIGN.get(), ConventionalItemTags.LIGHT_GRAY_DYES);
-		canvasSignDyeing(output, ModItems.CYAN_CANVAS_SIGN.get(), ConventionalItemTags.CYAN_DYES);
-		canvasSignDyeing(output, ModItems.PURPLE_CANVAS_SIGN.get(), ConventionalItemTags.PURPLE_DYES);
-		canvasSignDyeing(output, ModItems.BLUE_CANVAS_SIGN.get(), ConventionalItemTags.BLUE_DYES);
-		canvasSignDyeing(output, ModItems.BROWN_CANVAS_SIGN.get(), ConventionalItemTags.BROWN_DYES);
-		canvasSignDyeing(output, ModItems.GREEN_CANVAS_SIGN.get(), ConventionalItemTags.GREEN_DYES);
-		canvasSignDyeing(output, ModItems.RED_CANVAS_SIGN.get(), ConventionalItemTags.RED_DYES);
-		canvasSignDyeing(output, ModItems.BLACK_CANVAS_SIGN.get(), ConventionalItemTags.BLACK_DYES);
+		canvasSignDyeing(output, ModItems.WHITE_CANVAS_SIGN.get(), Items.WHITE_DYE);
+		canvasSignDyeing(output, ModItems.ORANGE_CANVAS_SIGN.get(), Items.ORANGE_DYE);
+		canvasSignDyeing(output, ModItems.MAGENTA_CANVAS_SIGN.get(), Items.MAGENTA_DYE);
+		canvasSignDyeing(output, ModItems.LIGHT_BLUE_CANVAS_SIGN.get(), Items.LIGHT_BLUE_DYE);
+		canvasSignDyeing(output, ModItems.YELLOW_CANVAS_SIGN.get(), Items.YELLOW_DYE);
+		canvasSignDyeing(output, ModItems.LIME_CANVAS_SIGN.get(), Items.LIME_DYE);
+		canvasSignDyeing(output, ModItems.PINK_CANVAS_SIGN.get(), Items.PINK_DYE);
+		canvasSignDyeing(output, ModItems.GRAY_CANVAS_SIGN.get(), Items.GRAY_DYE);
+		canvasSignDyeing(output, ModItems.LIGHT_GRAY_CANVAS_SIGN.get(), Items.LIGHT_GRAY_DYE);
+		canvasSignDyeing(output, ModItems.CYAN_CANVAS_SIGN.get(), Items.CYAN_DYE);
+		canvasSignDyeing(output, ModItems.PURPLE_CANVAS_SIGN.get(), Items.PURPLE_DYE);
+		canvasSignDyeing(output, ModItems.BLUE_CANVAS_SIGN.get(), Items.BLUE_DYE);
+		canvasSignDyeing(output, ModItems.BROWN_CANVAS_SIGN.get(), Items.BROWN_DYE);
+		canvasSignDyeing(output, ModItems.GREEN_CANVAS_SIGN.get(), Items.GREEN_DYE);
+		canvasSignDyeing(output, ModItems.RED_CANVAS_SIGN.get(), Items.RED_DYE);
+		canvasSignDyeing(output, ModItems.BLACK_CANVAS_SIGN.get(), Items.BLACK_DYE);
 	}
 
 	private void recipesBlocks(Consumer<FinishedRecipe> output) {
@@ -173,7 +191,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("iii")
 			.pattern("B B")
 			.pattern("BCB")
-			.define('i', ConventionalItemTags.IRON_INGOTS)
+			.define('i', Items.IRON_INGOT)
 			.define('B', Blocks.BRICKS)
 			.define('C', Blocks.CAMPFIRE)
 			.unlockedBy("has_campfire", InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CAMPFIRE))
@@ -183,7 +201,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("iWi")
 			.pattern("iii")
 			.define('b', Items.BRICK)
-			.define('i', ConventionalItemTags.IRON_INGOTS)
+			.define('i', Items.IRON_INGOT)
 			.define('S', Items.WOODEN_SHOVEL)
 			.define('W', ConventionalItemTags.WATER_BUCKETS)
 			.unlockedBy("has_iron_ingot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.IRON_INGOT))
@@ -216,7 +234,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern(" ##")
 			.pattern("/  ")
 			.define('/', Items.BRICK)
-			.define('#', ConventionalItemTags.IRON_INGOTS)
+			.define('#', Items.IRON_INGOT)
 			.unlockedBy("has_brick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.BRICK))
 			.save(output);
 		ShapedRecipeBuilder.shaped(ModBlocks.OAK_CABINET.get())
@@ -432,7 +450,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 		ShapedRecipeBuilder.shaped(ModItems.IRON_KNIFE.get())
 			.pattern("m")
 			.pattern("s")
-			.define('m', ConventionalItemTags.IRON_INGOTS)
+			.define('m', Items.IRON_INGOT)
 			.define('s', Items.STICK)
 			.unlockedBy("has_iron_ingot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.IRON_INGOT))
 			.save(output);
@@ -493,31 +511,31 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.unlockedBy("has_melon_slice", InventoryChangeTrigger.TriggerInstance.hasItems(Items.MELON_SLICE))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.WHEAT_DOUGH.get(), 3)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
-			.requires(ConventionalItemTags.EGGS)
+			.requires(Items.WHEAT)
+			.requires(Items.WHEAT)
+			.requires(Items.WHEAT)
+			.requires(Items.EGG)
 			.group("fd_dough")
 			.unlockedBy("has_wheat", InventoryChangeTrigger.TriggerInstance.hasItems(Items.WHEAT))
 			.save(output, FARMERS_DELIGHT.path("wheat_dough_from_egg"));
 		ShapedRecipeBuilder.shaped(ModItems.PIE_CRUST.get(), 1)
 			.pattern("wMw")
 			.pattern(" w ")
-			.define('w', ConventionalItemTags.WHEAT_CROPS)
+			.define('w', Items.WHEAT)
 			.define('M', ConventionalTags.DRINKS_MILK)
 			.unlockedBy("has_wheat", InventoryChangeTrigger.TriggerInstance.hasItems(Items.WHEAT))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.SWEET_BERRY_COOKIE.get(), 8)
 			.requires(Items.SWEET_BERRIES)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
+			.requires(Items.WHEAT)
+			.requires(Items.WHEAT)
 
 			.unlockedBy("has_sweet_berries", InventoryChangeTrigger.TriggerInstance.hasItems(Items.SWEET_BERRIES))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.HONEY_COOKIE.get(), 8)
 			.requires(Items.HONEY_BOTTLE)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
-			.requires(ConventionalItemTags.WHEAT_CROPS)
+			.requires(Items.WHEAT)
+			.requires(Items.WHEAT)
 			.unlockedBy("has_honey_bottle", InventoryChangeTrigger.TriggerInstance.hasItems(Items.HONEY_BOTTLE))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.CABBAGE.get())
@@ -546,8 +564,8 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.requires(Items.APPLE)
 			.requires(Items.MELON_SLICE)
 			.requires(Items.MELON_SLICE)
-			.requires(ConventionalItemTags.BERRY_FOODS)
-			.requires(ConventionalItemTags.BERRY_FOODS)
+			.requires(Items.SWEET_BERRIES)
+			.requires(Items.SWEET_BERRIES)
 			.requires(ModItems.PUMPKIN_SLICE.get())
 			.requires(Items.BOWL)
 			.unlockedBy("has_fruits", InventoryChangeTrigger.TriggerInstance.hasItems(Items.MELON_SLICE, Items.SWEET_BERRIES, Items.APPLE, ModItems.PUMPKIN_SLICE.get()))
@@ -559,7 +577,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("###")
 			.pattern("aaa")
 			.pattern("xOx")
-			.define('#', ConventionalItemTags.WHEAT_CROPS)
+			.define('#', Items.WHEAT)
 			.define('a', Items.APPLE)
 			.define('x', Items.SUGAR)
 			.define('O', ModItems.PIE_CRUST.get())
@@ -613,7 +631,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("csc")
 			.pattern(" O ")
 			.define('c', ModItems.PUMPKIN_SLICE.get())
-			.define('e', ConventionalItemTags.EGGS)
+			.define('e', Items.EGG)
 			.define('s', Items.SUGAR)
 			.define('O', ModItems.PIE_CRUST.get())
 			.unlockedBy("has_pie_crust", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.PIE_CRUST.get()))
@@ -632,7 +650,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 		ShapelessRecipeBuilder.shapeless(ModItems.MIXED_SALAD.get())
 			.requires(CommonTags.Items.FOODS_LEAFY_GREEN)
 			.requires(CommonTags.Items.CROPS_TOMATO)
-			.requires(ConventionalItemTags.BEETROOT_CROPS)
+			.requires(Items.BEETROOT)
 			.requires(Items.BOWL)
 			.unlockedBy("has_bowl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.BOWL))
 			.save(output);
@@ -642,57 +660,62 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.requires(Items.BOWL)
 			.unlockedBy("has_bowl", InventoryChangeTrigger.TriggerInstance.hasItems(Items.BOWL))
 			.save(output);
+
 		ShapelessRecipeBuilder.shapeless(ModItems.MEAT_SKEWER.get())
 			.requires(Items.STICK)
-			.requires(DefaultCustomIngredients.any(
-				Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
-				Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH)
-			))
-			.requires(DefaultCustomIngredients.any(
-				Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
-				Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH)
-			))
+			.requires(rawMeat())
+			.requires(rawMeat())
 			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-			.save(output);
-		ShapelessRecipeBuilder.shapeless(ModItems.COOKED_MEAT_SKEWER.get())
+			.save(output, "meat_skewer_from_meat");
+		ShapelessRecipeBuilder.shapeless(ModItems.MEAT_SKEWER.get())
 			.requires(Items.STICK)
-			.requires(DefaultCustomIngredients.any(
-				Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
-				Ingredient.of(ConventionalItemTags.COOKED_FISH_FOODS)
-			))
-			.requires(DefaultCustomIngredients.any(
-				Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
-				Ingredient.of(ConventionalItemTags.COOKED_FISH_FOODS)
-			))
+			.requires(Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH))
+			.requires(Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH))
 			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-			.save(output, FARMERS_DELIGHT.path("cooked_meat_skewer_from_crafting"));
+			.save(output, "meat_skewer_from_fish");
+
+		// I don't even think this is what it's supposed to be, let me open an issue and ask
+		// ShapelessRecipeBuilder.shapeless(ModItems.COOKED_MEAT_SKEWER.get())
+		// 	.requires(Items.STICK)
+		// 	.requires(DefaultCustomIngredients.any(
+		// 		Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
+		// 		Ingredient.of(ConventionalItemTags.COOKED_FISH_FOODS)
+		// 	))
+		// 	.requires(DefaultCustomIngredients.any(
+		// 		Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
+		// 		Ingredient.of(ConventionalItemTags.COOKED_FISH_FOODS)
+		// 	))
+		// 	.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
+		// 	.save(output, FARMERS_DELIGHT.path("cooked_meat_skewer_from_crafting"));
+
 		ShapelessRecipeBuilder.shapeless(ModItems.VEGETABLE_SKEWER.get())
 			.requires(Items.STICK)
-			.requires(DefaultCustomIngredients.any(
-				Ingredient.of(ConventionalItemTags.VEGETABLE_FOODS),
-				Ingredient.of(ConventionalItemTags.MUSHROOMS)
-			))
-			.requires(DefaultCustomIngredients.any(
-				Ingredient.of(ConventionalItemTags.VEGETABLE_FOODS),
-				Ingredient.of(ConventionalItemTags.MUSHROOMS)
-			))
+			.requires(mushrooms())
+			.requires(mushrooms())
 			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-			.save(output);
+			.save(output, "vegetable_skewer_from_mushroom");
+		ShapelessRecipeBuilder.shapeless(ModItems.VEGETABLE_SKEWER.get())
+			.requires(Items.STICK)
+			.requires(veggieFoods())
+			.requires(veggieFoods())
+			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
+			.save(output, "vegetable_skewer_from_vegetable");
+
 		ShapelessRecipeBuilder.shapeless(ModItems.EGG_SANDWICH.get())
-			.requires(ConventionalItemTags.BREAD_FOODS)
+			.requires(Items.BREAD)
 			.requires(CommonTags.Items.FOODS_COOKED_EGG)
 			.requires(CommonTags.Items.FOODS_COOKED_EGG)
 			.unlockedBy("has_fried_egg", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.FRIED_EGG.get()))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.CHICKEN_SANDWICH.get())
-			.requires(ConventionalItemTags.BREAD_FOODS)
+			.requires(Items.BREAD)
 			.requires(CommonTags.Items.FOODS_COOKED_CHICKEN)
 			.requires(CommonTags.Items.FOODS_LEAFY_GREEN)
-			.requires(ConventionalItemTags.CARROT_CROPS)
+			.requires(Items.CARROT)
 			.unlockedBy("has_cooked_chicken", InventoryChangeTrigger.TriggerInstance.hasItems(Items.COOKED_CHICKEN))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.HAMBURGER.get())
-			.requires(ConventionalItemTags.BREAD_FOODS)
+			.requires(Items.BREAD)
 			.requires(ModItems.BEEF_PATTY.get())
 			.requires(CommonTags.Items.FOODS_LEAFY_GREEN)
 			.requires(CommonTags.Items.CROPS_TOMATO)
@@ -700,14 +723,14 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.unlockedBy("has_beef_patty", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BEEF_PATTY.get()))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.BACON_SANDWICH.get())
-			.requires(ConventionalItemTags.BREAD_FOODS)
+			.requires(Items.BREAD)
 			.requires(CommonTags.Items.FOODS_COOKED_BACON)
 			.requires(CommonTags.Items.FOODS_LEAFY_GREEN)
 			.requires(CommonTags.Items.CROPS_TOMATO)
 			.unlockedBy("has_bacon", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.COOKED_BACON.get()))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.MUTTON_WRAP.get())
-			.requires(ConventionalItemTags.BREAD_FOODS)
+			.requires(Items.BREAD)
 			.requires(CommonTags.Items.FOODS_COOKED_MUTTON)
 			.requires(CommonTags.Items.FOODS_LEAFY_GREEN)
 			.requires(CommonTags.Items.CROPS_ONION)
@@ -736,7 +759,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("###")
 			.define('#', Items.DRIED_KELP)
 			.define('R', ModItems.COOKED_RICE.get())
-			.define('X', ConventionalItemTags.VEGETABLE_FOODS)
+			.define('X', veggieFoods())
 			.unlockedBy("has_dried_kelp", InventoryChangeTrigger.TriggerInstance.hasItems(Items.DRIED_KELP))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.GRILLED_SALMON.get())
@@ -757,7 +780,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.ROASTED_MUTTON_CHOPS.get())
 			.requires(ModItems.COOKED_MUTTON_CHOPS.get())
-			.requires(ConventionalItemTags.BEETROOT_CROPS)
+			.requires(Items.BEETROOT)
 			.requires(Items.BOWL)
 			.requires(ModItems.COOKED_RICE.get())
 			.requires(CommonTags.Items.CROPS_TOMATO)
@@ -773,12 +796,12 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.ROAST_CHICKEN_BLOCK.get())
 			.requires(CommonTags.Items.CROPS_ONION)
-			.requires(ConventionalItemTags.EGGS)
-			.requires(ConventionalItemTags.BREAD_FOODS)
-			.requires(ConventionalItemTags.CARROT_CROPS)
+			.requires(Items.EGG)
+			.requires(Items.BREAD)
+			.requires(Items.CARROT)
 			.requires(Items.COOKED_CHICKEN)
 			.requires(Items.BAKED_POTATO)
-			.requires(ConventionalItemTags.CARROT_CROPS)
+			.requires(Items.CARROT)
 			.requires(Items.BOWL)
 			.requires(Items.BAKED_POTATO)
 			.unlockedBy("has_cooked_chicken", InventoryChangeTrigger.TriggerInstance.hasItems(Items.COOKED_CHICKEN))
@@ -813,7 +836,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.requires(Items.GLOW_BERRIES)
 			.requires(CommonTags.Items.CROPS_TOMATO)
 			.requires(Items.GOLDEN_CARROT)
-			.requires(ConventionalItemTags.BEETROOT_CROPS)
+			.requires(Items.BEETROOT)
 			.requires(ModItems.CABBAGE.get())
 			.requires(Items.BOWL)
 			.requires(ModItems.CABBAGE.get())

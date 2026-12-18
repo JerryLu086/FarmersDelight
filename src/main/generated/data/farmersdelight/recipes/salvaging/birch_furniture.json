@@ -1,0 +1,43 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:birch_door"
+      },
+      {
+        "item": "minecraft:birch_trapdoor"
+      },
+      {
+        "item": "minecraft:birch_sign"
+      },
+      {
+        "item": "minecraft:birch_fence"
+      },
+      {
+        "item": "minecraft:birch_fence_gate"
+      },
+      {
+        "item": "minecraft:birch_pressure_plate"
+      },
+      {
+        "item": "minecraft:birch_button"
+      },
+      {
+        "item": "minecraft:birch_boat"
+      },
+      {
+        "item": "farmersdelight:birch_cabinet"
+      }
+    ]
+  ],
+  "tool": {
+    "tag": "c:axes"
+  },
+  "result": [
+    {
+      "item": "minecraft:birch_planks",
+      "chance": 0.75
+    }
+  ]
+}

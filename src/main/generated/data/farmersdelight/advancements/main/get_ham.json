@@ -1,0 +1,50 @@
+{
+  "parent": "farmersdelight:main/craft_knife",
+  "display": {
+    "icon": {
+      "item": "farmersdelight:ham"
+    },
+    "title": {
+      "translate": "advancements.farmersdelight.get_ham.title"
+    },
+    "description": {
+      "translate": "advancements.farmersdelight.get_ham.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "ham": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:ham"
+            ]
+          }
+        ]
+      }
+    },
+    "smoked_ham": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:smoked_ham"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ham",
+      "smoked_ham"
+    ]
+  ]
+}

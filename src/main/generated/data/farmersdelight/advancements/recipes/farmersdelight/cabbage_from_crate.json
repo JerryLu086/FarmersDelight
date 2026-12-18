@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cabbage_from_crate"
+    ]
+  },
+  "criteria": {
+    "has_cabbage_crate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:cabbage_crate"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "farmersdelight:cabbage_from_crate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_cabbage_crate",
+      "has_the_recipe"
+    ]
+  ]
+}

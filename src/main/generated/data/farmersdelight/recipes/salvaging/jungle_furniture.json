@@ -1,0 +1,43 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:jungle_door"
+      },
+      {
+        "item": "minecraft:jungle_trapdoor"
+      },
+      {
+        "item": "minecraft:jungle_sign"
+      },
+      {
+        "item": "minecraft:jungle_fence"
+      },
+      {
+        "item": "minecraft:jungle_fence_gate"
+      },
+      {
+        "item": "minecraft:jungle_pressure_plate"
+      },
+      {
+        "item": "minecraft:jungle_button"
+      },
+      {
+        "item": "minecraft:jungle_boat"
+      },
+      {
+        "item": "farmersdelight:jungle_cabinet"
+      }
+    ]
+  ],
+  "tool": {
+    "tag": "c:axes"
+  },
+  "result": [
+    {
+      "item": "minecraft:jungle_planks",
+      "chance": 0.75
+    }
+  ]
+}

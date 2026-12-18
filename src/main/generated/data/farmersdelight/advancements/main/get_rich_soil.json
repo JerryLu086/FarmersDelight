@@ -1,0 +1,37 @@
+{
+  "parent": "farmersdelight:main/place_organic_compost",
+  "display": {
+    "icon": {
+      "item": "farmersdelight:rich_soil"
+    },
+    "title": {
+      "translate": "advancements.farmersdelight.get_rich_soil.title"
+    },
+    "description": {
+      "translate": "advancements.farmersdelight.get_rich_soil.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_rich_soil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:rich_soil"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "get_rich_soil"
+    ]
+  ]
+}

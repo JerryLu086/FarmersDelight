@@ -1,0 +1,40 @@
+{
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_chicken"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "tag": "c:foods/leafy_green"
+    },
+    [
+      {
+        "item": "farmersdelight:onion"
+      },
+      {
+        "item": "farmersdelight:tomato"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:beetroot"
+      },
+      {
+        "item": "minecraft:golden_carrot"
+      },
+      {
+        "item": "minecraft:potato"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:chicken_soup"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}
