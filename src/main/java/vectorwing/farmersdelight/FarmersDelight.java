@@ -19,7 +19,6 @@ import vectorwing.farmersdelight.common.registry.*;
 import vectorwing.farmersdelight.common.world.VillageStructures;
 import vectorwing.farmersdelight.common.world.WildCropGeneration;
 import vectorwing.farmersdelight.lib.CanItemPerformAbility;
-import vectorwing.farmersdelight.lib.CompostableHelper;
 import vectorwing.farmersdelight.lib.LootModificationEvents;
 import vectorwing.farmersdelight.lib.datamap.RefabricatedDataMapReloadListener;
 import jerrylu086.backporting_lib.config.Configurator;

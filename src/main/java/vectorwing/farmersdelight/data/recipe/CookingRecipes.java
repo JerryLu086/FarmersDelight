@@ -58,21 +58,21 @@ public class CookingRecipes extends FabricRecipeProvider {
 			.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
 			.save(output);
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DOG_FOOD.get(), 1, NORMAL_COOKING, MEDIUM_EXP)
-				.addIngredient(Items.ROTTEN_FLESH)
-				.addIngredient(Items.BONE_MEAL)
-				.addIngredient(CraftingRecipes.rawMeat())
-				.addIngredient(CommonTags.Items.CROPS_RICE)
-				.unlockedByAnyIngredient(Items.ROTTEN_FLESH, Items.BONE_MEAL, ModItems.RICE.get())
-				.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
-				.save(output);
+			.addIngredient(Items.ROTTEN_FLESH)
+			.addIngredient(Items.BONE_MEAL)
+			.addIngredient(CraftingRecipes.rawMeat())
+			.addIngredient(CommonTags.Items.CROPS_RICE)
+			.unlockedByAnyIngredient(Items.ROTTEN_FLESH, Items.BONE_MEAL, ModItems.RICE.get())
+			.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+			.save(output);
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.GLOW_BERRY_CUSTARD.get(), 1, NORMAL_COOKING, MEDIUM_EXP)
-				.addIngredient(Items.GLOW_BERRIES)
-				.addIngredient(ConventionalTags.DRINKS_MILK)
-				.addIngredient(Items.EGG)
-				.addIngredient(Items.SUGAR)
-				.unlockedByAnyIngredient(Items.GLOW_BERRIES, Items.MILK_BUCKET, ModItems.MILK_BOTTLE.get())
-				.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
-				.save(output);
+			.addIngredient(Items.GLOW_BERRIES)
+			.addIngredient(ConventionalTags.DRINKS_MILK)
+			.addIngredient(Items.EGG)
+			.addIngredient(Items.SUGAR)
+			.unlockedByAnyIngredient(Items.GLOW_BERRIES, Items.MILK_BUCKET, ModItems.MILK_BOTTLE.get())
+			.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
+			.save(output);
 	}
 
 	private static void cookMinecraftSoups(Consumer<FinishedRecipe> output) {

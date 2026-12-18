@@ -28,18 +28,27 @@ public class EntityTypeTagGen extends EntityTypeTagProvider {
 		;
 
 		// :/
-		getOrCreateTagBuilder(ModEntityTags.DOG_FOOD_USERS).add(EntityType.WOLF);
-		getOrCreateTagBuilder(ModEntityTags.HORSE_FEED_USERS).add(
-			EntityType.HORSE,
-			EntityType.SKELETON_HORSE,
-			EntityType.ZOMBIE_HORSE,
-			EntityType.DONKEY,
-			EntityType.MULE,
-			EntityType.LLAMA);
-		getOrCreateTagBuilder(ModEntityTags.HORSE_FEED_TEMPTED).add(
-			EntityType.HORSE,
-			EntityType.DONKEY,
-			EntityType.MULE);
+		getOrCreateTagBuilder(ModEntityTags.DOG_FOOD_USERS)
+			.add(EntityType.WOLF)
+
+		;
+
+		getOrCreateTagBuilder(ModEntityTags.HORSE_FEED_USERS)
+			.add(
+				EntityType.HORSE,
+				EntityType.SKELETON_HORSE,
+				EntityType.ZOMBIE_HORSE,
+				EntityType.DONKEY,
+				EntityType.MULE,
+				EntityType.LLAMA
+			)
+
+		;
+
+		getOrCreateTagBuilder(ModEntityTags.HORSE_FEED_TEMPTED)
+			.add(EntityType.HORSE, EntityType.DONKEY, EntityType.MULE)
+
+		;
 	}
 
 	@Override

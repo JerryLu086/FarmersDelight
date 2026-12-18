@@ -251,31 +251,6 @@ public class BlockTagGen extends BlockTagProvider {
 		getOrCreateTagBuilder(CommonTags.Blocks.STORAGE_BLOCKS_COCOA_BEANS).add(ModBlocks.COCOA_BEANS_BAG.get());
 	}
 
-	private void generateNeo() {
-		// getOrCreateTagBuilder(ConventionalBlockTags.ROPES).add(ModBlocks.ROPE.get());
-		// getOrCreateTagBuilder(ConventionalBlockTags.FENCES).add(ModBlocks.ROPE_FENCE.get());
-		// getOrCreateTagBuilder(ConventionalBlockTags.FENCE_GATES).add(ModBlocks.ROPE_FENCE_GATE.get());
-		//
-		// getOrCreateTagBuilder(ConventionalBlockTags.STORAGE_BLOCKS).addTags(
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_CARROT,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_POTATO,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_BEETROOT,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_CABBAGE,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_TOMATO,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_ONION,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_APPLE,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_CHORUS_FRUIT,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_BROWN_MUSHROOM,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_RED_MUSHROOM,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_STRAW,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_RICE_PANICLE,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_RICE,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_SWEET_BERRIES,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_GLOW_BERRIES,
-		// 	CommonTags.Blocks.STORAGE_BLOCKS_COCOA_BEANS
-		// );
-	}
-
 	private void generateModded() {
 
 		getOrCreateTagBuilder(ModBlockTags.FEASTS)

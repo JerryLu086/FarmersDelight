@@ -169,7 +169,7 @@ public class CookingPotRecipe implements Recipe<Container> {
 		@Override
 		public CookingPotRecipe fromJson(ResourceLocation id, JsonObject json) {
 			String group = GsonHelper.getAsString(json, "group", "");
-			CookingPotRecipeBookTab tab = CookingPotRecipeBookTab.findByName(GsonHelper.getAsString(json, "tab", ""));
+			CookingPotRecipeBookTab tab = CookingPotRecipeBookTab.findByName(GsonHelper.getAsString(json, "recipe_book_tab", ""));
 			NonNullList<Ingredient> inputItems = readIngredients(GsonHelper.getAsJsonArray(json, "ingredients"));
 			if (inputItems.size() > CookingPotRecipe.INPUT_SLOTS) {
 				throw new JsonParseException("Too many ingredients for cooking recipe! The max is " + CookingPotRecipe.INPUT_SLOTS);
@@ -216,7 +216,7 @@ public class CookingPotRecipe implements Recipe<Container> {
 			}
 
 			buf.writeItem(recipe.getResultItem());
-			buf.writeItem(recipe.getOutputContainer());
+			buf.writeItem(recipe.getContainerOverride());
 			buf.writeFloat(recipe.getExperience());
 			buf.writeVarInt(recipe.getCookTime());
 		}
