@@ -10,6 +10,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer.SignModel;
 import net.minecraft.client.resources.model.Material;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -20,7 +22,6 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.Vec3;
-import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Vector3f;
@@ -28,10 +29,7 @@ import vectorwing.farmersdelight.common.block.entity.CanvasSignBlockEntity;
 import vectorwing.farmersdelight.common.block.state.CanvasSign;
 import vectorwing.farmersdelight.common.registry.ModAtlases;
 
-import org.jetbrains.annotations.Nullable;
 import java.util.List;
-
-;
 
 public class CanvasSignRenderer implements BlockEntityRenderer<CanvasSignBlockEntity> {
 	public static final float TEXT_LINE_HEIGHT = 10;
@@ -47,39 +45,40 @@ public class CanvasSignRenderer implements BlockEntityRenderer<CanvasSignBlockEn
 	}
 
 	@Override
-	public void render(CanvasSignBlockEntity blockEntity, float pPartialTick, PoseStack poseStack,
-					   MultiBufferSource pBufferSource, int pPackedLight, int pPackedOverlay) {
-		BlockState state = blockEntity.getBlockState();
+	public void render(CanvasSignBlockEntity sign, float partialTick, PoseStack poseStack,
+					   MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+		BlockState state = sign.getBlockState();
 		poseStack.pushPose();
-		SignRenderer.SignModel signrenderer$signmodel = signModel;
+		SignRenderer.SignModel model = signModel;
+
 		if (state.getBlock() instanceof StandingSignBlock) {
 			poseStack.translate(0.5D, 0.5D, 0.5D);
 			float f1 = -((float) (state.getValue(StandingSignBlock.ROTATION) * 360) / 16.0F);
 			poseStack.mulPose(Vector3f.YP.rotationDegrees(f1));
-			signrenderer$signmodel.stick.visible = true;
+			model.stick.visible = true;
 		} else {
 			poseStack.translate(0.5D, 0.5D, 0.5D);
 			float f4 = -state.getValue(WallSignBlock.FACING).toYRot();
 			poseStack.mulPose(Vector3f.YP.rotationDegrees(f4));
 			poseStack.translate(0.0D, -0.3125D, -0.4375D);
-			signrenderer$signmodel.stick.visible = false;
+			model.stick.visible = false;
 		}
 
 		poseStack.pushPose();
 		float rootScale = 0.6666667F;
 		poseStack.scale(rootScale, -rootScale, -rootScale);
-		DyeColor dye = null;
+		DyeColor color = null;
 		if (state.getBlock() instanceof CanvasSign canvasSign) {
-			dye = canvasSign.getBackgroundColor();
+			color = canvasSign.getBackgroundColor();
 		}
-		Material material = getMaterial(dye);
-		VertexConsumer vertexconsumer = material.buffer(pBufferSource, signrenderer$signmodel::renderType);
-		signrenderer$signmodel.root.render(poseStack, vertexconsumer, pPackedLight, pPackedOverlay);
+		Material material = ModAtlases.getCanvasSignMaterial(color);
+		VertexConsumer vertexConsumer = material.buffer(bufferSource, model::renderType);
+		model.root.render(poseStack, vertexConsumer, packedLight, packedOverlay);
 		poseStack.popPose();
 		float textScale = 0.010416667F;
 		poseStack.translate(0.0D, 0.33333334F, 0.046666667F);
 		poseStack.scale(textScale, -textScale, textScale);
-		FormattedCharSequence[] aformattedcharsequence = blockEntity.getRenderMessages(Minecraft.getInstance().isTextFilteringEnabled(), (component) -> {
+		FormattedCharSequence[] formattedCharSequences = sign.getRenderMessages(Minecraft.getInstance().isTextFilteringEnabled(), (component) -> {
 			List<FormattedCharSequence> list = this.font.split(component, 90);
 			return list.isEmpty() ? FormattedCharSequence.EMPTY : list.get(0);
 		});
@@ -88,33 +87,33 @@ public class CanvasSignRenderer implements BlockEntityRenderer<CanvasSignBlockEn
 		int baseColor;
 		boolean hasOutline;
 		int light;
-		if (blockEntity.hasGlowingText()) {
-			darkColor = getDarkColor(blockEntity, true);
-			baseColor = blockEntity.getColor().getTextColor();
-			hasOutline = isOutlineVisible(blockEntity, baseColor);
+		if (sign.hasGlowingText()) {
+			darkColor = getDarkColor(sign, true);
+			baseColor = sign.getColor().getTextColor();
+			hasOutline = isOutlineVisible(sign.getBlockPos(), baseColor);
 			light = 15728880;
 		} else {
-			darkColor = getDarkColor(blockEntity, false);
+			darkColor = getDarkColor(sign, false);
 			baseColor = darkColor;
 			hasOutline = false;
-			light = pPackedLight;
+			light = packedLight;
 		}
 
 		for (int i1 = 0; i1 < 4; ++i1) {
-			FormattedCharSequence formattedcharsequence = aformattedcharsequence[i1];
-			float x = (float) (-this.font.width(formattedcharsequence) / 2);
+			FormattedCharSequence formattedCharSequence = formattedCharSequences[i1];
+			float x = (float) (-this.font.width(formattedCharSequence) / 2);
 			float y = i1 * TEXT_LINE_HEIGHT - TEXT_VERTICAL_OFFSET;
 			if (hasOutline) {
-				this.font.drawInBatch8xOutline(formattedcharsequence, x, y, baseColor, darkColor, poseStack.last().pose(), pBufferSource, light);
+				this.font.drawInBatch8xOutline(formattedCharSequence, x, y, baseColor, darkColor, poseStack.last().pose(), bufferSource, light);
 			} else {
-				this.font.drawInBatch(formattedcharsequence, x, y, baseColor, false, poseStack.last().pose(), pBufferSource, false, 0, light);
+				this.font.drawInBatch(formattedCharSequence, x, y, baseColor, false, poseStack.last().pose(), bufferSource, false, 0, light);
 			}
 		}
 
 		poseStack.popPose();
 	}
 
-	private static boolean isOutlineVisible(SignBlockEntity blockEntity, int textColor) {
+	public static boolean isOutlineVisible(BlockPos pos, int textColor) {
 		if (textColor == DyeColor.BLACK.getTextColor()) {
 			return true;
 		} else {
@@ -124,21 +123,21 @@ public class CanvasSignRenderer implements BlockEntityRenderer<CanvasSignBlockEn
 				return true;
 			} else {
 				Entity entity = minecraft.getCameraEntity();
-				return entity != null && entity.distanceToSqr(Vec3.atCenterOf(blockEntity.getBlockPos())) < (double) OUTLINE_RENDER_DISTANCE;
+				return entity != null && entity.distanceToSqr(Vec3.atCenterOf(pos)) < (double) OUTLINE_RENDER_DISTANCE;
 			}
 		}
 	}
 
-	private static int getDarkColor(SignBlockEntity blockEntity, boolean isOutlineVisible) {
-		int textColor = blockEntity.getColor().getTextColor();
-		double brightness = isOutlineVisible ? 0.4D : 0.6D;
-		int red = (int) ((double) NativeImage.getR(textColor) * brightness);
-		int green = (int) ((double) NativeImage.getG(textColor) * brightness);
-		int blue = (int) ((double) NativeImage.getB(textColor) * brightness);
-		return textColor == DyeColor.BLACK.getTextColor() && blockEntity.hasGlowingText() ? -988212 : NativeImage.combine(0, blue, green, red);
-	}
-
-	public static Material getMaterial(@Nullable DyeColor dyeColor) {
-		return dyeColor != null ? ModAtlases.DYED_CANVAS_SIGN_MATERIALS.get(dyeColor) : ModAtlases.BLANK_CANVAS_SIGN_MATERIAL;
+	protected static int getDarkColor(SignBlockEntity sign, boolean isOutlineVisible) {
+		int textColor = sign.getColor().getTextColor();
+		if (textColor == DyeColor.BLACK.getTextColor() && sign.hasGlowingText()) {
+			return -988212;
+		} else {
+			double brightness = isOutlineVisible ? 0.4D : 0.6D;
+			int red = (int) ((double) FastColor.ARGB32.red(textColor) * brightness);
+			int green = (int) ((double) FastColor.ARGB32.green(textColor) * brightness);
+			int blue = (int) ((double) FastColor.ARGB32.blue(textColor) * brightness);
+			return FastColor.ARGB32.color(0, red, green, blue);
+		}
 	}
 }

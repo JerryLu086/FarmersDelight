@@ -43,11 +43,11 @@ public class FarmersDelightClient implements ClientModInitializer {
         ClientSetupEvents.onRegisterRenderers();
         ClientSetupEvents.registerParticles();
 
+		ClientSetupEvents.init();
+
         MenuScreens.register(ModMenuTypes.COOKING_POT.get(), CookingPotScreen::new);
 
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.SKILLET.get(), new SkilletItemRenderer());
-		ItemProperties.register(ModItems.SKILLET.get(), new ResourceLocation("cooking"),
-			(stack, world, entity, s) -> ItemStack.of(stack.getOrCreateTag().getCompound(ModDataComponents.SKILLET_INGREDIENT)).isEmpty() ? 0 : 1);
 
         // Obscure Fabric event to the rescue!
 		// FIXME: Mixin time, or uh, possibly just a backport in the lib, I dunno.
