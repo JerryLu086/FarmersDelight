@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:mushroom",
+    "minecraft:mushroom_fields",
+    "minecraft:lush_caves"
+  ]
+}

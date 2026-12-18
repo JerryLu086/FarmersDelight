@@ -5,9 +5,6 @@
     },
     "minecraft:red_mushroom": {
       "colony_block": "farmersdelight:red_mushroom_colony"
-    },
-    "minecraft:dirt": {
-      "colony_block": "farmersdelight:organic_compost"
     }
   }
 }

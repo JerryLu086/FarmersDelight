@@ -25,7 +25,6 @@ Heheheha
 Nah you don't, get out.
 
 ### TODO:
-- Worldgen biome tags
 - Conventional tag port (lib)
 - Skillet flip
 - Cooking pot tooltip
@@ -36,4 +35,3 @@ Nah you don't, get out.
 - Fuel & compostables registry
 - Dump rich soil survive tag
 - Resource key hit mess cleanup
-- Datamap datagen

@@ -22,7 +22,8 @@ import java.util.List;
 public class VillageStructures {
 
     public static void init() {
-        // As the config cannot be loaded on init, we must do this.
+        // "As the config cannot be loaded on init, we must do this."
+		// ... wait I think mine can lol.
         ServerLifecycleEvents.SERVER_STARTING.register(VillageStructures::addNewVillageBuilding);
     }
 
