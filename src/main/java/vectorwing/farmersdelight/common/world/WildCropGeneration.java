@@ -1,11 +1,8 @@
 package vectorwing.farmersdelight.common.world;
 
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.Vec3i;
 import net.minecraft.data.BuiltinRegistries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -23,96 +20,101 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import net.minecraft.world.level.levelgen.placement.*;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
 import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
 import vectorwing.farmersdelight.common.registry.ModBiomeFeatures;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.world.configuration.WildCropConfiguration;
-
-import org.jetbrains.annotations.Nullable;
-
 import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
 
+import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
 
-// FIXME: Hot mess
+@SuppressWarnings("unused")
 public class WildCropGeneration {
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_SANDY_SHRUB =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_sandy_shrub").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_sandy_shrub"),
 			new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(32, 2, 3,
 				plantPlacedFeature(ModBlocks.SANDY_SHRUB.get(), BlockTags.SAND))));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_CABBAGES =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_cabbages").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_cabbages"),
 			wildCropConfiguredFeature(ModBlocks.WILD_CABBAGES.get(), ModBlocks.SANDY_SHRUB.get(), BlockTags.SAND));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_ONIONS =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_onions").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_onions"),
 			wildCropConfiguredFeature(ModBlocks.WILD_ONIONS.get(), Blocks.ALLIUM, BlockTags.DIRT));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_TOMATOES =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_tomatoes").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_tomatoes"),
 			wildCropConfiguredFeature(ModBlocks.WILD_TOMATOES.get(), Blocks.DEAD_BUSH, ModBlockTags.TERRAIN));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_CARROTS =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_carrots").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_carrots"),
 			wildCropConfiguredFeature(ModBlocks.WILD_CARROTS.get(), Blocks.GRASS, Blocks.COARSE_DIRT, BlockTags.DIRT));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_POTATOES =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_potatoes").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_potatoes"),
 			wildCropConfiguredFeature(ModBlocks.WILD_POTATOES.get(), Blocks.FERN, BlockTags.DIRT));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_BEETROOTS =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_beetroots").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_beetroots"),
 			wildCropConfiguredFeature(ModBlocks.WILD_BEETROOTS.get(), ModBlocks.SANDY_SHRUB.get(), BlockTags.SAND));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_RICE =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_wild_rice").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_wild_rice"),
 			new ConfiguredFeature<>(ModBiomeFeatures.WILD_RICE.get(), new RandomPatchConfiguration(96, 7, 3,
 				plantPlacedFeature(ModBlocks.WILD_RICE.get(), BlockTags.DIRT))));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_BROWN_MUSHROOM_COLONIES =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_brown_mushroom_colony").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_brown_mushroom_colony"),
 			mushroomColonyConfiguredFeature(ModBlocks.BROWN_MUSHROOM_COLONY.get(), Blocks.BROWN_MUSHROOM));
 
 	public static Holder<ConfiguredFeature<?, ?>> FEATURE_PATCH_RED_MUSHROOM_COLONIES =
-		registerConfiguredFeature(registerConfiguredFeatureKey("patch_red_mushroom_colony").location(),
+		registerConfiguredFeature(FARMERS_DELIGHT.path("patch_red_mushroom_colony"),
 			mushroomColonyConfiguredFeature(ModBlocks.RED_MUSHROOM_COLONY.get(), Blocks.RED_MUSHROOM));
 
-	public static ResourceKey<PlacedFeature> PATCH_WILD_CABBAGES = registerPlacedFeatureKey("patch_wild_cabbages");
-	public static ResourceKey<PlacedFeature> PATCH_WILD_ONIONS = registerPlacedFeatureKey("patch_wild_onions");
-	public static ResourceKey<PlacedFeature> PATCH_WILD_TOMATOES = registerPlacedFeatureKey("patch_wild_tomatoes");
-	public static ResourceKey<PlacedFeature> PATCH_WILD_CARROTS = registerPlacedFeatureKey("patch_wild_carrots");
-	public static ResourceKey<PlacedFeature> PATCH_WILD_POTATOES = registerPlacedFeatureKey("patch_wild_potatoes");
-	public static ResourceKey<PlacedFeature> PATCH_WILD_BEETROOTS = registerPlacedFeatureKey("patch_wild_beetroots");
-	public static ResourceKey<PlacedFeature> PATCH_WILD_RICE = registerPlacedFeatureKey("patch_wild_rice");
-	public static ResourceKey<PlacedFeature> PATCH_BROWN_MUSHROOM_COLONIES = registerPlacedFeatureKey("patch_brown_mushroom_colony");
-	public static ResourceKey<PlacedFeature> PATCH_RED_MUSHROOM_COLONIES = registerPlacedFeatureKey("patch_red_mushroom_colony");
+	public static Holder<PlacedFeature> PATCH_WILD_CABBAGES =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_cabbages"),
+			createPlacedFeature(FEATURE_PATCH_WILD_CABBAGES, 30));
 
-	private static ResourceKey<ConfiguredFeature<?, ?>> registerConfiguredFeatureKey(String name) {
-		return ResourceKey.create(Registry.CONFIGURED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(name));
-	}
+	public static Holder<PlacedFeature> PATCH_WILD_ONIONS =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_onions"),
+			createPlacedFeature(FEATURE_PATCH_WILD_ONIONS, 120));
 
-	private static ResourceKey<PlacedFeature> registerPlacedFeatureKey(String name) {
-		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(name));
-	}
+	public static Holder<PlacedFeature> PATCH_WILD_TOMATOES =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_tomatoes"),
+			createPlacedFeature(FEATURE_PATCH_WILD_TOMATOES, 100));
 
-	public static void init() {
+	public static Holder<PlacedFeature> PATCH_WILD_CARROTS =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_carrots"),
+			createPlacedFeature(FEATURE_PATCH_WILD_CARROTS, 120));
 
-		registerPlacedFeature(PATCH_WILD_CABBAGES.location(), createPlacedFeature(FEATURE_PATCH_WILD_CABBAGES, 30).feature());
-		registerPlacedFeature(PATCH_WILD_ONIONS.location(), createPlacedFeature(FEATURE_PATCH_WILD_ONIONS, 120).feature());
-		registerPlacedFeature(PATCH_WILD_TOMATOES.location(), createPlacedFeature(FEATURE_PATCH_WILD_TOMATOES, 100).feature());
-		registerPlacedFeature(PATCH_WILD_CARROTS.location(), createPlacedFeature(FEATURE_PATCH_WILD_CARROTS, 120).feature());
-		registerPlacedFeature(PATCH_WILD_POTATOES.location(), createPlacedFeature(FEATURE_PATCH_WILD_POTATOES, 100).feature());
-		registerPlacedFeature(PATCH_WILD_BEETROOTS.location(), createPlacedFeature(FEATURE_PATCH_WILD_BEETROOTS, 30).feature());
-		registerPlacedFeature(PATCH_WILD_RICE.location(), createPlacedFeature(FEATURE_PATCH_WILD_RICE, 20).feature());
-		registerPlacedFeature(PATCH_BROWN_MUSHROOM_COLONIES.location(), createPlacedFeature(FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, 15).feature());
-		registerPlacedFeature(PATCH_RED_MUSHROOM_COLONIES.location(), createPlacedFeature(FEATURE_PATCH_RED_MUSHROOM_COLONIES, 15).feature());
+	public static Holder<PlacedFeature> PATCH_WILD_POTATOES =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_potatoes"),
+			createPlacedFeature(FEATURE_PATCH_WILD_POTATOES, 100));
 
-	}
+	public static Holder<PlacedFeature> PATCH_WILD_BEETROOTS =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_beetroots"),
+			createPlacedFeature(FEATURE_PATCH_WILD_BEETROOTS, 30));
+
+	public static Holder<PlacedFeature> PATCH_WILD_RICE =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_wild_rice"),
+			createPlacedFeature(FEATURE_PATCH_WILD_RICE, 20));
+
+	public static Holder<PlacedFeature> PATCH_BROWN_MUSHROOM_COLONIES =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_brown_mushroom_colony"),
+			createPlacedFeature(FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, 15));
+
+	public static Holder<PlacedFeature> PATCH_RED_MUSHROOM_COLONIES =
+		registerPlacedFeature(FARMERS_DELIGHT.path("patch_red_mushroom_colony"),
+			createPlacedFeature(FEATURE_PATCH_RED_MUSHROOM_COLONIES, 15));
+
+	public static void init() {}
 
 	private static ConfiguredFeature<?, ?> wildCropConfiguredFeature(Block primaryBlock, Block secondaryBlock, TagKey<Block> blocksToTarget) {
 		return defaultWildCropConfiguredFeature(
@@ -206,8 +208,8 @@ public class WildCropGeneration {
 		)));
 	}
 
-	static Holder<PlacedFeature> registerPlacedFeature(ResourceLocation id, Holder<? extends ConfiguredFeature<?, ?>> feature, PlacementModifier... modifiers) {
-		return BuiltinRegistries.register(BuiltinRegistries.PLACED_FEATURE, id, new PlacedFeature(Holder.hackyErase(feature), List.of(modifiers)));
+	static Holder<PlacedFeature> registerPlacedFeature(ResourceLocation id, PlacedFeature feature) {
+		return BuiltinRegistries.register(BuiltinRegistries.PLACED_FEATURE, id, feature);
 	}
 
 	public static <FC extends FeatureConfiguration, F extends Feature<FC>> Holder<ConfiguredFeature<?, ?>> registerConfiguredFeature(ResourceLocation id, ConfiguredFeature<FC, F> feature) {

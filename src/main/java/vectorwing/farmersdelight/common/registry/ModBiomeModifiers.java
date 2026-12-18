@@ -36,7 +36,6 @@ public class ModBiomeModifiers {
 	}
 
 	public static void init() {
-		WildCropGeneration.init();
 
 		BiomeModifications.addFeature(new FDBiomeSelector(FDRefabricatedTags.Biomes.HAS_BROWN_MUSHROOM_COLONY),
 			GenerationStep.Decoration.VEGETAL_DECORATION, BROWN_MUSHROOM_COLONIES);

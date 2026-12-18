@@ -17,6 +17,7 @@ import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.networking.ModNetworking;
 import vectorwing.farmersdelight.common.registry.*;
 import vectorwing.farmersdelight.common.world.VillageStructures;
+import vectorwing.farmersdelight.common.world.WildCropGeneration;
 import vectorwing.farmersdelight.lib.CanItemPerformAbility;
 import vectorwing.farmersdelight.lib.CompostableHelper;
 import vectorwing.farmersdelight.lib.LootModificationEvents;
@@ -63,6 +64,7 @@ public class FarmersDelight implements ModInitializer {
 
 		CanItemPerformAbility.init();
 		LootModificationEvents.init();
+		WildCropGeneration.init();
 		ModBiomeModifiers.init();
 
 		CabinetBlockEntity.init();
@@ -76,7 +78,6 @@ public class FarmersDelight implements ModInitializer {
 		ModNetworking.init();
 		RichSoilBlock.init();
 
-		CompostableHelper.apply();
 		RefabricatedDataMapReloadListener.init();
 	}
 }

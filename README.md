@@ -31,7 +31,5 @@ Nah you don't, get out.
 - Enchantment allow list backport (lib)
 - Path finding node method (lib)
 - Include Serialization Hooks 
-- Tomato projectile DFU message suppression
-- Fuel & compostables registry
+- Tomato projectile DFU message suppression (well seems like you can't?)
 - Dump rich soil survive tag
-- Resource key hit mess cleanup
