@@ -35,7 +35,7 @@ public class WildCropBlock extends FlowerBlock implements BonemealableBlock {
 	// TODO: A tag for this like FDRF did.
 	@Override
 	public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.is(LibraryBlockTags.SUBSTRATE_OVERWORLD) || state.is(BlockTags.SAND);
+		return state.is(LibraryBlockTags.Vanilla.SUBSTRATE_OVERWORLD) || state.is(BlockTags.SAND);
 	}
 
 	@Override

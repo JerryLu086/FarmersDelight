@@ -22,6 +22,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -301,13 +303,12 @@ public class SkilletItem extends BlockItem {
 		return InteractionResult.PASS;
 	}
 
-    // @Override
-    // public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
-    //     if (enchantment.is(Enchantments.SWEEPING_EDGE)) {
-    //         return false;
-    //     }
-    //     return super.canBeEnchantedWith(stack, enchantment, context);
-    // }
+    @Override
+    public boolean canBeEnchantedWith(ItemStack stack, Enchantment enchantment) {
+        return enchantment.category.equals(EnchantmentCategory.WEAPON)
+			? !enchantment.equals(Enchantments.SWEEPING_EDGE)
+			: super.canBeEnchantedWith(stack, enchantment);
+    }
 
 	@Override
 	public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {

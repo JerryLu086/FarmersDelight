@@ -32,12 +32,13 @@ public class ItemTagGen extends ItemTagProvider {
 		getOrCreateTagBuilder(ItemTags.TALL_FLOWERS).add(ModItems.WILD_RICE.get());
 		getOrCreateTagBuilder(ItemTags.PIGLIN_LOVED).add(ModItems.GOLDEN_KNIFE.get());
 		getOrCreateTagBuilder(ItemTags.SIGNS).addTag(ModItemTags.CANVAS_SIGNS);
+		copy(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS);
 		// getOrCreateTagBuilder(net.minecraft.tags.ItemTags.VILLAGER_PLANTABLE_SEEDS)
 		// 	.add(ModItems.CABBAGE_SEEDS.get())
 		// 	.add(ModItems.TOMATO_SEEDS.get())
 		// 	.add(ModItems.ONION.get());
 		// TODO: Move
-		getOrCreateTagBuilder(LibraryItemTags.MEAT)
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.MEAT)
 			.add(ModItems.MINCED_BEEF.get())
 			.add(ModItems.BEEF_PATTY.get())
 			.add(ModItems.CHICKEN_CUTS.get())
@@ -49,25 +50,23 @@ public class ItemTagGen extends ItemTagProvider {
 			.add(ModItems.HAM.get())
 			.add(ModItems.SMOKED_HAM.get())
 			.add(ModItems.DOG_FOOD.get());
-		getOrCreateTagBuilder(LibraryItemTags.CAT_FOOD)
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.CAT_FOOD)
 			.add((ModItems.SALMON_SLICE.get()))
 			.add((ModItems.COD_SLICE.get()));
-
-		copy(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS);
-		// getOrCreateTagBuilder(LibraryItemTags.CHICKEN_FOOD)
+		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.CHICKEN_FOOD)
 		// 	.add(ModItems.CABBAGE_SEEDS.get())
 		// 	.add(ModItems.TOMATO_SEEDS.get())
 		// 	.add(ModItems.RICE.get());
-		// getOrCreateTagBuilder(LibraryItemTags.PIG_FOOD)
+		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.PIG_FOOD)
 		// 	.add(ModItems.CABBAGE.get())
 		// 	.add(ModItems.TOMATO.get());
-		// getOrCreateTagBuilder(LibraryItemTags.RABBIT_FOOD)
+		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.RABBIT_FOOD)
 		// 	.add(ModItems.CABBAGE.get());
-		// getOrCreateTagBuilder(LibraryItemTags.PARROT_FOOD)
+		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.PARROT_FOOD)
 		// 	.add(ModItems.CABBAGE_SEEDS.get())
 		// 	.add(ModItems.TOMATO_SEEDS.get())
 		// 	.add(ModItems.RICE.get());
-		// getOrCreateTagBuilder(LibraryItemTags.HORSE_TEMPT_ITEMS)
+		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.HORSE_TEMPT_ITEMS)
 		// 	.add(ModItems.HORSE_FEED.get());
 	}
 

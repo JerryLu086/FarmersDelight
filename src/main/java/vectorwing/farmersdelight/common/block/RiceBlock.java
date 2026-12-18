@@ -81,7 +81,7 @@ public class RiceBlock extends BushBlock implements BonemealableBlock, LiquidBlo
 
 	@Override
 	public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return super.mayPlaceOn(state, level, pos) || state.is(LibraryBlockTags.SUPPORTS_CROPS);
+		return super.mayPlaceOn(state, level, pos) || state.is(LibraryBlockTags.Vanilla.SUPPORTS_CROPS);
 	}
 
 	public IntegerProperty getAgeProperty() {

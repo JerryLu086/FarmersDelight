@@ -26,8 +26,6 @@ Nah you don't, get out.
 
 ### TODO:
 - Conventional tag port (lib)
-- Skillet flip
-- Enchantment allow list backport (lib)
 - Path finding node method (lib)
 - Include Serialization Hooks 
 - Tomato projectile DFU message suppression (well seems like you can't?)

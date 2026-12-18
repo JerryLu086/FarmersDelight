@@ -464,45 +464,45 @@ public class BlockTagGen extends BlockTagProvider {
 
 	private void generateLibrary() {
 
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_VEGETATION)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_VEGETATION)
 			.add(ModBlocks.RICH_SOIL.get())
 			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
 
 		;
 
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_CROPS)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_CROPS)
 			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
 
 		;
 
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_SUGAR_CANE)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_SUGAR_CANE)
 			.add(ModBlocks.RICH_SOIL.get())
 
 		;
 
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_BAMBOO)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_BAMBOO)
 			.add(ModBlocks.RICH_SOIL.get())
 
 		;
 
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_SMALL_DRIPLEAF)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_SMALL_DRIPLEAF)
 			.add(ModBlocks.RICH_SOIL.get())
 
 		;
 
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_BIG_DRIPLEAF)
-			.add(ModBlocks.RICH_SOIL.get())
-			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
-
-		;
-
-		getOrCreateTagBuilder(LibraryBlockTags.SUPPORTS_AZALEA)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_BIG_DRIPLEAF)
 			.add(ModBlocks.RICH_SOIL.get())
 			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
 
 		;
 
-		getOrCreateTagBuilder(LibraryBlockTags.MAINTAINS_FARMLAND)
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.SUPPORTS_AZALEA)
+			.add(ModBlocks.RICH_SOIL.get())
+			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
+
+		;
+
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.MAINTAINS_FARMLAND)
 			.add(ModBlocks.CABBAGE_CROP.get())
 			.add(ModBlocks.BUDDING_TOMATO_CROP.get())
 			.add(ModBlocks.TOMATO_CROP.get())

@@ -45,7 +45,7 @@ public class BuddingBushBlock extends BushBlock {
 
 	@Override
 	public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.is(LibraryBlockTags.SUPPORTS_CROPS);
+		return state.is(LibraryBlockTags.Vanilla.SUPPORTS_CROPS);
 	}
 
 	public IntegerProperty getAgeProperty() {

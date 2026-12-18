@@ -16,6 +16,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -64,13 +67,12 @@ public class KnifeItem extends DiggerItem {
 		return true;
 	}
 
-    // @Override
-    // public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
-    //     if (enchantment.is(Enchantments.SWEEPING_EDGE)) {
-    //         return false;
-    //     }
-    //     return super.canBeEnchantedWith(stack, enchantment, context);
-    // }
+	@Override
+	public boolean canBeEnchantedWith(ItemStack stack, Enchantment enchantment) {
+		return enchantment.category.equals(EnchantmentCategory.WEAPON)
+			? !enchantment.equals(Enchantments.SWEEPING_EDGE)
+			: super.canBeEnchantedWith(stack, enchantment);
+	}
 
     public static class KnifeEvents {
         public static double onKnifeKnockback(double strength, LivingEntity entity) {

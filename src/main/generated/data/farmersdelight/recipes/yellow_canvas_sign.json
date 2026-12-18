@@ -6,7 +6,7 @@
       "tag": "farmersdelight:canvas_signs"
     },
     {
-      "item": "minecraft:yellow_dye"
+      "tag": "c:yellow_dyes"
     }
   ],
   "result": {
