@@ -11,7 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.DynamicItemRenderer;
 import vectorwing.farmersdelight.common.item.SkilletItem;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
 
 public class SkilletItemRenderer implements DynamicItemRenderer {
 
@@ -24,7 +23,7 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 		var state = item.getBlock().defaultBlockState();
 		var mc = Minecraft.getInstance();
 		CompoundTag tag = stack.getOrCreateTag();
-		ItemStack cookingStack = ItemStack.of(tag.getCompound(ModDataComponents.SKILLET_INGREDIENT));
+		ItemStack cookingStack = ItemStack.of(tag.getCompound(SkilletItem.SKILLET_INGREDIENT));
 
 		float animation = 0;
 
@@ -33,9 +32,9 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 			pose.translate(0.5, 1 / 16f, 0.5);
 
 			long gameTime = mc.level.getGameTime();
-			boolean flip = tag.contains(ModDataComponents.SKILLET_FLIPPED) && tag.getBoolean(ModDataComponents.SKILLET_FLIPPED);
-			if (tag.contains(ModDataComponents.SKILLET_FLIP_TIMESTAMP) && mode != TransformType.GUI) {
-				long time = tag.getLong(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
+			boolean flip = tag.contains(SkilletItem.SKILLET_FLIPPED) && tag.getBoolean(SkilletItem.SKILLET_FLIPPED);
+			if (tag.contains(SkilletItem.SKILLET_FLIP_TIMESTAMP) && mode != TransformType.GUI) {
+				long time = tag.getLong(SkilletItem.SKILLET_FLIP_TIMESTAMP);
 				float partialTicks = mc.getFrameTime();
 				animation = ((gameTime - time) + partialTicks) / SkilletItem.FLIP_TIME;
 				animation = Mth.clamp(animation, 0, 1);

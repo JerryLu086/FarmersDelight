@@ -29,7 +29,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.block.SkilletBlock;
 import vectorwing.farmersdelight.common.block.entity.SkilletBlockEntity;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
@@ -51,33 +50,41 @@ public class SkilletItem extends BlockItem {
 	private final Multimap<Attribute, AttributeModifier> toolAttributes;
 	protected static final UUID FD_ATTACK_KNOCKBACK_UUID = UUID.fromString("e56350e0-8756-464d-92f9-54289ab41e0a");
 
+	public static final String COOKING_TIME_LENGTH = "CookingTimeLength";
+	public static final String SKILLET_INGREDIENT = "SkilletIngredient";
+	public static final String SKILLET_FLIP_TIMESTAMP = "SkilletFlipTimestamp";
+	public static final String SKILLET_FLIPPED = "SkilletFlipped";
+
 	public SkilletItem(Block block, Item.Properties properties) {
 		super(block, properties.durability(SKILLET_TIER.getUses()));
 		float attackDamage = 5.0F + SKILLET_TIER.getAttackDamageBonus();
 		ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
 		builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", attackDamage, AttributeModifier.Operation.ADDITION));
 		builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", -3.1F, AttributeModifier.Operation.ADDITION));
+		builder.put(Attributes.ATTACK_KNOCKBACK, new AttributeModifier(FD_ATTACK_KNOCKBACK_UUID, "Tool modifier", 1.0F, AttributeModifier.Operation.ADDITION));
 		this.toolAttributes = builder.build();
 	}
 
-	// TODO: Fix
-	// @Override
-	// public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
-	// 	if (compareComponents(oldStack, newStack, ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) ||
-	// 		compareComponents(oldStack, newStack, ModDataComponents.COOKING_TIME_LENGTH.get()) ||
-	// 		compareComponents(oldStack, newStack, ModDataComponents.SKILLET_INGREDIENT.get())) {
-	// 		return false;
-	// 	}
-	// 	return super.allowComponentsUpdateAnimation(player, hand, oldStack, newStack);
-	// }
-	//
-	// // Refabricated: Slightly more readable way of handling what FD does.
-	// private static boolean compareComponents(ItemStack oldStack, ItemStack newStack, DataComponentType<?> componentType) {
-	// 	if (!oldStack.has(componentType) || !newStack.has(componentType))
-	// 		return false;
-	//
-	// 	return !oldStack.get(componentType).equals(newStack.get(componentType));
-	// }
+	@Override
+	public boolean allowNbtUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+		var oldTag = oldStack.getOrCreateTag();
+		var newTag = newStack.getOrCreateTag();
+		if (!compareComponents(oldTag, newTag, SKILLET_FLIP_TIMESTAMP) ||
+			!compareComponents(oldTag, newTag, COOKING_TIME_LENGTH) ||
+			!compareComponents(oldTag, newTag, SKILLET_INGREDIENT)) {
+			return false;
+		}
+		return super.allowNbtUpdateAnimation(player, hand, oldStack, newStack);
+	}
+
+	// Refabricated: Slightly more readable way of handling what FD does.
+	@SuppressWarnings("DataFlowIssue")
+	private static boolean compareComponents(CompoundTag oldTag, CompoundTag newTag, String name) {
+		if (!oldTag.contains(name) || !newTag.contains(name))
+			return false;
+
+		return oldTag.get(name).equals(newTag.get(name));
+	}
 
 	public static class SkilletEvents {
 		/*
@@ -124,7 +131,7 @@ public class SkilletItem extends BlockItem {
 	@Override
 	public int getUseDuration(ItemStack stack) {
 		int fireAspectLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
-		int cookingTime = stack.getOrCreateTag().getInt(ModDataComponents.COOKING_TIME_LENGTH);
+		int cookingTime = stack.getOrCreateTag().getInt(COOKING_TIME_LENGTH);
 		return SkilletBlock.getSkilletCookingTime(cookingTime, fireAspectLevel);
 	}
 
@@ -137,7 +144,7 @@ public class SkilletItem extends BlockItem {
 			ItemStack ingredientStack = player.getItemInHand(otherHand);
 
 			// TODO: Check if I'm doing anything wrong here
-			if (tag.contains(ModDataComponents.SKILLET_INGREDIENT)) {
+			if (tag.contains(SKILLET_INGREDIENT)) {
 				player.startUsingItem(hand);
 				return InteractionResultHolder.pass(skilletStack);
 			}
@@ -149,8 +156,8 @@ public class SkilletItem extends BlockItem {
 					return InteractionResultHolder.pass(skilletStack);
 				}
 				ItemStack cookingStack = new ItemStack(ingredientStack.getItem());
-				tag.put(ModDataComponents.SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
-				tag.putInt(ModDataComponents.COOKING_TIME_LENGTH, recipe.get().getCookingTime());
+				tag.put(SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
+				tag.putInt(COOKING_TIME_LENGTH, recipe.get().getCookingTime());
 				player.startUsingItem(hand);
 				return InteractionResultHolder.consume(skilletStack);
 			} else {
@@ -171,12 +178,12 @@ public class SkilletItem extends BlockItem {
 	public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int count) {
 		if (entity instanceof Player player) {
 			CompoundTag tag = stack.getOrCreateTag();
-			if (tag.contains(ModDataComponents.SKILLET_FLIP_TIMESTAMP)) {
-				long flipTimeStamp = tag.getLong(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
+			if (tag.contains(SKILLET_FLIP_TIMESTAMP)) {
+				long flipTimeStamp = tag.getLong(SKILLET_FLIP_TIMESTAMP);
 				long l = level.getGameTime() - flipTimeStamp;
 				if (l > FLIP_TIME) {
-					tag.remove(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
-					tag.putBoolean(ModDataComponents.SKILLET_FLIPPED, !tag.contains(ModDataComponents.SKILLET_FLIPPED) || !tag.getBoolean(ModDataComponents.SKILLET_FLIPPED));
+					tag.remove(SKILLET_FLIP_TIMESTAMP);
+					tag.putBoolean(SKILLET_FLIPPED, !tag.contains(SKILLET_FLIPPED) || !tag.getBoolean(SKILLET_FLIPPED));
 				} else if (level.isClientSide && l == FLIP_TIME - 8) {
 					//why does it need to play early? idk
 					//plays instantly right before it lands & on client only so its instant. cant be done in statement above as that might not run fo player as stack is sent when updated
@@ -192,11 +199,11 @@ public class SkilletItem extends BlockItem {
 
 	private void clearSkillet(ItemStack stack, Player player) {
 		CompoundTag tag = stack.getOrCreateTag();
-		if (tag.contains(ModDataComponents.SKILLET_INGREDIENT)) {
-			tag.remove(ModDataComponents.SKILLET_INGREDIENT);
-			tag.remove(ModDataComponents.COOKING_TIME_LENGTH);
-			tag.remove(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
-			tag.remove(ModDataComponents.SKILLET_FLIPPED);
+		if (tag.contains(SKILLET_INGREDIENT)) {
+			tag.remove(SKILLET_INGREDIENT);
+			tag.remove(COOKING_TIME_LENGTH);
+			tag.remove(SKILLET_FLIP_TIMESTAMP);
+			tag.remove(SKILLET_FLIPPED);
 		}
 	}
 
@@ -218,8 +225,8 @@ public class SkilletItem extends BlockItem {
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 		if (entity instanceof Player player) {
 			CompoundTag tag = stack.getOrCreateTag();
-			if (tag.contains(ModDataComponents.SKILLET_INGREDIENT)) {
-				ItemStack cookingStack = ItemStack.of(tag.getCompound(ModDataComponents.SKILLET_INGREDIENT));
+			if (tag.contains(SKILLET_INGREDIENT)) {
+				ItemStack cookingStack = ItemStack.of(tag.getCompound(SKILLET_INGREDIENT));
 				Optional<CampfireCookingRecipe> cookingRecipe = getCookingRecipe(cookingStack, level);
 
 				cookingRecipe.ifPresent((recipe) -> {
@@ -231,10 +238,10 @@ public class SkilletItem extends BlockItem {
 						CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer) player, stack);
 					}
 				});
-				tag.remove(ModDataComponents.SKILLET_INGREDIENT);
-				tag.remove(ModDataComponents.COOKING_TIME_LENGTH);
-				tag.remove(ModDataComponents.SKILLET_FLIP_TIMESTAMP);
-				tag.remove(ModDataComponents.SKILLET_FLIPPED);
+				tag.remove(SKILLET_INGREDIENT);
+				tag.remove(COOKING_TIME_LENGTH);
+				tag.remove(SKILLET_FLIP_TIMESTAMP);
+				tag.remove(SKILLET_FLIPPED);
 			}
 		}
 
@@ -243,7 +250,7 @@ public class SkilletItem extends BlockItem {
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		if (stack.getTagElement(ModDataComponents.COOKING_TIME_LENGTH) != null) {
+		if (stack.getOrCreateTag().contains(COOKING_TIME_LENGTH)) {
 			return Math.round(13.0F - (float) ClientRenderUtils.getClientPlayerHack().getUseItemRemainingTicks() * 13.0F / (float) this.getUseDuration(stack));
 		} else {
 			return super.getBarWidth(stack);
@@ -252,14 +259,14 @@ public class SkilletItem extends BlockItem {
 
 	@Override
 	public int getBarColor(ItemStack stack) {
-		if (stack.getTagElement(ModDataComponents.COOKING_TIME_LENGTH) != null) {
+		if (stack.getOrCreateTag().contains(COOKING_TIME_LENGTH)) {
 			return 0xFF8B4F;
 		} else return super.getBarColor(stack);
 	}
 
 	@Override
 	public boolean isBarVisible(@NotNull ItemStack stack) {
-		return super.isBarVisible(stack) || stack.getTagElement(ModDataComponents.COOKING_TIME_LENGTH) != null;
+		return super.isBarVisible(stack) || stack.getOrCreateTag().contains(COOKING_TIME_LENGTH);
 	}
 
 	@Override

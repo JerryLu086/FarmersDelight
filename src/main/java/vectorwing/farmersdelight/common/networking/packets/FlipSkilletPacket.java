@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import vectorwing.farmersdelight.common.item.SkilletItem;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import jerrylu086.backporting_lib.networking.C2SPacket;
 import jerrylu086.backporting_lib.networking.Packet;
 
@@ -28,7 +27,7 @@ public record FlipSkilletPacket() implements C2SPacket {
 					   ServerGamePacketListenerImpl serverGamePacketListener, PacketSender packetSender) {
 		ItemStack stack = serverPlayer.getUseItem();
 		if (stack.getItem() instanceof SkilletItem)
-			stack.getOrCreateTag().putLong(ModDataComponents.SKILLET_FLIP_TIMESTAMP, serverPlayer.level.getGameTime());
+			stack.getOrCreateTag().putLong(SkilletItem.SKILLET_FLIP_TIMESTAMP, serverPlayer.level.getGameTime());
 	}
 
 	@Override

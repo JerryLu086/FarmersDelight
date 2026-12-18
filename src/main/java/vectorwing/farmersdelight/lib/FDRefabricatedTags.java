@@ -10,7 +10,9 @@ import net.minecraft.world.level.block.Block;
 import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class FDRefabricatedTags {
+
 	// TODO: 26.1.x: Utilize subdirectories for some of these tags.
+	// Won't come to me lol.
 	public static class Biomes {
 		public static final TagKey<Biome> HAS_BROWN_MUSHROOM_COLONY = modBiomeTag("has_brown_mushroom_colony");
 		public static final TagKey<Biome> HAS_RED_MUSHROOM_COLONY = modBiomeTag("has_red_mushroom_colony");

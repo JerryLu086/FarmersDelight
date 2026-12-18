@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
+import vectorwing.farmersdelight.common.item.HandCookedItem;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -32,6 +32,6 @@ public class HandCookedItemClientExtension {
 	}
 
 	public static @Nullable HumanoidModel.ArmPose getArmPose(LivingEntity living, InteractionHand hand, ItemStack stack) {
-		return stack.getTagElement(ModDataComponents.COOKING_TIME_LENGTH) != null ? ArmPose.FD_HAND_COOKING : null;
+		return stack.getOrCreateTag().contains(HandCookedItem.COOKING_TIME_LENGTH) ? ArmPose.FD_HAND_COOKING : null;
 	}
 }

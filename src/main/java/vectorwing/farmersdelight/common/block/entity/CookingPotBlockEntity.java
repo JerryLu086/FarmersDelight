@@ -123,7 +123,7 @@ public class CookingPotBlockEntity extends SyncedBlockEntity
 		if (compound != null) {
 			CompoundTag inventoryTag = compound.getCompound("Inventory");
 			if (inventoryTag.contains("Items", 9)) {
-				ItemStackHandler handler = new ItemStackHandler();
+				ItemStackHandler handler = new ItemStackHandler(INVENTORY_SIZE);
 				handler.deserializeNBT(inventoryTag);
 				ItemStack newMealStack = handler.getStackInSlot(6);
 				newMealStack.shrink(1);

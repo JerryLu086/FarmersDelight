@@ -26,6 +26,7 @@ import vectorwing.farmersdelight.client.renderer.DefaultStoveRenderer;
 import vectorwing.farmersdelight.client.renderer.SkilletRenderer;
 import vectorwing.farmersdelight.common.block.entity.StoveBlockEntity;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu;
+import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.registry.*;
 
 public class ClientSetupEvents {
@@ -37,7 +38,7 @@ public class ClientSetupEvents {
 		ClientSpriteRegistryCallback.event(Sheets.SIGN_SHEET).register(ClientSetupEvents::registerCanvasSignSprites);
 		TooltipComponentCallback.EVENT.register(ClientSetupEvents::registerCustomTooltipRenderers);
 		ItemProperties.register(ModItems.SKILLET.get(), new ResourceLocation("cooking"),
-			(stack, world, entity, s) -> ItemStack.of(stack.getOrCreateTag().getCompound(ModDataComponents.SKILLET_INGREDIENT)).isEmpty() ? 0 : 1);
+			(stack, world, entity, s) -> ItemStack.of(stack.getOrCreateTag().getCompound(SkilletItem.SKILLET_INGREDIENT)).isEmpty() ? 0 : 1);
 	}
 
 	public static void registerInventorySprites(TextureAtlas atlasTexture, Registry registry) {

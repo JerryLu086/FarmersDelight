@@ -31,7 +31,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 	private final int[] cookingProgress;
 	private final int[] cookingTime;
 
-	protected AbstractStoveBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState, RecipeType<? extends AbstractCookingRecipe> recipeType) {
+	protected AbstractStoveBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
 		super(blockEntityType, blockPos, blockState);
 
 		int inventorySlotCount = this.getInventorySlotCount();
@@ -82,7 +82,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 	@Override
 	public CompoundTag getUpdateTag() {
 		CompoundTag tag = super.getUpdateTag();
-		ContainerHelper.loadAllItems(tag, this.items);
+		ContainerHelper.saveAllItems(tag, this.items);
 		return tag;
 	}
 

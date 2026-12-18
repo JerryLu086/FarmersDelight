@@ -14,7 +14,6 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import vectorwing.farmersdelight.common.registry.ModDataComponents;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
 import vectorwing.farmersdelight.common.utility.GameplayUtils;
 
@@ -26,6 +25,8 @@ import java.util.Optional;
  * When used, the item checks if a valid campfire cooking recipe exists; if one does, it will cook the item on the player's hand over 6 seconds by default.
  */
 public class HandCookedItem extends Item {
+
+	public static final String COOKING_TIME_LENGTH = "CookingTimeLength";
 
 	public HandCookedItem(Properties properties) {
 		super(properties);
@@ -44,7 +45,7 @@ public class HandCookedItem extends Item {
 		if (GameplayUtils.isPlayerNearHeatSource(player, level)) {
 			Optional<CampfireCookingRecipe> optional = getCampfireCookingRecipe(skewerStack, level);
 			if (optional.isPresent()) {
-				skewerStack.getOrCreateTag().putInt(ModDataComponents.COOKING_TIME_LENGTH, 120);
+				skewerStack.getOrCreateTag().putInt(COOKING_TIME_LENGTH, 120);
 				player.startUsingItem(hand);
 				return InteractionResultHolder.consume(skewerStack);
 			}
@@ -55,18 +56,18 @@ public class HandCookedItem extends Item {
 	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
 		if (entity instanceof Player player && !player.getUseItem().equals(stack))
-			stack.getOrCreateTag().remove(ModDataComponents.COOKING_TIME_LENGTH);
+			stack.getOrCreateTag().remove(COOKING_TIME_LENGTH);
 	}
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-		stack.getOrCreateTag().remove(ModDataComponents.COOKING_TIME_LENGTH);
+		stack.getOrCreateTag().remove(COOKING_TIME_LENGTH);
 	}
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 		var tag = stack.getOrCreateTag();
-		if (!tag.contains(ModDataComponents.COOKING_TIME_LENGTH)) {
+		if (!tag.contains(COOKING_TIME_LENGTH)) {
 			return super.finishUsingItem(stack, level, entity);
 		}
 		if (entity instanceof Player player) {
@@ -81,7 +82,7 @@ public class HandCookedItem extends Item {
 					CriteriaTriggers.USING_ITEM.trigger((ServerPlayer) player, stack);
 				}
 			});
-			tag.remove(ModDataComponents.COOKING_TIME_LENGTH);
+			tag.remove(COOKING_TIME_LENGTH);
 		}
 		return stack;
 	}
@@ -89,18 +90,18 @@ public class HandCookedItem extends Item {
 	@Override
 	public int getUseDuration(ItemStack stack) {
 		var tag = stack.getOrCreateTag();
-		return tag.contains(ModDataComponents.COOKING_TIME_LENGTH)
-			? tag.getInt(ModDataComponents.COOKING_TIME_LENGTH) : super.getUseDuration(stack);
+		return tag.contains(COOKING_TIME_LENGTH)
+			? tag.getInt(COOKING_TIME_LENGTH) : super.getUseDuration(stack);
 	}
 
 	@Override
 	public UseAnim getUseAnimation(ItemStack stack) {
-		return stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH) ? UseAnim.NONE : super.getUseAnimation(stack);
+		return stack.getOrCreateTag().contains(COOKING_TIME_LENGTH) ? UseAnim.NONE : super.getUseAnimation(stack);
 	}
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		if (stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH)) {
+		if (stack.getOrCreateTag().contains(COOKING_TIME_LENGTH)) {
 			return Math.round(13.0F - (float) ClientRenderUtils.getClientPlayerHack().getUseItemRemainingTicks() * 13.0F / (float) this.getUseDuration(stack));
 		} else {
 			return super.getBarWidth(stack);
@@ -109,13 +110,13 @@ public class HandCookedItem extends Item {
 
 	@Override
 	public int getBarColor(ItemStack stack) {
-		if (stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH)) {
+		if (stack.getOrCreateTag().contains(COOKING_TIME_LENGTH)) {
 			return 0xFF8B4F;
 		} else return super.getBarColor(stack);
 	}
 
 	@Override
 	public boolean isBarVisible(ItemStack stack) {
-		return super.isBarVisible(stack) || stack.getOrCreateTag().contains(ModDataComponents.COOKING_TIME_LENGTH);
+		return super.isBarVisible(stack) || stack.getOrCreateTag().contains(COOKING_TIME_LENGTH);
 	}
 }

@@ -39,10 +39,11 @@
     "vegetations.SugarCaneBlockMixin"
   ],
   "client": [
+    "refabricated.MinecraftMixin",
     "SignEditScreenMixin",
     "enums.ArmPoseMixin",
     "enums.RecipeBookCategoriesMixin",
-    "refabricated.AvatarRendererMixin",
+    "refabricated.PlayerRendererMixin",
     "refabricated.ClientRecipeBookMixin",
     "refabricated.GuiMixin",
     "refabricated.HumanoidModelMixin",
