@@ -75,7 +75,7 @@
                   "condition": "minecraft:inverted",
                   "term": {
                     "condition": "farmersdelight:copy_skillet",
-                    "action": "shears_harvest"
+                    "ability": "shears_harvest"
                   }
                 },
                 {
@@ -100,7 +100,7 @@
               "conditions": [
                 {
                   "condition": "farmersdelight:copy_skillet",
-                  "action": "shears_harvest"
+                  "ability": "shears_harvest"
                 },
                 {
                   "condition": "minecraft:block_state_property",

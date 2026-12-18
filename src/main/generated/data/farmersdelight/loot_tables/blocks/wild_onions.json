@@ -13,7 +13,7 @@
               "conditions": [
                 {
                   "condition": "farmersdelight:copy_skillet",
-                  "action": "shears_harvest"
+                  "ability": "shears_harvest"
                 }
               ],
               "name": "farmersdelight:wild_onions"
@@ -53,7 +53,7 @@
           "condition": "minecraft:inverted",
           "term": {
             "condition": "farmersdelight:copy_skillet",
-            "action": "shears_harvest"
+            "ability": "shears_harvest"
           }
         }
       ],

@@ -30,9 +30,8 @@ public class ModBiomeModifiers {
 	private static final ResourceKey<PlacedFeature> WILD_RICE = modFeature("patch_wild_rice");
 
 	@NotNull
-	private static ResourceKey<PlacedFeature> modFeature(String red_colony) {
-		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(red_colony));
-
+	private static ResourceKey<PlacedFeature> modFeature(String id) {
+		return ResourceKey.create(Registry.PLACED_FEATURE_REGISTRY, FARMERS_DELIGHT.path(id));
 	}
 
 	public static void init() {

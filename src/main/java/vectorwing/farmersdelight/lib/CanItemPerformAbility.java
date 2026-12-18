@@ -41,7 +41,7 @@ public record CanItemPerformAbility(ItemAbility ability) implements LootItemCond
 
 	public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<CanItemPerformAbility> {
 		public void serialize(JsonObject json, CanItemPerformAbility itemCondition, JsonSerializationContext context) {
-			json.addProperty("action", itemCondition.ability.getSerializedName());
+			json.addProperty("ability", itemCondition.ability.getSerializedName());
 		}
 
 		public CanItemPerformAbility deserialize(JsonObject json, JsonDeserializationContext context) {
