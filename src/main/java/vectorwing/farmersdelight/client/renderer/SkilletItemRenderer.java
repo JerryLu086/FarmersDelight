@@ -5,7 +5,11 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -28,7 +32,7 @@ public class SkilletItemRenderer extends BlockEntityWithoutLevelRenderer
 
 	@Override
 	public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
-		//render block
+		// render block
 		BlockItem item = ((BlockItem) stack.getItem());
 		BlockState state = item.getBlock().defaultBlockState();
 
@@ -78,9 +82,22 @@ public class SkilletItemRenderer extends BlockEntityWithoutLevelRenderer
 			poseStack.translate(0F, 0, -1);
 			poseStack.translate(0, 0, -Mth.sin(animation * Mth.PI) * 0.2);
 		}
-		mc.getBlockRenderer().renderSingleBlock(state, poseStack, buffer, packedLight, packedOverlay);
+		renderBlockWithFoil(mc, stack, state, poseStack, buffer, packedLight, packedOverlay);
 
 		poseStack.popPose();
+	}
+
+	private void renderBlockWithFoil(Minecraft mc, ItemStack skilletStack, BlockState state, PoseStack pose,
+									 MultiBufferSource buffer, int packedLight, int packedOverlay) {
+		BlockRenderDispatcher blockRenderer = mc.getBlockRenderer();
+		BakedModel bakedModel = blockRenderer.getBlockModel(state);
+		int i = mc.getBlockColors().getColor(state, null, null, 0);
+		float r = (i >> 16 & 0xFF) / 255.0F;
+		float g = (i >> 8 & 0xFF) / 255.0F;
+		float b = (i & 0xFF) / 255.0F;
+		blockRenderer.getModelRenderer().renderModel(pose.last(),
+			ItemRenderer.getFoilBuffer(buffer, ItemBlockRenderTypes.getRenderType(state, false), true, skilletStack.hasFoil()),
+			state, bakedModel, r, g, b, packedLight, packedOverlay);
 	}
 
 	public static class ArmPoseTransformer implements IArmPoseTransformer {
