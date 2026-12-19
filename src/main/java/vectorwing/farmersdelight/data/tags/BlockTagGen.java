@@ -436,6 +436,11 @@ public class BlockTagGen extends BlockTagProvider {
 			.add(Blocks.CAVE_VINES_PLANT)
 
 		;
+
+		getOrCreateTagBuilder(ModBlockTags.STOVES)
+			.add(ModBlocks.STOVE.get())
+
+		;
 	}
 
 	private void generateCompat() {

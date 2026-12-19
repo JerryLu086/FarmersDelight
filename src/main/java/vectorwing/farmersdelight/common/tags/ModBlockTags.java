@@ -48,6 +48,9 @@ public class ModBlockTags {
 	// Blocks which should not have their growth boosted by Rich Soil, if planted on it.
 	public static final TagKey<Block> UNAFFECTED_BY_RICH_SOIL = create("unaffected_by_rich_soil");
 
+	// Blocks that are considered as stoves that is mostly used for checking isLitStove, much similar to "minecraft:campfires".
+	public static final TagKey<Block> STOVES = create("stoves");
+
 	public static final TagKey<Block> CABINETS = create("cabinets");
 	public static final TagKey<Block> CABINETS_WOODEN = create("cabinets/wooden");
 	public static final TagKey<Block> MUSHROOM_COLONIES = create("mushroom_colonies");

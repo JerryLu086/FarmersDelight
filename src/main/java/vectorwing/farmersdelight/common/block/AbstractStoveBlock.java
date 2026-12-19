@@ -35,11 +35,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
+import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.utility.MathUtils;
+import vectorwing.farmersdelight.lib.ItemAbility;
 
 import org.jetbrains.annotations.Nullable;
-
-import vectorwing.farmersdelight.lib.ItemAbility;
 
 public abstract class AbstractStoveBlock extends BaseEntityBlock {
 
@@ -57,13 +57,6 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 				.setValue(FACING, Direction.NORTH)
 				.setValue(LIT, false)
 		);
-		// FIXME: Add this to BPL
-		// LandPathNodeTypesRegistry.registerDynamic(
-		// 	this,
-		// 	(state, world, pos, neighbor) -> {
-		// 		AbstractStoveBlock block = (AbstractStoveBlock) state.getBlock();
-		// 		return block.getBlockPathType(state, world, pos, null);
-		// 	});
 	}
 
 	@Override
@@ -199,6 +192,10 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		super.onRemove(state, level, pos, newState, isMoving);
 	}
 
+	public static boolean isLitStove(BlockState state) {
+		return state.is(ModBlockTags.STOVES) && state.hasProperty(LIT) && state.getValue(LIT);
+	}
+
 	/**
 	 * Checks if the state is a Stove, and if the grilling area is being obstructed by the block above.
 	 */
@@ -220,11 +217,6 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		if (level.isClientSide) return null;
 		return createTickerHelper(serverType, clientType, AbstractStoveBlockEntity::serverTick);
 	}
-
-	// @Nullable
-	// public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob entity) {
-	// 	return state.getValue(LIT) ? PathType.DAMAGE_FIRE : null;
-	// }
 
 	@Override
 	public BlockState rotate(BlockState state, Rotation rotation) {

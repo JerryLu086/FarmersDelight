@@ -145,7 +145,6 @@ public class SkilletItem extends BlockItem {
 			InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 			ItemStack ingredientStack = player.getItemInHand(otherHand);
 
-			// TODO: Check if I'm doing anything wrong here
 			if (tag.contains(SKILLET_INGREDIENT)) {
 				player.startUsingItem(hand);
 				return InteractionResultHolder.pass(skilletStack);
@@ -187,8 +186,6 @@ public class SkilletItem extends BlockItem {
 					tag.remove(SKILLET_FLIP_TIMESTAMP);
 					tag.putBoolean(SKILLET_FLIPPED, !tag.contains(SKILLET_FLIPPED) || !tag.getBoolean(SKILLET_FLIPPED));
 				} else if (level.isClientSide && l == FLIP_TIME - 8) {
-					//why does it need to play early? idk
-					//plays instantly right before it lands & on client only so its instant. cant be done in statement above as that might not run fo player as stack is sent when updated
 					level.playSound(player, entity, ModSounds.BLOCK_SKILLET_ADD_FOOD.get(), SoundSource.PLAYERS, 0.4F, level.random.nextFloat() * 0.2F + 0.9F);
 				} else if (level.isClientSide && (level.random.nextInt(50) == 0 && l < FLIP_TIME - 8 || l > FLIP_TIME - 3)) {
 					level.playSound(player, entity, ModSounds.BLOCK_SKILLET_SIZZLE.get(), SoundSource.PLAYERS, 0.4F, level.random.nextFloat() * 0.2F + 0.9F);
@@ -290,7 +287,6 @@ public class SkilletItem extends BlockItem {
 		if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0.0F) {
 			stack.hurtAndBreak(1, entity, p -> p.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 		}
-
 		return true;
 	}
 

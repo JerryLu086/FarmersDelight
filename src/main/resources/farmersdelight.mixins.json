@@ -19,6 +19,7 @@
     "ItemMixin",
     "PlayerMixin",
     "SecondaryPoiSensorMixin",
+    "ThrownPotionMixin",
     "TrunkPlacerMixin",
     "debug.RegistryAccessMixin",
     "enums.EnchantmentCategoryMixin",
@@ -30,6 +31,7 @@
     "refabricated.RecipeBookSettingsMixin",
     "refabricated.ReloadableServerResourcesMixin",
     "refabricated.ServerRecipeBookMixin",
+    "refabricated.WalkNodeEvaluatorMixin",
     "vegetations.BushBlockMixin",
     "vegetations.CactusBlockMixin",
     "vegetations.CropBlockMixin",
@@ -39,14 +41,15 @@
     "vegetations.SugarCaneBlockMixin"
   ],
   "client": [
-    "refabricated.MinecraftMixin",
+    "LevelRendererMixin",
     "SignEditScreenMixin",
     "enums.ArmPoseMixin",
     "enums.RecipeBookCategoriesMixin",
-    "refabricated.PlayerRendererMixin",
     "refabricated.ClientRecipeBookMixin",
     "refabricated.GuiMixin",
     "refabricated.HumanoidModelMixin",
-    "refabricated.ItemInHandRendererMixin"
+    "refabricated.ItemInHandRendererMixin",
+    "refabricated.MinecraftMixin",
+    "refabricated.PlayerRendererMixin"
   ]
 }

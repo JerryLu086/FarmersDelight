@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+// TODO: What in the world is that randomly generated order in the result json? Fix that shi.
 public class DataMapGen implements DataProvider {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private final FabricDataGenerator generator;
@@ -84,7 +85,7 @@ public class DataMapGen implements DataProvider {
 			}
 		});
 
-		elements.entrySet().stream().forEach(x -> {
+		elements.entrySet().forEach(x -> {
 			try {
 				DataProvider.save(GSON, cache, x.getValue(), getOutputPath(new ResourceLocation("farmersdelight", x.getKey())));
 			} catch (IOException e) {
