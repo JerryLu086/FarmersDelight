@@ -5,7 +5,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-import static vectorwing.farmersdelight.lib.Mods.*;
+import static jerrylu086.backporting_lib.util.Mods.*;
 
 /**
  * References to common tags.
@@ -43,12 +43,15 @@ public class CommonTags {
 
 	public static class Items {
 
+		public static final TagKey<Item> MUSHROOMS = commonItemTag("mushrooms");
+
 		public static final TagKey<Item> CROPS_CABBAGE = commonItemTag("crops/cabbage");
 		public static final TagKey<Item> CROPS_TOMATO = commonItemTag("crops/tomato");
 		public static final TagKey<Item> CROPS_ONION = commonItemTag("crops/onion");
 		public static final TagKey<Item> CROPS_RICE = commonItemTag("crops/rice");
 		public static final TagKey<Item> CROPS_GRAIN = commonItemTag("crops/grain");
 
+		public static final TagKey<Item> FOODS_VEGETABLE = commonItemTag("foods/vegetable");
 		public static final TagKey<Item> FOODS_CABBAGE = commonItemTag("foods/cabbage");
 		public static final TagKey<Item> FOODS_TOMATO = commonItemTag("foods/tomato");
 		public static final TagKey<Item> FOODS_ONION = commonItemTag("foods/onion");
@@ -58,6 +61,7 @@ public class CommonTags {
 		public static final TagKey<Item> FOODS_DOUGH_WHEAT = commonItemTag("foods/dough/wheat");
 		public static final TagKey<Item> FOODS_PASTA = commonItemTag("foods/pasta");
 
+		public static final TagKey<Item> FOODS_RAW_MEAT = commonItemTag("foods/raw_meat");
 		public static final TagKey<Item> FOODS_RAW_BACON = commonItemTag("foods/raw_bacon");
 		public static final TagKey<Item> FOODS_RAW_BEEF = commonItemTag("foods/raw_beef");
 		public static final TagKey<Item> FOODS_RAW_CHICKEN = commonItemTag("foods/raw_chicken");
@@ -67,6 +71,7 @@ public class CommonTags {
 		public static final TagKey<Item> FOODS_RAW_COD = commonItemTag("foods/raw_cod");
 		public static final TagKey<Item> FOODS_RAW_SALMON = commonItemTag("foods/raw_salmon");
 
+		public static final TagKey<Item> FOODS_COOKED_MEAT = commonItemTag("foods/cooked_meat");
 		public static final TagKey<Item> FOODS_COOKED_BACON = commonItemTag("foods/cooked_bacon");
 		public static final TagKey<Item> FOODS_COOKED_BEEF = commonItemTag("foods/cooked_beef");
 		public static final TagKey<Item> FOODS_COOKED_CHICKEN = commonItemTag("foods/cooked_chicken");
@@ -75,6 +80,9 @@ public class CommonTags {
 		public static final TagKey<Item> FOODS_COOKED_EGG = commonItemTag("foods/cooked_egg");
 		public static final TagKey<Item> FOODS_COOKED_COD = commonItemTag("foods/cooked_cod");
 		public static final TagKey<Item> FOODS_COOKED_SALMON = commonItemTag("foods/cooked_salmon");
+
+		public static final TagKey<Item> FOODS_RAW_FISH = commonItemTag("foods/raw_fish");
+		public static final TagKey<Item> FOODS_COOKED_FISH = commonItemTag("foods/cooked_fish");
 
 		public static final TagKey<Item> TOOLS_KNIFE = commonItemTag("tools/knife");
 

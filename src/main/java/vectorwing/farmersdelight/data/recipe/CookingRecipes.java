@@ -1,7 +1,5 @@
 package vectorwing.farmersdelight.data.recipe;
 
-import io.github.tropheusj.serialization_hooks.ingredient.CombinedIngredient;
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -13,6 +11,7 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tags.CommonTags;
 import vectorwing.farmersdelight.common.tags.ConventionalTags;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
+import io.github.tropheusj.serialization_hooks.ingredient.CombinedIngredient;
 
 import java.util.function.Consumer;
 
@@ -62,7 +61,7 @@ public class CookingRecipes extends FabricRecipeProvider {
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DOG_FOOD.get(), 1, NORMAL_COOKING, MEDIUM_EXP)
 			.addIngredient(Items.ROTTEN_FLESH)
 			.addIngredient(Items.BONE_MEAL)
-			.addIngredient(CraftingRecipes.rawMeat())
+			.addIngredient(CommonTags.Items.FOODS_RAW_MEAT)
 			.addIngredient(CommonTags.Items.CROPS_RICE)
 			.unlockedByAnyIngredient(Items.ROTTEN_FLESH, Items.BONE_MEAL, ModItems.RICE.get())
 			.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
@@ -117,16 +116,13 @@ public class CookingRecipes extends FabricRecipeProvider {
 				.unlockedByAnyIngredient(Items.BEEF, Items.CARROT, Items.POTATO)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
-		var whatEverThisIngredientIs2_0 = Ingredient.of(
-			Items.GLOW_BERRIES, Items.HANGING_ROOTS, Items.GLOW_LICHEN, Items.RED_MUSHROOM, Items.BROWN_MUSHROOM
-		);
 
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BONE_BROTH.get(), 1, NORMAL_COOKING, SMALL_EXP)
 				.addIngredient(Items.BONE)
-				.addIngredient(
-					new CombinedIngredient(
-						Ingredient.of(Items.GLOW_BERRIES, Items.HANGING_ROOTS, Items.GLOW_LICHEN)/*,
-						Ingredient.of(ConventionalItemTags.MU)*/))
+				.addIngredient(new CombinedIngredient(
+					Ingredient.of(Items.GLOW_BERRIES, Items.HANGING_ROOTS, Items.GLOW_LICHEN),
+					Ingredient.of(CommonTags.Items.MUSHROOMS)
+				))
 				.unlockedByItems("has_bone", Items.BONE)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
@@ -148,7 +144,7 @@ public class CookingRecipes extends FabricRecipeProvider {
 				.addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
 				.addIngredient(Items.CARROT)
 				.addIngredient(CommonTags.Items.FOODS_LEAFY_GREEN)
-				.addIngredient(CraftingRecipes.veggieFoods())
+				.addIngredient(CommonTags.Items.FOODS_VEGETABLE)
 				.unlockedByAnyIngredient(Items.CHICKEN, Items.CARROT)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
@@ -204,7 +200,7 @@ public class CookingRecipes extends FabricRecipeProvider {
 				.addIngredient(CommonTags.Items.CROPS_ONION)
 				.addIngredient(CommonTags.Items.CROPS_ONION)
 				.addIngredient(Items.BREAD)
-				.addIngredient(Ingredient.of(Items.MILK_BUCKET, ModItems.MILK_BOTTLE.get()))
+				.addIngredient(ConventionalTags.DRINKS_MILK)
 				.unlockedByAnyIngredient(ModItems.ONION.get(), Items.BREAD, Items.MILK_BUCKET, ModItems.MILK_BOTTLE.get())
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
@@ -234,7 +230,7 @@ public class CookingRecipes extends FabricRecipeProvider {
 				.addIngredient(CommonTags.Items.CROPS_TOMATO)
 				.addIngredient(CommonTags.Items.CROPS_ONION)
 				.addIngredient(Items.BEETROOT)
-				.addIngredient(CraftingRecipes.veggieFoods())
+				.addIngredient(CommonTags.Items.FOODS_VEGETABLE)
 				.unlockedByAnyIngredient(ModItems.TOMATO.get(), ModItems.ONION.get(), Items.BEETROOT)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
@@ -248,20 +244,20 @@ public class CookingRecipes extends FabricRecipeProvider {
 			.save(output);
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.STUFFED_PUMPKIN_BLOCK.get(), 1, SLOW_COOKING, LARGE_EXP, Items.PUMPKIN)
 				.addIngredient(CommonTags.Items.CROPS_RICE)
-				.addIngredient(vectorwing.farmersdelight.common.tags.CommonTags.Items.CROPS_ONION)
+				.addIngredient(CommonTags.Items.CROPS_ONION)
 				.addIngredient(Items.BROWN_MUSHROOM)
 				.addIngredient(Items.POTATO)
 				.addIngredient(Items.SWEET_BERRIES)
-							   .addIngredient(CraftingRecipes.veggieFoods())
+				.addIngredient(CommonTags.Items.FOODS_VEGETABLE)
 				.unlockedByItems("has_pumpkin", Blocks.PUMPKIN)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.VEGETABLE_NOODLES.get(), 1, NORMAL_COOKING, MEDIUM_EXP)
 				.addIngredient(Items.CARROT)
-				.addIngredient(CraftingRecipes.mushrooms())
+				.addIngredient(CommonTags.Items.MUSHROOMS)
 				.addIngredient(CommonTags.Items.FOODS_PASTA)
 				.addIngredient(CommonTags.Items.FOODS_LEAFY_GREEN)
-							   .addIngredient(CraftingRecipes.veggieFoods())
+							   .addIngredient(CommonTags.Items.FOODS_VEGETABLE)
 				.unlockedByAnyIngredient(ModItems.RAW_PASTA.get(), Items.BROWN_MUSHROOM, Items.CARROT)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);

@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "minecraft:vegetable_skewer_from_mushroom"
+      "farmersdelight:cooked_meat_skewer_from_crafting"
     ]
   },
   "criteria": {
@@ -21,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "minecraft:vegetable_skewer_from_mushroom"
+        "recipe": "farmersdelight:cooked_meat_skewer_from_crafting"
       }
     }
   },

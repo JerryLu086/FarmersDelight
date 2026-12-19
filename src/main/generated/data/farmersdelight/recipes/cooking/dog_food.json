@@ -8,35 +8,9 @@
     {
       "item": "minecraft:bone_meal"
     },
-    [
-      {
-        "item": "minecraft:beef"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "minecraft:mutton"
-      },
-      {
-        "item": "minecraft:porkchop"
-      },
-      {
-        "item": "farmersdelight:bacon"
-      },
-      {
-        "item": "farmersdelight:minced_beef"
-      },
-      {
-        "item": "farmersdelight:chicken_cuts"
-      },
-      {
-        "item": "farmersdelight:mutton_chops"
-      }
-    ],
+    {
+      "tag": "c:foods/raw_meat"
+    },
     {
       "tag": "c:crops/rice"
     }

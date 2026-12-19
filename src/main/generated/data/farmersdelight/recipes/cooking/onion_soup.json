@@ -11,14 +11,9 @@
     {
       "item": "minecraft:bread"
     },
-    [
-      {
-        "item": "minecraft:milk_bucket"
-      },
-      {
-        "item": "farmersdelight:milk_bottle"
-      }
-    ]
+    {
+      "tag": "c:drinks/milk"
+    }
   ],
   "result": {
     "item": "farmersdelight:onion_soup"

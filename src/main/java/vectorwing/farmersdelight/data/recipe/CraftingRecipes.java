@@ -1,6 +1,5 @@
 package vectorwing.farmersdelight.data.recipe;
 
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.*;
@@ -14,6 +13,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.crafting.condition.VanillaCrateEnabledCondition;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -22,6 +22,7 @@ import vectorwing.farmersdelight.common.registry.ModRecipeSerializers;
 import vectorwing.farmersdelight.common.tags.CommonTags;
 import vectorwing.farmersdelight.common.tags.ConventionalTags;
 import vectorwing.farmersdelight.common.tags.ModItemTags;
+import io.github.tropheusj.serialization_hooks.ingredient.CombinedIngredient;
 
 import java.util.function.Consumer;
 
@@ -29,22 +30,6 @@ import static vectorwing.farmersdelight.lib.Mods.*;
 
 // Extend FabricRecipeProvider to allow conditional recipes.
 public class CraftingRecipes extends FabricRecipeProvider {
-
-	// I'm dead, this version lacks so many tags lol.
-	public static Ingredient veggieFoods() {
-		return Ingredient.of(ModItems.ONION.get(), ModItems.TOMATO.get(), Items.CARROT, Items.BEETROOT, Items.GOLDEN_CARROT, Items.POTATO);
-	}
-
-	public static Ingredient rawMeat() {
-		return Ingredient.of(
-			Items.BEEF, Items.CHICKEN, Items.CHICKEN, Items.MUTTON, Items.PORKCHOP,
-			ModItems.BACON.get(), ModItems.MINCED_BEEF.get(), ModItems.CHICKEN_CUTS.get(), ModItems.MUTTON_CHOPS.get()
-		);
-	}
-
-	public static Ingredient mushrooms() {
-		return Ingredient.of(Items.RED_MUSHROOM, Items.BROWN_MUSHROOM);
-	}
 
 	public CraftingRecipes(FabricDataGenerator dataGenerator) {
 		super(dataGenerator);
@@ -663,43 +648,43 @@ public class CraftingRecipes extends FabricRecipeProvider {
 
 		ShapelessRecipeBuilder.shapeless(ModItems.MEAT_SKEWER.get())
 			.requires(Items.STICK)
-			.requires(rawMeat())
-			.requires(rawMeat())
+			.requires(new CombinedIngredient(
+				Ingredient.of(CommonTags.Items.FOODS_RAW_MEAT),
+				Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH)
+			))
+			.requires(new CombinedIngredient(
+				Ingredient.of(CommonTags.Items.FOODS_RAW_MEAT),
+				Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH)
+			))
 			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
 			.save(output, "meat_skewer_from_meat");
-		ShapelessRecipeBuilder.shapeless(ModItems.MEAT_SKEWER.get())
-			.requires(Items.STICK)
-			.requires(Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH))
-			.requires(Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH))
-			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-			.save(output, "meat_skewer_from_fish");
 
 		// I don't even think this is what it's supposed to be, let me open an issue and ask
-		// ShapelessRecipeBuilder.shapeless(ModItems.COOKED_MEAT_SKEWER.get())
-		// 	.requires(Items.STICK)
-		// 	.requires(DefaultCustomIngredients.any(
-		// 		Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
-		// 		Ingredient.of(ConventionalItemTags.COOKED_FISH_FOODS)
-		// 	))
-		// 	.requires(DefaultCustomIngredients.any(
-		// 		Ingredient.of(ConventionalItemTags.RAW_MEAT_FOODS),
-		// 		Ingredient.of(ConventionalItemTags.COOKED_FISH_FOODS)
-		// 	))
-		// 	.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-		// 	.save(output, FARMERS_DELIGHT.path("cooked_meat_skewer_from_crafting"));
+		ShapelessRecipeBuilder.shapeless(ModItems.COOKED_MEAT_SKEWER.get())
+			.requires(Items.STICK)
+			.requires(new CombinedIngredient(
+				Ingredient.of(CommonTags.Items.FOODS_COOKED_MEAT),
+				Ingredient.of(CommonTags.Items.FOODS_COOKED_FISH)
+			))
+			.requires(new CombinedIngredient(
+				Ingredient.of(CommonTags.Items.FOODS_COOKED_MEAT),
+				Ingredient.of(CommonTags.Items.FOODS_COOKED_FISH)
+			))
+			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
+			.save(output, FARMERS_DELIGHT.path("cooked_meat_skewer_from_crafting"));
 
 		ShapelessRecipeBuilder.shapeless(ModItems.VEGETABLE_SKEWER.get())
 			.requires(Items.STICK)
-			.requires(mushrooms())
-			.requires(mushrooms())
+			.requires(new CombinedIngredient(
+				Ingredient.of(CommonTags.Items.FOODS_VEGETABLE),
+				Ingredient.of(CommonTags.Items.MUSHROOMS)
+			))
+			.requires(new CombinedIngredient(
+				Ingredient.of(CommonTags.Items.FOODS_VEGETABLE),
+				Ingredient.of(CommonTags.Items.MUSHROOMS)
+			))
 			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-			.save(output, "vegetable_skewer_from_mushroom");
-		ShapelessRecipeBuilder.shapeless(ModItems.VEGETABLE_SKEWER.get())
-			.requires(Items.STICK)
-			.requires(veggieFoods())
-			.requires(veggieFoods())
-			.unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
-			.save(output, "vegetable_skewer_from_vegetable");
+			.save(output);
 
 		ShapelessRecipeBuilder.shapeless(ModItems.EGG_SANDWICH.get())
 			.requires(Items.BREAD)
@@ -759,7 +744,7 @@ public class CraftingRecipes extends FabricRecipeProvider {
 			.pattern("###")
 			.define('#', Items.DRIED_KELP)
 			.define('R', ModItems.COOKED_RICE.get())
-			.define('X', veggieFoods())
+			.define('X', Ingredient.of(CommonTags.Items.FOODS_VEGETABLE))
 			.unlockedBy("has_dried_kelp", InventoryChangeTrigger.TriggerInstance.hasItems(Items.DRIED_KELP))
 			.save(output);
 		ShapelessRecipeBuilder.shapeless(ModItems.GRILLED_SALMON.get())

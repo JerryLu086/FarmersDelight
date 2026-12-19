@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "farmersdelight:onion",
+    "farmersdelight:tomato",
+    "minecraft:carrot",
+    "minecraft:beetroot",
+    "minecraft:golden_carrot",
+    "minecraft:potato"
+  ]
+}

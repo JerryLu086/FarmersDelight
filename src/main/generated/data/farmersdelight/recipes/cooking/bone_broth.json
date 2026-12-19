@@ -6,20 +6,19 @@
       "item": "minecraft:bone"
     },
     [
+      [
+        {
+          "item": "minecraft:glow_berries"
+        },
+        {
+          "item": "minecraft:hanging_roots"
+        },
+        {
+          "item": "minecraft:glow_lichen"
+        }
+      ],
       {
-        "item": "minecraft:glow_berries"
-      },
-      {
-        "item": "minecraft:hanging_roots"
-      },
-      {
-        "item": "minecraft:glow_lichen"
-      },
-      {
-        "item": "minecraft:red_mushroom"
-      },
-      {
-        "item": "minecraft:brown_mushroom"
+        "tag": "c:mushrooms"
       }
     ]
   ],

@@ -6,22 +6,22 @@
     },
     [
       {
-        "item": "minecraft:red_mushroom"
+        "tag": "c:foods/cooked_meat"
       },
       {
-        "item": "minecraft:brown_mushroom"
+        "tag": "c:foods/cooked_fish"
       }
     ],
     [
       {
-        "item": "minecraft:red_mushroom"
+        "tag": "c:foods/cooked_meat"
       },
       {
-        "item": "minecraft:brown_mushroom"
+        "tag": "c:foods/cooked_fish"
       }
     ]
   ],
   "result": {
-    "item": "farmersdelight:vegetable_skewer"
+    "item": "farmersdelight:cooked_meat_skewer"
   }
 }

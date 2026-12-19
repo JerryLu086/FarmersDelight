@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
+    [
+      {
+        "tag": "c:foods/vegetable"
+      },
+      {
+        "tag": "c:mushrooms"
+      }
+    ],
+    [
+      {
+        "tag": "c:foods/vegetable"
+      },
+      {
+        "tag": "c:mushrooms"
+      }
+    ]
+  ],
+  "result": {
+    "item": "farmersdelight:vegetable_skewer"
+  }
+}

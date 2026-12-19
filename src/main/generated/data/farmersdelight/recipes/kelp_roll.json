@@ -11,26 +11,9 @@
     "R": {
       "item": "farmersdelight:cooked_rice"
     },
-    "X": [
-      {
-        "item": "farmersdelight:onion"
-      },
-      {
-        "item": "farmersdelight:tomato"
-      },
-      {
-        "item": "minecraft:carrot"
-      },
-      {
-        "item": "minecraft:beetroot"
-      },
-      {
-        "item": "minecraft:golden_carrot"
-      },
-      {
-        "item": "minecraft:potato"
-      }
-    ]
+    "X": {
+      "tag": "c:foods/vegetable"
+    }
   },
   "result": {
     "item": "farmersdelight:kelp_roll"

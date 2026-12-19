@@ -33,7 +33,6 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Collectors;
 
-// TODO: Mimic CraftingContainer and make a CuttingContainer?
 public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 	public static final int MAX_RESULTS = 4;
 
@@ -181,7 +180,7 @@ public class CuttingBoardRecipe implements Recipe<CuttingBoardRecipeInput> {
 				throw new JsonParseException("Too many ingredients for cutting recipe! Please define only one ingredient");
 			} else {
 				final NonNullList<ChanceResult> results = readResults(GsonHelper.getAsJsonArray(json, "result"));
-				if (results.size() > 4) {
+				if (results.size() > MAX_RESULTS) {
 					throw new JsonParseException("Too many results for cutting recipe! The maximum quantity of unique results is " + MAX_RESULTS);
 				} else {
 					String id = GsonHelper.getAsString(json, "sound", "");

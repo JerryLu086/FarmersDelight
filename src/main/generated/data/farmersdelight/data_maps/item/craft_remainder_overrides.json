@@ -1,19 +1,19 @@
 {
   "values": {
-    "minecraft:tropical_fish_bucket": {
-      "remainder_item": "minecraft:bucket"
+    "minecraft:lingering_potion": {
+      "remainder_item": "minecraft:glass_bottle"
     },
     "minecraft:experience_bottle": {
+      "remainder_item": "minecraft:glass_bottle"
+    },
+    "minecraft:potion": {
       "remainder_item": "minecraft:glass_bottle"
     },
     "minecraft:beetroot_soup": {
       "remainder_item": "minecraft:bowl"
     },
-    "minecraft:pufferfish_bucket": {
-      "remainder_item": "minecraft:bucket"
-    },
-    "minecraft:axolotl_bucket": {
-      "remainder_item": "minecraft:bucket"
+    "minecraft:rabbit_stew": {
+      "remainder_item": "minecraft:bowl"
     },
     "minecraft:mushroom_stew": {
       "remainder_item": "minecraft:bowl"
@@ -21,25 +21,25 @@
     "minecraft:suspicious_stew": {
       "remainder_item": "minecraft:bowl"
     },
-    "minecraft:cod_bucket": {
+    "minecraft:powder_snow_bucket": {
+      "remainder_item": "minecraft:bucket"
+    },
+    "minecraft:salmon_bucket": {
       "remainder_item": "minecraft:bucket"
     },
     "minecraft:splash_potion": {
       "remainder_item": "minecraft:glass_bottle"
     },
-    "minecraft:potion": {
-      "remainder_item": "minecraft:glass_bottle"
-    },
-    "minecraft:lingering_potion": {
-      "remainder_item": "minecraft:glass_bottle"
-    },
-    "minecraft:salmon_bucket": {
+    "minecraft:cod_bucket": {
       "remainder_item": "minecraft:bucket"
     },
-    "minecraft:rabbit_stew": {
-      "remainder_item": "minecraft:bowl"
+    "minecraft:tropical_fish_bucket": {
+      "remainder_item": "minecraft:bucket"
     },
-    "minecraft:powder_snow_bucket": {
+    "minecraft:axolotl_bucket": {
+      "remainder_item": "minecraft:bucket"
+    },
+    "minecraft:pufferfish_bucket": {
       "remainder_item": "minecraft:bucket"
     }
   }

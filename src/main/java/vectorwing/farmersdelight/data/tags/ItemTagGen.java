@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider.ItemTagProvider;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tags.CommonTags;
+import vectorwing.farmersdelight.common.tags.ConventionalTags;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.tags.ModItemTags;
 import jerrylu086.backporting_lib.tags.LibraryItemTags;
@@ -72,11 +73,14 @@ public class ItemTagGen extends ItemTagProvider {
 
 	private void generateCommon() {
 
+		getOrCreateTagBuilder(CommonTags.Items.MUSHROOMS).add(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM);
+
 		getOrCreateTagBuilder(CommonTags.Items.CROPS_CABBAGE).add(ModItems.CABBAGE.get(), ModItems.CABBAGE_LEAF.get());
 		getOrCreateTagBuilder(CommonTags.Items.CROPS_ONION).add(ModItems.ONION.get());
 		getOrCreateTagBuilder(CommonTags.Items.CROPS_TOMATO).add(ModItems.TOMATO.get());
 		getOrCreateTagBuilder(CommonTags.Items.CROPS_RICE).add(ModItems.RICE.get());
 
+		getOrCreateTagBuilder(CommonTags.Items.FOODS_VEGETABLE).add(ModItems.ONION.get(), ModItems.TOMATO.get(), Items.CARROT, Items.BEETROOT, Items.GOLDEN_CARROT, Items.POTATO);
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_CABBAGE).add(ModItems.CABBAGE.get(), ModItems.CABBAGE_LEAF.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_TOMATO).add(ModItems.TOMATO.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_ONION).add(ModItems.ONION.get());
@@ -85,6 +89,21 @@ public class ItemTagGen extends ItemTagProvider {
 		getOrCreateTagBuilder(CommonTags.Items.CROPS_GRAIN).add(Items.WHEAT, ModItems.RICE.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_PASTA).add(ModItems.RAW_PASTA.get());
 		tag(CommonTags.Items.FOODS_LEAFY_GREEN).addTag(CommonTags.Items.FOODS_CABBAGE);
+
+		getOrCreateTagBuilder(CommonTags.Items.FOODS_RAW_MEAT)
+			.addTag(CommonTags.Items.FOODS_RAW_BACON)
+			.addTag(CommonTags.Items.FOODS_RAW_BEEF)
+			.addTag(CommonTags.Items.FOODS_RAW_CHICKEN)
+			.addTag(CommonTags.Items.FOODS_RAW_PORK)
+			.addTag(CommonTags.Items.FOODS_RAW_MUTTON)
+			.add(Items.RABBIT);
+
+		getOrCreateTagBuilder(CommonTags.Items.FOODS_RAW_FISH)
+			.addTag(CommonTags.Items.FOODS_RAW_COD)
+			.addTag(CommonTags.Items.FOODS_RAW_SALMON);
+		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_FISH)
+			.addTag(CommonTags.Items.FOODS_COOKED_COD)
+			.addTag(CommonTags.Items.FOODS_COOKED_SALMON);
 
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_RAW_BACON).add(ModItems.BACON.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_RAW_BEEF).add(Items.BEEF, ModItems.MINCED_BEEF.get());
@@ -95,6 +114,14 @@ public class ItemTagGen extends ItemTagProvider {
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_RAW_SALMON).add(Items.SALMON, ModItems.SALMON_SLICE.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_SAFE_RAW_FISH).forceAddTag(CommonTags.Items.FOODS_RAW_COD).forceAddTag(CommonTags.Items.FOODS_RAW_SALMON);
 
+		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_MEAT)
+			.addTag(CommonTags.Items.FOODS_COOKED_BACON)
+			.addTag(CommonTags.Items.FOODS_COOKED_BEEF)
+			.addTag(CommonTags.Items.FOODS_COOKED_CHICKEN)
+			.addTag(CommonTags.Items.FOODS_COOKED_PORK)
+			.addTag(CommonTags.Items.FOODS_COOKED_MUTTON)
+			.add(Items.COOKED_RABBIT);
+
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_BACON).add(ModItems.COOKED_BACON.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_BEEF).add(Items.COOKED_BEEF, ModItems.BEEF_PATTY.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_CHICKEN).add(Items.COOKED_CHICKEN, ModItems.COOKED_CHICKEN_CUTS.get());
@@ -103,6 +130,8 @@ public class ItemTagGen extends ItemTagProvider {
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_COD).add(Items.COOKED_COD, ModItems.COOKED_COD_SLICE.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_SALMON).add(Items.COOKED_SALMON, ModItems.COOKED_SALMON_SLICE.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_COOKED_EGG).add(ModItems.FRIED_EGG.get());
+
+		getOrCreateTagBuilder(ConventionalTags.DRINKS_MILK).add(ModItems.MILK_BOTTLE.get());
 
 		getOrCreateTagBuilder(CommonTags.Items.STORAGE_BLOCKS_CARROT).add(ModItems.CARROT_CRATE.get());
 		getOrCreateTagBuilder(CommonTags.Items.STORAGE_BLOCKS_POTATO).add(ModItems.POTATO_CRATE.get());
