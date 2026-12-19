@@ -2,7 +2,6 @@ package vectorwing.farmersdelight.common.block.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -36,6 +35,7 @@ import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.tags.CommonTags;
+import vectorwing.farmersdelight.common.tags.ModItemTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 import vectorwing.farmersdelight.lib.inventory.ItemHandler;
@@ -49,7 +49,6 @@ import java.util.Optional;
 
 public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Clearable {
 	private final ItemStackHandler inventory;
-	// private final RecipeManager.CachedCheck<CuttingBoardRecipeInput, CuttingBoardRecipe> quickCheck;
 	private ResourceLocation lastRecipeID;
 	private boolean isItemCarvingBoard;
 
@@ -57,7 +56,6 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 		super(ModBlockEntityTypes.CUTTING_BOARD.get(), pos, state);
 		inventory = createHandler();
 		isItemCarvingBoard = false;
-		// quickCheck = RecipeManager.createCheck(ModRecipeTypes.CUTTING.get());
 	}
 
     public static void init() {
@@ -195,13 +193,21 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 	}
 
 	public boolean carveToolOnBoard(ItemStack toolStack) {
-		if (toolStack.getItem() instanceof TieredItem || toolStack.getItem() instanceof TridentItem || toolStack.getItem() instanceof ShearsItem) {
-			if (addItem(toolStack) == ItemStack.EMPTY) {
-				isItemCarvingBoard = true;
-				return true;
-			}
+		if (canItemBeCarved(toolStack) && addItem(toolStack) == ItemStack.EMPTY) {
+			isItemCarvingBoard = true;
+			return true;
 		}
 		return false;
+	}
+
+	public static boolean canItemBeCarved(ItemStack toolStack) {
+		if (toolStack.is(ModItemTags.CUTTING_BOARD_NON_CARVABLE))
+			return false;
+		if (toolStack.is(ModItemTags.CUTTING_BOARD_CARVABLE))
+			return true;
+		return toolStack.getItem() instanceof TieredItem
+			|| toolStack.getItem() instanceof TridentItem
+			|| toolStack.getItem() instanceof ShearsItem;
 	}
 
 	public ItemHandler getInventory() {

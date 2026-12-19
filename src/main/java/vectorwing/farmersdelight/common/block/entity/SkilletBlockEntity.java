@@ -42,14 +42,9 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 
 	private ResourceLocation lastRecipeID;
 
-	// TODO: Evaluate if it's sensible to port recipe cached check.
-	//  I don't think it is though.
-    // private final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck;
-
     public SkilletBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.SKILLET.get(), pos, state);
         skilletStack = new ItemStack(ModItems.SKILLET.get());
-        // quickCheck = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
     }
 
     public static void cookingTick(Level level, BlockPos pos, BlockState state, SkilletBlockEntity skillet) {

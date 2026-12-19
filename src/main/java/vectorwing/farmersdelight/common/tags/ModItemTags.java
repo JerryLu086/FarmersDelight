@@ -3,7 +3,6 @@ package vectorwing.farmersdelight.common.tags;
 import net.minecraft.core.Registry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import vectorwing.farmersdelight.lib.Mods;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
@@ -34,6 +33,10 @@ public class ModItemTags {
 
 	// Items which should render in 2D, laying down flat, when placed on the Cutting Board.
 	public static final TagKey<Item> FLAT_ON_CUTTING_BOARD = create("flat_on_cutting_board");
+
+	// Whitelist and blacklist for items to be carved onto a Cutting Board, defaults to the fallback check if none are tagged to an item.
+	public static final TagKey<Item> CUTTING_BOARD_CARVABLE = create("cutting_board_carvable");
+	public static final TagKey<Item> CUTTING_BOARD_NON_CARVABLE = create("cutting_board_non_carvable");
 
 	// Items commonly used to contain products. Used by the Cooking Pot for sneak-clicking actions.
 	public static final TagKey<Item> SERVING_CONTAINERS = create("serving_containers");

@@ -78,8 +78,6 @@ public class CookingPotBlockEntity extends SyncedBlockEntity
 	private ResourceLocation lastRecipeID;
 	private boolean checkNewRecipe;
 
-	// private final RecipeManager.CachedCheck<RecipeWrapper, CookingPotRecipe> quickCheck;
-
 	public CookingPotBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntityTypes.COOKING_POT.get(), pos, state);
 		this.inventory = createHandler();
@@ -89,7 +87,6 @@ public class CookingPotBlockEntity extends SyncedBlockEntity
 		this.cookingPotData = createIntArray();
 		this.usedRecipeTracker = new Object2IntOpenHashMap<>();
 		this.checkNewRecipe = true;
-		// this.quickCheck = RecipeManager.createCheck(ModRecipeTypes.COOKING.get());
 	}
 
     public static void init() {
