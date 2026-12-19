@@ -2,11 +2,11 @@ package vectorwing.farmersdelight.common.utility;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
 
 public class GameplayUtils {
-	public static boolean isPlayerNearHeatSource(Player player, LevelReader level) {
+	public static boolean isPlayerNearHeatSource(Player player, Level level) {
 		if (player.isOnFire()) {
 			return true;
 		}

@@ -16,8 +16,8 @@ import static vectorwing.farmersdelight.lib.Mods.*;
 
 public class ItemTagGen extends ItemTagProvider {
 
-    public ItemTagGen(FabricDataGenerator dataGenerator, BlockTagProvider p) {
-        super(dataGenerator, p);
+    public ItemTagGen(FabricDataGenerator dataGenerator, BlockTagProvider blockTagProvider) {
+        super(dataGenerator, blockTagProvider);
     }
 
     @Override
@@ -34,11 +34,12 @@ public class ItemTagGen extends ItemTagProvider {
 		getOrCreateTagBuilder(ItemTags.PIGLIN_LOVED).add(ModItems.GOLDEN_KNIFE.get());
 		getOrCreateTagBuilder(ItemTags.SIGNS).addTag(ModItemTags.CANVAS_SIGNS);
 		copy(BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS);
-		// getOrCreateTagBuilder(net.minecraft.tags.ItemTags.VILLAGER_PLANTABLE_SEEDS)
-		// 	.add(ModItems.CABBAGE_SEEDS.get())
-		// 	.add(ModItems.TOMATO_SEEDS.get())
-		// 	.add(ModItems.ONION.get());
-		// TODO: Move
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.VILLAGER_PLANTABLE_SEEDS)
+			.add(ModItems.CABBAGE_SEEDS.get())
+			.add(ModItems.TOMATO_SEEDS.get())
+			.add(ModItems.ONION.get())
+		;
+
 		getOrCreateTagBuilder(LibraryItemTags.Vanilla.MEAT)
 			.add(ModItems.MINCED_BEEF.get())
 			.add(ModItems.BEEF_PATTY.get())
@@ -50,25 +51,46 @@ public class ItemTagGen extends ItemTagProvider {
 			.add(ModItems.COOKED_MUTTON_CHOPS.get())
 			.add(ModItems.HAM.get())
 			.add(ModItems.SMOKED_HAM.get())
-			.add(ModItems.DOG_FOOD.get());
+			.add(ModItems.DOG_FOOD.get())
+
+		;
+
 		getOrCreateTagBuilder(LibraryItemTags.Vanilla.CAT_FOOD)
 			.add((ModItems.SALMON_SLICE.get()))
-			.add((ModItems.COD_SLICE.get()));
-		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.CHICKEN_FOOD)
-		// 	.add(ModItems.CABBAGE_SEEDS.get())
-		// 	.add(ModItems.TOMATO_SEEDS.get())
-		// 	.add(ModItems.RICE.get());
-		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.PIG_FOOD)
-		// 	.add(ModItems.CABBAGE.get())
-		// 	.add(ModItems.TOMATO.get());
-		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.RABBIT_FOOD)
-		// 	.add(ModItems.CABBAGE.get());
-		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.PARROT_FOOD)
-		// 	.add(ModItems.CABBAGE_SEEDS.get())
-		// 	.add(ModItems.TOMATO_SEEDS.get())
-		// 	.add(ModItems.RICE.get());
-		// getOrCreateTagBuilder(LibraryItemTags.Vanilla.HORSE_TEMPT_ITEMS)
-		// 	.add(ModItems.HORSE_FEED.get());
+			.add((ModItems.COD_SLICE.get()))
+
+		;
+
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.CHICKEN_FOOD)
+			.add(ModItems.CABBAGE_SEEDS.get())
+			.add(ModItems.TOMATO_SEEDS.get())
+			.add(ModItems.RICE.get())
+
+		;
+
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.PIG_FOOD)
+			.add(ModItems.CABBAGE.get())
+			.add(ModItems.TOMATO.get())
+
+		;
+
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.RABBIT_FOOD)
+			.add(ModItems.CABBAGE.get())
+
+		;
+
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.PARROT_FOOD)
+			.add(ModItems.CABBAGE_SEEDS.get())
+			.add(ModItems.TOMATO_SEEDS.get())
+			.add(ModItems.RICE.get())
+
+		;
+
+		getOrCreateTagBuilder(LibraryItemTags.Vanilla.HORSE_TEMPT_ITEMS)
+			.add(ModItems.HORSE_FEED.get())
+
+		;
+
 	}
 
 	private void generateCommon() {

@@ -36,15 +36,6 @@ public class FarmersDelightClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.COOKING_POT.get(), CookingPotScreen::new);
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.SKILLET.get(), new SkilletItemRenderer());
 
-        // Obscure Fabric event to the rescue!
-		// FIXME: Mixin time, or uh, possibly just a backport in the lib, I dunno.
-        // ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> {
-        //     if (player != null && !player.isSpectator() && player.isUsingItem() && player.getUseItem().getItem() instanceof SkilletItem && clickCount != 0 && !player.getUseItem().has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get())) {
-        //         ClientPlayNetworking.send(FlipSkilletPayload.INSTANCE);
-        //     }
-        //     return false;
-        // });
-
         // render type stuff
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(),
 			ModBlocks.TOMATO_CROP_ON_ROPE.get(),

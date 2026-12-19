@@ -1,8 +1,13 @@
 package vectorwing.farmersdelight.client.renderer;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.block.model.ItemTransforms.TransformType;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
@@ -10,6 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.DynamicItemRenderer;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 
 public class SkilletItemRenderer implements DynamicItemRenderer {
@@ -71,8 +78,20 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 			pose.translate(0F, 0, -1);
 			pose.translate(0, 0, -Mth.sin(animation * Mth.PI) * 0.2);
 		}
-		mc.getBlockRenderer().renderSingleBlock(state, pose, buffer, packedLight, packedOverlay);
-
+		renderBlockWithFoil(mc, stack, state, pose, buffer, packedLight, packedOverlay);
 		pose.popPose();
+	}
+
+	private void renderBlockWithFoil(Minecraft mc, ItemStack skilletStack, BlockState state, PoseStack pose,
+									 MultiBufferSource buffer, int packedLight, int packedOverlay) {
+		BlockRenderDispatcher blockRenderer = mc.getBlockRenderer();
+		BakedModel bakedModel = blockRenderer.getBlockModel(state);
+		int i = mc.getBlockColors().getColor(state, null, null, 0);
+		float r = (i >> 16 & 0xFF) / 255.0F;
+		float g = (i >> 8 & 0xFF) / 255.0F;
+		float b = (i & 0xFF) / 255.0F;
+		blockRenderer.getModelRenderer().renderModel(pose.last(),
+			ItemRenderer.getFoilBuffer(buffer, ItemBlockRenderTypes.getRenderType(state, false), true, skilletStack.hasFoil()),
+			state, bakedModel, r, g, b, packedLight, packedOverlay);
 	}
 }

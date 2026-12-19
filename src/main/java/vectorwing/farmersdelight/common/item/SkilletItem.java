@@ -156,7 +156,7 @@ public class SkilletItem extends BlockItem {
 					player.displayClientMessage(TextUtils.item("skillet.underwater"), true);
 					return InteractionResultHolder.pass(skilletStack);
 				}
-				ItemStack cookingStack = new ItemStack(ingredientStack.getItem());
+				ItemStack cookingStack = ingredientStack.split(1);
 				tag.put(SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
 				tag.putInt(COOKING_TIME_LENGTH, recipe.get().getCookingTime());
 				player.startUsingItem(hand);
@@ -215,7 +215,10 @@ public class SkilletItem extends BlockItem {
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-		if (entity instanceof Player player) {
+		var tag = stack.getOrCreateTag();
+		if (entity instanceof Player player && tag.contains(SKILLET_INGREDIENT)) {
+			player.getInventory().placeItemBackInInventory(
+				ItemStack.of(stack.getOrCreateTag().getCompound(SKILLET_INGREDIENT)));
 			this.clearSkillet(stack, player);
 		}
 	}
