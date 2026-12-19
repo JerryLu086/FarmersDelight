@@ -211,20 +211,26 @@ public class SkilletItem extends BlockItem
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 		if (entity instanceof Player player) {
+			InteractionHand hand = player.getUsedItemHand();
+			InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+			ItemStack ingredientStack = player.getItemInHand(otherHand);
 			ItemStackWrapper storedStack = stack.getOrDefault(ModDataComponents.SKILLET_INGREDIENT, ItemStackWrapper.EMPTY);
 			if (!storedStack.getStack().isEmpty()) {
-				ItemStack cookingStack = storedStack.getStack();
-				Optional<RecipeHolder<CampfireCookingRecipe>> cookingRecipe = RecipeUtils.getCampfireCookingRecipe(cookingStack, level);
+				if (storedStack.getStack().getItem().equals(ingredientStack.getItem())) {
+					ItemStack cookingStack = storedStack.getStack();
+					Optional<RecipeHolder<CampfireCookingRecipe>> cookingRecipe = RecipeUtils.getCampfireCookingRecipe(cookingStack, level);
 
-				cookingRecipe.ifPresent((recipe) -> {
-					ItemStack resultStack = recipe.value().assemble(new SingleRecipeInput(cookingStack), level.registryAccess());
-					if (!player.getInventory().add(resultStack)) {
-						player.drop(resultStack, false);
-					}
-					if (player instanceof ServerPlayer) {
-						CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer) player, stack);
-					}
-				});
+					cookingRecipe.ifPresent((recipe) -> {
+						ingredientStack.shrink(1);
+						ItemStack resultStack = recipe.value().assemble(new SingleRecipeInput(cookingStack), level.registryAccess());
+						if (!player.getInventory().add(resultStack)) {
+							player.drop(resultStack, false);
+						}
+						if (player instanceof ServerPlayer) {
+							CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer) player, stack);
+						}
+					});
+				}
 				stack.remove(ModDataComponents.SKILLET_INGREDIENT);
 				stack.remove(ModDataComponents.COOKING_TIME_LENGTH);
 				stack.remove(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
