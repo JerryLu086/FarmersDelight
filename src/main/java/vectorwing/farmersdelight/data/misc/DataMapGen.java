@@ -85,9 +85,9 @@ public class DataMapGen implements DataProvider {
 			}
 		});
 
-		elements.entrySet().forEach(x -> {
+		elements.forEach((key, value) -> {
 			try {
-				DataProvider.save(GSON, cache, x.getValue(), getOutputPath(new ResourceLocation("farmersdelight", x.getKey())));
+				DataProvider.save(GSON, cache, value, getOutputPath(new ResourceLocation("farmersdelight", key)));
 			} catch (IOException e) {
 				throw new RuntimeException(e);
 			}
