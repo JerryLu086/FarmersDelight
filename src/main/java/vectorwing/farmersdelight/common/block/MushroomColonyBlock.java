@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalItemTags;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
-import vectorwing.farmersdelight.common.utility.SoilUtils;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 import vectorwing.farmersdelight.lib.ItemAbility;
 
 import java.util.Random;
@@ -109,12 +109,8 @@ public class MushroomColonyBlock extends BushBlock implements BonemealableBlock 
 	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
 		BlockPos floorPos = pos.below();
 		BlockState floorState = level.getBlockState(floorPos);
-		if (floorState.is(BlockTags.MUSHROOM_GROW_BLOCK)) {
+		if (floorState.is(BlockTags.MUSHROOM_GROW_BLOCK) || floorState.is(FDRefabricatedTags.Blocks.GROWS_MUSHROOM_COLONIES)) {
 			return true;
-		} else if (state.is(this) && floorState.getBlock() instanceof RichSoilBlock) {
-			return SoilUtils.isAbleToPlaceRichSoil(this);
-		} else if (state.is(this) && floorState.getBlock() instanceof RichSoilFarmlandBlock) {
-			return SoilUtils.isAbleToPlaceRichSoilFarmland(this);
 		} else {
 			return level.getRawBrightness(pos, 0) < PLACING_LIGHT_LEVEL && this.mayPlaceOn(state, level, pos);
 		}

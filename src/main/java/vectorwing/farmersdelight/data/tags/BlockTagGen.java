@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider.BlockTagPro
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.tags.CommonTags;
 import vectorwing.farmersdelight.common.tags.ModBlockTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 import jerrylu086.backporting_lib.tags.LibraryBlockTags;
 
 import static vectorwing.farmersdelight.lib.Mods.*;
@@ -151,6 +152,7 @@ public class BlockTagGen extends BlockTagProvider {
 				ModBlocks.RICH_SOIL.get()
 			)
 		;
+
 		getOrCreateTagBuilder(BlockTags.CROPS)
 			.add(
 				ModBlocks.CABBAGE_CROP.get(),
@@ -309,6 +311,17 @@ public class BlockTagGen extends BlockTagProvider {
 				ModBlocks.WILD_ONIONS.get(),
 				ModBlocks.WILD_RICE.get()
 			)
+		;
+
+		getOrCreateTagBuilder(FDRefabricatedTags.Blocks.GROWS_WILD_CROPS)
+			.forceAddTag(LibraryBlockTags.Vanilla.SUBSTRATE_OVERWORLD)
+			.forceAddTag(BlockTags.SAND)
+
+		;
+
+		getOrCreateTagBuilder(FDRefabricatedTags.Blocks.GROWS_MUSHROOM_COLONIES)
+			.add(ModBlocks.RICH_SOIL.get())
+
 		;
 
 		getOrCreateTagBuilder(ModBlockTags.CABINETS_WOODEN)
@@ -513,6 +526,11 @@ public class BlockTagGen extends BlockTagProvider {
 			.add(ModBlocks.TOMATO_CROP.get())
 			.add(ModBlocks.ONION_CROP.get())
 			.add(ModBlocks.RICE_CROP.get())
+
+		;
+
+		getOrCreateTagBuilder(LibraryBlockTags.Vanilla.GROWS_CROPS)
+			.add(ModBlocks.RICH_SOIL_FARMLAND.get())
 
 		;
 

@@ -78,8 +78,6 @@ repositories {
                 "io.github.fabricators_of_create", // Porting Lib
                 "io.github.tropheusj", // Milk Lib, Dripstone Fluid Lib, Serialization Hooks
                 "me.alphamode", // Forge Tags
-                "slimeknights.tconstruct", // Hephaestus
-                "slimeknights.mantle", // Mantle
             ].each { includeGroup(it) }
         }
     }
@@ -87,12 +85,6 @@ repositories {
         url = "https://modmaven.dev"
         content {
             includeGroup "com.jozufozu.flywheel" // Flywheel
-        }
-    }
-    maven {
-        url = "https://maven.wispforest.io/releases/"
-        content {
-            includeGroup "me.alphamode" // Star Fluid
         }
     }
     maven {
@@ -112,17 +104,6 @@ repositories {
         }
     }
     maven {
-        url = "https://maven.ladysnake.org/releases"
-        content {
-            [
-                "com.github.Chocohead", // Fabric ASM
-                "dev.onyxstudios.cardinal-components-api", // Cardinal Components
-                "io.github.ladysnake", // Satin
-                "com.github.AlphaMode", // Fake Config
-            ].each { includeGroup(it) }
-        }
-    }
-    maven {
         url = "https://maven.jamieswhiteshirt.com/libs-release"
         content {
             includeGroup "com.jamieswhiteshirt" // Reach Entity Attributes
@@ -132,25 +113,18 @@ repositories {
         url = "https://maven.terraformersmc.com/releases/"
         content {
             [
-                "dev.emi", // Trinkets, EMI
                 "com.terraformersmc", // Mod Menu
             ].each { includeGroup(it) }
         }
     }
     maven {
-        // Mainly Farmer's Delight, Ad Astra, Another Furniture, C:C&A, KubeJS, Shader ID Dual-Patcher, with other mods for testing.
+        // In-dev QoLs, probably used for library in the future.
         url = "https://api.modrinth.com/maven"
     }
     maven {
         url = "https://maven.bawnorton.com/releases"
         content {
             includeGroup "com.github.bawnorton.mixinsquared" // Mixin Squared
-        }
-    }
-    maven {
-        url = "https://maven.blamejared.com/"
-        content {
-            includeGroup "mezz.jei" // JEI
         }
     }
     flatDir {

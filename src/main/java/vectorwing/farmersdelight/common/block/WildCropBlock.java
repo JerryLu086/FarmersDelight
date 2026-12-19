@@ -16,6 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import jerrylu086.backporting_lib.tags.LibraryBlockTags;
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
 
 import java.util.Random;
 
@@ -32,10 +33,9 @@ public class WildCropBlock extends FlowerBlock implements BonemealableBlock {
 		return SHAPE;
 	}
 
-	// TODO: A tag for this like FDRF did.
 	@Override
 	public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.is(LibraryBlockTags.Vanilla.SUBSTRATE_OVERWORLD) || state.is(BlockTags.SAND);
+		return state.is(FDRefabricatedTags.Blocks.GROWS_WILD_CROPS);
 	}
 
 	@Override

@@ -25,8 +25,5 @@ Heheheha
 Nah you don't, get out.
 
 ### TODO:
-- Path finding node method (lib)
 - Tomato projectile DFU message suppression (well seems like you can't?)
-- Dump rich soil survive tag
 - Create recipe gen? or actually unnecessary?
-- Gradle cleanup

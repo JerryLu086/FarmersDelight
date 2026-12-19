@@ -31,14 +31,7 @@
     "refabricated.RecipeBookSettingsMixin",
     "refabricated.ReloadableServerResourcesMixin",
     "refabricated.ServerRecipeBookMixin",
-    "refabricated.WalkNodeEvaluatorMixin",
-    "vegetations.BushBlockMixin",
-    "vegetations.CactusBlockMixin",
-    "vegetations.CropBlockMixin",
-    "vegetations.DoublePlantBlockMixin",
-    "vegetations.MushroomBlockMixin",
-    "vegetations.StemBlockMixin",
-    "vegetations.SugarCaneBlockMixin"
+    "refabricated.WalkNodeEvaluatorMixin"
   ],
   "client": [
     "LevelRendererMixin",

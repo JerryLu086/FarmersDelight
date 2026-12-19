@@ -24,6 +24,9 @@ import net.minecraft.world.level.material.Fluids;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 import org.jetbrains.annotations.Nullable;
+
+import vectorwing.farmersdelight.lib.FDRefabricatedTags;
+
 import java.util.Random;
 
 public class WildRiceBlock extends DoublePlantBlock implements SimpleWaterloggedBlock, BonemealableBlock {
@@ -50,8 +53,8 @@ public class WildRiceBlock extends DoublePlantBlock implements SimpleWaterlogged
 	}
 
 	@Override
-	public boolean mayPlaceOn(BlockState state, BlockGetter getter, BlockPos pos) {
-		return state.is(BlockTags.DIRT) || state.is(BlockTags.SAND);
+	public boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+		return state.is(FDRefabricatedTags.Blocks.GROWS_WILD_CROPS);
 	}
 
 	@Override
