@@ -18,8 +18,9 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import java.util.Random;
 
 public class HangingTomatoBlock extends TomatoBlock {
+
 	public HangingTomatoBlock(Properties properties) {
-		super(properties, false);
+		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(getAgeProperty(), 0));
 	}
 
@@ -48,20 +49,20 @@ public class HangingTomatoBlock extends TomatoBlock {
 		return PushReaction.NORMAL;
 	}
 
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		builder.add(VINE_AGE);
+	}
+
 	public boolean placeRope(Level level, BlockPos pos) {
 		Block configuredRopeBlock = Registry.BLOCK.get(new ResourceLocation(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()));
 		if (configuredRopeBlock == null) {
 			configuredRopeBlock = ModBlocks.ROPE.get();
 		}
 		BlockState finalRopeState = configuredRopeBlock.equals(ModBlocks.ROPE.get())
-				? RopeBlock.getStateWithConnections(ModBlocks.ROPE.get().defaultBlockState(), level, pos, Direction.UP)
-				: configuredRopeBlock.defaultBlockState();
+			? RopeBlock.getStateWithConnections(ModBlocks.ROPE.get().defaultBlockState(), level, pos, Direction.UP)
+			: configuredRopeBlock.defaultBlockState();
 
 		return level.setBlock(pos, finalRopeState, level.isClientSide ? 11 : 3);
-	}
-
-	@Override
-	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(VINE_AGE);
 	}
 }

@@ -51,10 +51,7 @@
       "conditions": [
         {
           "condition": "minecraft:block_state_property",
-          "block": "farmersdelight:tomatoes",
-          "properties": {
-            "ropelogged": "false"
-          }
+          "block": "farmersdelight:tomatoes"
         }
       ]
     },

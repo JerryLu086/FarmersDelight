@@ -47,10 +47,12 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 		dropSelf(ModBlocks.STOVE.get());
 		dropNamedContainer(ModBlocks.WOODEN_BASKET.get());
 		dropNamedContainer(ModBlocks.BAMBOO_BASKET.get());
-		add(ModBlocks.COOKING_POT.get(), (block) -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block).apply(CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
-																																																								   .copy("CustomName", "BlockEntityTag.CustomName")
-																																																								   .copy("Inventory", "BlockEntityTag.Inventory")
-				)))));
+		add(ModBlocks.COOKING_POT.get(), block ->
+			LootTable.lootTable().withPool(applyExplosionCondition(block,
+				LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block).apply(
+					CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
+								   .copy("CustomName", "BlockEntityTag.CustomName")
+								   .copy("Inventory", "BlockEntityTag.Inventory"))))));
 		add(ModBlocks.SKILLET.get(), block -> LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
 				.add(LootItem.lootTableItem(block).apply(CopySkilletFunction.builder())))));
 		dropSelf(ModBlocks.CUTTING_BOARD.get());
@@ -81,8 +83,7 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 				.withPool(LootPool.lootPool()
 						.setRolls(ConstantValue.exactly(1.0F))
 						.add(LootItem.lootTableItem(ModItems.TOMATO_SEEDS.get()))
-						.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-								.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TomatoBlock.ROPELOGGED, false))))
+						.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)))
 				.withPool(LootPool.lootPool()
 						.setRolls(ConstantValue.exactly(1.0F))
 						.add(LootItem.lootTableItem(ModItems.ROTTEN_TOMATO.get()))
@@ -120,7 +121,6 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 		add(ModBlocks.WILD_CABBAGES.get(), block -> wildCrop(block, ModItems.CABBAGE.get(), ModItems.CABBAGE_SEEDS.get()));
 		add(ModBlocks.WILD_CARROTS.get(), block -> wildCropNoSeeds(block, Items.CARROT));
 		add(ModBlocks.WILD_ONIONS.get(), block -> wildCropNoSeeds(block, ModItems.ONION.get())
-				//onions drop alliums too
 				.withPool(LootPool.lootPool()
 						.setRolls(ConstantValue.exactly(1.0F))
 						.add(LootItem.lootTableItem(Items.ALLIUM))
@@ -211,9 +211,8 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 
 		dropSelf(ModBlocks.CANVAS_RUG.get());
 		dropSelf(ModBlocks.TATAMI.get());
-		add(ModBlocks.FULL_TATAMI_MAT.get(), block -> LootTable.lootTable().withPool(this.applyExplosionCondition(block, LootPool.lootPool()
-				.setRolls(ConstantValue.exactly(1.0F))
-				.add(LootItem.lootTableItem(block)
+		add(ModBlocks.FULL_TATAMI_MAT.get(), block ->
+				LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(block)
 						.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
 								.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TatamiMatBlock.PART, BedPart.HEAD)))))));
 		dropSelf(ModBlocks.HALF_TATAMI_MAT.get());
@@ -262,13 +261,11 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 								.apply(SetItemCountFunction.setCount(ConstantValue.exactly(4.0F)))
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
 										.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MushroomColonyBlock.COLONY_AGE, 2))),
-						//fully grown should only drop mushrooms if not harvested by shears
 						LootItem.lootTableItem(mushroom)
 								.apply(SetItemCountFunction.setCount(ConstantValue.exactly(5.0F)))
 								.when(CanItemPerformAbility.builder(ItemAbility.SHEARS_HARVEST).invert())
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
 										.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(MushroomColonyBlock.COLONY_AGE, 3))),
-						//if broken with shears at max age, drop self
 						LootItem.lootTableItem(block)
 								.when(CanItemPerformAbility.builder(ItemAbility.SHEARS_HARVEST))
 								.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
@@ -277,7 +274,7 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 
 	protected LootTable.Builder createCropDrops(Block block, Item cropItem, Item seeds) {
 		LootItemCondition.Builder maxAgeCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
-		return this.applyExplosionDecay(block, LootTable.lootTable()
+		return applyExplosionDecay(block, LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 						.add(LootItem.lootTableItem(cropItem)
 								.when(maxAgeCondition)
@@ -290,7 +287,7 @@ public class BlockLootGen extends FabricBlockLootTableProvider {
 
 	protected LootTable.Builder createSeedlessCropDrops(Block block, Item cropItem) {
 		LootItemCondition.Builder maxAgeCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
-		return this.applyExplosionDecay(block, LootTable.lootTable()
+		return applyExplosionDecay(block, LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 						.add(LootItem.lootTableItem(cropItem)))
 				.withPool(LootPool.lootPool()

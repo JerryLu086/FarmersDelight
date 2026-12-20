@@ -11,14 +11,6 @@ import net.minecraft.world.level.Level;
 
 public class DrinkableItem extends ConsumableItem {
 
-	public DrinkableItem(Properties properties) {
-		super(properties);
-	}
-
-	public DrinkableItem(Properties properties, boolean hasFoodEffectTooltip) {
-		super(properties, hasFoodEffectTooltip);
-	}
-
 	public DrinkableItem(Properties properties, boolean hasPotionEffectTooltip, boolean hasCustomTooltip) {
 		super(properties, hasPotionEffectTooltip, hasCustomTooltip);
 	}
@@ -28,7 +20,6 @@ public class DrinkableItem extends ConsumableItem {
 		return UseAnim.DRINK;
 	}
 
-	// FIXME: Why?
 	@Override
 	public int getUseDuration(ItemStack stack) {
 		return 32;

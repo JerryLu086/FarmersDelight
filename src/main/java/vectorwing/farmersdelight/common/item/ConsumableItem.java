@@ -32,12 +32,6 @@ public class ConsumableItem extends Item {
 		this.hasCustomTooltip = false;
 	}
 
-	public ConsumableItem(Properties properties, boolean hasFoodEffectTooltip) {
-		super(properties);
-		this.hasFoodEffectTooltip = hasFoodEffectTooltip;
-		this.hasCustomTooltip = false;
-	}
-
 	public ConsumableItem(Properties properties, boolean hasFoodEffectTooltip, boolean hasCustomTooltip) {
 		super(properties);
 		this.hasFoodEffectTooltip = hasFoodEffectTooltip;

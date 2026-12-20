@@ -7,67 +7,16 @@
     },
     [
       {
-        "item": "minecraft:beef"
+        "tag": "c:foods/raw_meat"
       },
       {
-        "item": "minecraft:chicken"
+        "tag": "c:foods/safe_raw_fish"
       },
       {
-        "item": "minecraft:chicken"
+        "tag": "c:foods/vegetable"
       },
       {
-        "item": "minecraft:mutton"
-      },
-      {
-        "item": "minecraft:porkchop"
-      },
-      {
-        "item": "farmersdelight:bacon"
-      },
-      {
-        "item": "farmersdelight:minced_beef"
-      },
-      {
-        "item": "farmersdelight:chicken_cuts"
-      },
-      {
-        "item": "farmersdelight:mutton_chops"
-      },
-      {
-        "item": "farmersdelight:salmon_slice"
-      },
-      {
-        "item": "farmersdelight:cod_slice"
-      },
-      {
-        "item": "minecraft:cod"
-      },
-      {
-        "item": "minecraft:salmon"
-      },
-      {
-        "item": "farmersdelight:onion"
-      },
-      {
-        "item": "farmersdelight:tomato"
-      },
-      {
-        "item": "minecraft:carrot"
-      },
-      {
-        "item": "minecraft:beetroot"
-      },
-      {
-        "item": "minecraft:golden_carrot"
-      },
-      {
-        "item": "minecraft:potato"
-      },
-      {
-        "item": "minecraft:red_mushroom"
-      },
-      {
-        "item": "minecraft:brown_mushroom"
+        "tag": "c:mushrooms"
       }
     ]
   ],

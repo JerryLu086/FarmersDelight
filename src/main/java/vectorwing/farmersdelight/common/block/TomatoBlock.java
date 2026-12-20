@@ -3,8 +3,6 @@ package vectorwing.farmersdelight.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -15,11 +13,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -33,20 +29,13 @@ import vectorwing.farmersdelight.common.tags.ModBlockTags;
 import org.jetbrains.annotations.Nullable;
 import java.util.Random;
 
-@SuppressWarnings("deprecation")
 public class TomatoBlock extends CropBlock {
 	public static final IntegerProperty VINE_AGE = BlockStateProperties.AGE_3;
-	// Hmm hard decision, considering I'm on 1.18, removing this is like now or never.
-	public static final BooleanProperty ROPELOGGED = BooleanProperty.create("ropelogged");
 	private static final VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D);
 
 	public TomatoBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(getAgeProperty(), 0).setValue(ROPELOGGED, false));
-	}
-
-	protected TomatoBlock(Properties properties, boolean dummy) {
-		super(properties);
+		registerDefaultState(stateDefinition.any().setValue(getAgeProperty(), 0));
 	}
 
 	@Override
@@ -72,6 +61,7 @@ public class TomatoBlock extends CropBlock {
 		}
 	}
 
+	@Override
 	public boolean isRandomlyTicking(BlockState state) {
 		return true;
 	}
@@ -80,31 +70,22 @@ public class TomatoBlock extends CropBlock {
 	public void tick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
 		if (!state.canSurvive(level, pos)) {
 			level.destroyBlock(pos, true);
-			if (state.getValue(TomatoBlock.ROPELOGGED)) {
-				destroyAndPlaceRope(level, pos);
-			}
 		}
 	}
 
 	@Override
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
-        if (!level.hasChunksAt(pos.offset(-1, -1 , -1), pos.offset(1, 1, 1))) return;
-
-		// TODO: Remove this conversion, as well as the ropelogged state, in future versions.
-		if (state.is(ModBlocks.TOMATO_CROP.get()) && state.getValue(ROPELOGGED)) {
-			level.setBlockAndUpdate(pos, ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState().setValue(VINE_AGE, this.getAge(state)));
-			return;
-		}
-
-		if (level.getRawBrightness(pos, 0) >= 9) {
-			int age = this.getAge(state);
-			if (age < this.getMaxAge()) {
-				float speed = 5.0f;
-				if (random.nextInt((int) (25.0F / speed) + 1) == 0) {
-					level.setBlock(pos, state.setValue(getAgeProperty(), age + 1), 2);
+		if (level.hasChunksAt(pos.offset(-1, -1 , -1), pos.offset(1, 1, 1))) {
+			if (level.getRawBrightness(pos, 0) >= 9) {
+				int age = this.getAge(state);
+				if (age < this.getMaxAge()) {
+					float speed = 5.0f;
+					if (random.nextInt((int) (25.0F / speed) + 1) == 0) {
+						level.setBlock(pos, state.setValue(getAgeProperty(), age + 1), 2);
+					}
 				}
+				climbRopeAbove(level, pos);
 			}
-			climbRopeAbove(level, pos);
 		}
 	}
 
@@ -135,7 +116,7 @@ public class TomatoBlock extends CropBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(VINE_AGE, ROPELOGGED);
+		builder.add(VINE_AGE);
 	}
 
 	protected int getMaxHeight() {
@@ -266,24 +247,5 @@ public class TomatoBlock extends CropBlock {
 		}
 
 		return state;
-	}
-
-	@Deprecated(forRemoval = true)
-	@Override
-	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack stack) {
-		super.playerDestroy(level, player, pos, state, blockEntity, stack);
-		if (state.hasProperty(TomatoBlock.ROPELOGGED) && state.getValue(TomatoBlock.ROPELOGGED)) {
-			destroyAndPlaceRope(level, pos);
-		}
-	}
-
-	/**
-	 * Deprecated - This block will no longer use its ropelogged state. Refer to HangingTomatoBlock instead.
-	 */
-	@Deprecated(forRemoval = true)
-	public static void destroyAndPlaceRope(Level level, BlockPos pos) {
-		Block configuredRopeBlock = Registry.BLOCK.get(new ResourceLocation(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()));
-		Block finalRopeBlock = configuredRopeBlock != null ? configuredRopeBlock : ModBlocks.ROPE.get();
-		level.setBlockAndUpdate(pos, finalRopeBlock.defaultBlockState());
 	}
 }

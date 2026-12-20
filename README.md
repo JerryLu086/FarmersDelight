@@ -25,5 +25,7 @@ Heheheha
 Nah you don't, get out.
 
 ### TODO:
-- Tomato projectile DFU message suppression (well seems like you can't?)
 - Create recipe gen? or actually unnecessary?
+- Datagen cleanup
+- Skillet changes & hide offhand item
+- Maybe datagen for worldgen features?

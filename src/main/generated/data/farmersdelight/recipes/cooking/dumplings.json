@@ -13,22 +13,13 @@
     },
     [
       {
-        "item": "farmersdelight:chicken_cuts"
+        "tag": "c:foods/raw_chicken"
       },
       {
-        "item": "minecraft:chicken"
+        "tag": "c:foods/raw_pork"
       },
       {
-        "item": "farmersdelight:bacon"
-      },
-      {
-        "item": "minecraft:porkchop"
-      },
-      {
-        "item": "farmersdelight:minced_beef"
-      },
-      {
-        "item": "minecraft:beef"
+        "tag": "c:foods/raw_beef"
       },
       {
         "item": "minecraft:brown_mushroom"

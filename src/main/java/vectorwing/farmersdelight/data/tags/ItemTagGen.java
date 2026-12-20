@@ -108,6 +108,7 @@ public class ItemTagGen extends ItemTagProvider {
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_ONION).add(ModItems.ONION.get());
 
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_DOUGH_WHEAT).add(ModItems.WHEAT_DOUGH.get());
+		getOrCreateTagBuilder(CommonTags.Items.FOODS_DOUGH).forceAddTag(CommonTags.Items.FOODS_DOUGH_WHEAT);
 		getOrCreateTagBuilder(CommonTags.Items.CROPS_GRAIN).add(Items.WHEAT, ModItems.RICE.get());
 		getOrCreateTagBuilder(CommonTags.Items.FOODS_PASTA).add(ModItems.RAW_PASTA.get());
 		tag(CommonTags.Items.FOODS_LEAFY_GREEN).addTag(CommonTags.Items.FOODS_CABBAGE);

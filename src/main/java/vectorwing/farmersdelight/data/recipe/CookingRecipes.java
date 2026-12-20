@@ -116,7 +116,6 @@ public class CookingRecipes extends FabricRecipeProvider {
 				.unlockedByAnyIngredient(Items.BEEF, Items.CARROT, Items.POTATO)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
-
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.BONE_BROTH.get(), 1, NORMAL_COOKING, SMALL_EXP)
 				.addIngredient(Items.BONE)
 				.addIngredient(new CombinedIngredient(
@@ -126,20 +125,17 @@ public class CookingRecipes extends FabricRecipeProvider {
 				.unlockedByItems("has_bone", Items.BONE)
 				.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 				.save(output);
-
-		var whatEverThisIngredientIs = Ingredient.of(
-			Items.BEEF, Items.CHICKEN, Items.CHICKEN, Items.MUTTON, Items.PORKCHOP,
-			ModItems.BACON.get(), ModItems.MINCED_BEEF.get(), ModItems.CHICKEN_CUTS.get(), ModItems.MUTTON_CHOPS.get(),
-			ModItems.SALMON_SLICE.get(), ModItems.COD_SLICE.get(), Items.COD, Items.SALMON,
-			ModItems.ONION.get(), ModItems.TOMATO.get(), Items.CARROT, Items.BEETROOT, Items.GOLDEN_CARROT, Items.POTATO, Items.RED_MUSHROOM, Items.BROWN_MUSHROOM
-		);
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CABBAGE_ROLLS.get(), 1, FAST_COOKING, SMALL_EXP)
 				.addIngredient(CommonTags.Items.CROPS_CABBAGE)
-				.addIngredient(whatEverThisIngredientIs)
+				.addIngredient(new CombinedIngredient(
+					Ingredient.of(CommonTags.Items.FOODS_RAW_MEAT),
+					Ingredient.of(CommonTags.Items.FOODS_SAFE_RAW_FISH),
+					Ingredient.of(CommonTags.Items.FOODS_VEGETABLE),
+					Ingredient.of(CommonTags.Items.MUSHROOMS)
+				))
 				.unlockedByAnyIngredient(ModItems.CABBAGE.get(), ModItems.CABBAGE_LEAF.get())
 				.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
 				.save(output);
-
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.CHICKEN_SOUP.get(), 1, NORMAL_COOKING, MEDIUM_EXP)
 				.addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
 				.addIngredient(Items.CARROT)
@@ -153,18 +149,19 @@ public class CookingRecipes extends FabricRecipeProvider {
 			.unlockedByItems("has_rice", ModItems.RICE.get())
 			.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
 			.save(output);
-
-		var duh = Ingredient.of(ModItems.CHICKEN_CUTS.get(), Items.CHICKEN, ModItems.BACON.get(), Items.PORKCHOP, ModItems.MINCED_BEEF.get(), Items.BEEF, Items.BROWN_MUSHROOM);
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.DUMPLINGS.get(), 2, NORMAL_COOKING, MEDIUM_EXP)
 				.addIngredient(CommonTags.Items.FOODS_DOUGH)
 				.addIngredient(CommonTags.Items.CROPS_CABBAGE)
 				.addIngredient(CommonTags.Items.CROPS_ONION)
-				.addIngredient(duh)
+				.addIngredient(new CombinedIngredient(
+					Ingredient.of(CommonTags.Items.FOODS_RAW_CHICKEN),
+					Ingredient.of(CommonTags.Items.FOODS_RAW_PORK),
+					Ingredient.of(CommonTags.Items.FOODS_RAW_BEEF),
+					Ingredient.of(Items.BROWN_MUSHROOM)
+				))
 				.unlockedByAnyIngredient(ModItems.WHEAT_DOUGH.get(), ModItems.CABBAGE.get(), ModItems.ONION.get())
 				.setRecipeBookTab(CookingPotRecipeBookTab.MISC)
 				.save(output);
-
-
 		CookingPotRecipeBuilder.cookingPotRecipe(ModItems.FISH_STEW.get(), 1, NORMAL_COOKING, MEDIUM_EXP)
 			.addIngredient(CommonTags.Items.FOODS_SAFE_RAW_FISH)
 			.addIngredient(ModItems.TOMATO_SAUCE.get())
