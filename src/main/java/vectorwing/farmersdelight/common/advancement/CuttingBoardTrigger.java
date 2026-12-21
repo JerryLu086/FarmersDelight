@@ -15,12 +15,13 @@ import static vectorwing.farmersdelight.lib.Mods.*;
 public class CuttingBoardTrigger extends SimpleCriterionTrigger<CuttingBoardTrigger.TriggerInstance> {
 	private static final ResourceLocation ID = FARMERS_DELIGHT.path("use_cutting_board");
 
-	public ResourceLocation getId() {
-		return ID;
-	}
-
 	public void trigger(ServerPlayer player) {
 		this.trigger(player, TriggerInstance::test);
+	}
+
+	@Override
+	public ResourceLocation getId() {
+		return ID;
 	}
 
 	@Override

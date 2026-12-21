@@ -24,13 +24,14 @@ import vectorwing.farmersdelight.lib.datamap.RefabricatedDataMapReloadListener;
 import jerrylu086.backporting_lib.config.Configurator;
 import jerrylu086.backporting_lib.item.CreativeModeTabHelper;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FarmersDelight implements ModInitializer {
 
 	public static final String MOD_ID = "farmersdelight";
-	public static final Logger LOGGER = LogManager.getLogger();
+	public static final String MOD_NAME = "Farmer' s Delight";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
 	public static final CreativeModeTab CREATIVE_TAB =
 		CreativeModeTabHelper.create(MOD_ID, () -> new ItemStack(ModItems.STOVE.get()));
