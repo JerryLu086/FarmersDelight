@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import vectorwing.farmersdelight.client.extension.HandCookedItemClientExtension;
 import vectorwing.farmersdelight.client.extension.SkilletItemClientExtension;
 
-// TODO: Handle differently if the Skillet changes get merged.
 @Mixin(PlayerRenderer.class)
 public abstract class PlayerRendererMixin {
+
 	@ModifyReturnValue(method = "getArmPose", at = @At(value = "RETURN"))
     private static HumanoidModel.ArmPose fd$setupSkilletFirstPersonAnim(HumanoidModel.ArmPose original, AbstractClientPlayer player, InteractionHand hand) {
 		var skilletPose = SkilletItemClientExtension.getArmPose(player, hand, player.getItemInHand(hand));

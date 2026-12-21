@@ -29,3 +29,4 @@ Nah you don't, get out.
 - Datagen cleanup
 - Skillet changes & hide offhand item
 - Maybe datagen for worldgen features?
+- Continuous use item (possibly lib interface)

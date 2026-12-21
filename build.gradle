@@ -104,6 +104,14 @@ repositories {
         }
     }
     maven {
+        url = "https://maven.ladysnake.org/releases"
+        content {
+            [
+                "com.github.Chocohead", // Fabric ASM
+            ].each { includeGroup(it) }
+        }
+    }
+    maven {
         url = "https://maven.jamieswhiteshirt.com/libs-release"
         content {
             includeGroup "com.jamieswhiteshirt" // Reach Entity Attributes
@@ -147,10 +155,10 @@ dependencies {
     modImplementation("me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}")
     modImplementation("com.terraformersmc:modmenu:${modmenu_version}")
 
-//    modImplementation("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
-//    modImplementation("net.minecraftforge:forgeconfigapiport-fabric:${forge_config_api_port_version}")
-//
-//    modImplementation("com.simibubi.create:create-fabric-${mc_version}:${create_version}")
+    modImplementation("io.github.fabricators_of_create:Porting-Lib:${porting_lib_version}")
+    modImplementation("net.minecraftforge:forgeconfigapiport-fabric:${forge_config_api_port_version}")
+
+    modImplementation("com.simibubi.create:create-fabric-${mc_version}:${create_version}")
 
     // In-dev QoL
 

@@ -41,6 +41,7 @@
     "refabricated.ClientRecipeBookMixin",
     "refabricated.GuiMixin",
     "refabricated.HumanoidModelMixin",
+    "refabricated.ItemInHandLayerMixin",
     "refabricated.ItemInHandRendererMixin",
     "refabricated.MinecraftMixin",
     "refabricated.PlayerRendererMixin"

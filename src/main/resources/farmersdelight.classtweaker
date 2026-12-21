@@ -44,6 +44,7 @@ accessible method net/minecraft/stats/RecipeBookSettings$TypeSettings <init> (ZZ
 mutable field net/minecraft/world/entity/npc/Villager FOOD_POINTS Ljava/util/Map;
 
 accessible method net/minecraft/client/renderer/ItemInHandRenderer applyItemArmTransform (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
+accessible class net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection
 
 # Enum Extensions
 transitive-extend-enum net/minecraft/world/inventory/RecipeBookType FD_COOKING

@@ -1,15 +1,12 @@
 package vectorwing.farmersdelight.common.item;
 
-import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -21,7 +18,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -35,6 +31,7 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
 import vectorwing.farmersdelight.common.utility.GameplayUtils;
+import vectorwing.farmersdelight.common.utility.RecipeUtils;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
 import org.jetbrains.annotations.NotNull;
@@ -71,9 +68,9 @@ public class SkilletItem extends BlockItem {
 	public boolean allowNbtUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
 		var oldTag = oldStack.getOrCreateTag();
 		var newTag = newStack.getOrCreateTag();
-		if (!compareComponents(oldTag, newTag, SKILLET_FLIP_TIMESTAMP) ||
-			!compareComponents(oldTag, newTag, COOKING_TIME_LENGTH) ||
-			!compareComponents(oldTag, newTag, SKILLET_INGREDIENT)) {
+		if (!compareTag(oldTag, newTag, SKILLET_FLIP_TIMESTAMP) ||
+			!compareTag(oldTag, newTag, COOKING_TIME_LENGTH) ||
+			!compareTag(oldTag, newTag, SKILLET_INGREDIENT)) {
 			return false;
 		}
 		return super.allowNbtUpdateAnimation(player, hand, oldStack, newStack);
@@ -81,7 +78,7 @@ public class SkilletItem extends BlockItem {
 
 	// Refabricated: Slightly more readable way of handling what FD does.
 	@SuppressWarnings("DataFlowIssue")
-	private static boolean compareComponents(CompoundTag oldTag, CompoundTag newTag, String name) {
+	private static boolean compareTag(CompoundTag oldTag, CompoundTag newTag, String name) {
 		if (!oldTag.contains(name) || !newTag.contains(name))
 			return false;
 
@@ -140,39 +137,37 @@ public class SkilletItem extends BlockItem {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack skilletStack = player.getItemInHand(hand);
-		CompoundTag tag = skilletStack.getOrCreateTag();
 		if (GameplayUtils.isPlayerNearHeatSource(player, level)) {
 			InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 			ItemStack ingredientStack = player.getItemInHand(otherHand);
-
-			if (tag.contains(SKILLET_INGREDIENT)) {
+			if (skilletStack.getOrCreateTag().contains(SKILLET_INGREDIENT)) {
 				player.startUsingItem(hand);
 				return InteractionResultHolder.pass(skilletStack);
 			}
-
-			Optional<CampfireCookingRecipe> recipe = getCookingRecipe(ingredientStack, level);
-			if (recipe.isPresent()) {
-				if (player.isUnderWater()) {
-					player.displayClientMessage(TextUtils.item("skillet.underwater"), true);
-					return InteractionResultHolder.pass(skilletStack);
-				}
-				ItemStack cookingStack = ingredientStack.split(1);
-				tag.put(SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
-				tag.putInt(COOKING_TIME_LENGTH, recipe.get().getCookingTime());
-				player.startUsingItem(hand);
+			if (startCooking(level, player, hand, skilletStack, ingredientStack, true)) {
 				return InteractionResultHolder.consume(skilletStack);
-			} else {
-				player.displayClientMessage(TextUtils.item("skillet.how_to_cook"), true);
 			}
 		}
 		return InteractionResultHolder.pass(skilletStack);
 	}
 
-	public static Optional<CampfireCookingRecipe> getCookingRecipe(ItemStack stack, Level level) {
-		if (stack.isEmpty()) {
-			return Optional.empty();
+	protected boolean startCooking(Level level, Player player, InteractionHand hand, ItemStack skilletStack, ItemStack ingredientStack, boolean failMessage) {
+		Optional<CampfireCookingRecipe> recipe = RecipeUtils.getCampfireCookingRecipe(ingredientStack, level);
+		if (recipe.isPresent()) {
+			if (player.isUnderWater()) {
+				if (failMessage) player.displayClientMessage(TextUtils.item("skillet.underwater"), true);
+				return false;
+			}
+			ItemStack cookingStack = new ItemStack(ingredientStack.getItem());
+			CompoundTag tag = skilletStack.getOrCreateTag();
+			tag.put(SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
+			tag.putInt(COOKING_TIME_LENGTH, recipe.get().getCookingTime());
+			player.startUsingItem(hand);
+			return true;
+		} else if (failMessage) {
+			player.displayClientMessage(TextUtils.item("skillet.how_to_cook"), true);
 		}
-		return level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SimpleContainer(stack), level);
+		return false;
 	}
 
 	@Override
@@ -196,57 +191,42 @@ public class SkilletItem extends BlockItem {
 		}
 	}
 
-	private void clearSkillet(ItemStack stack, Player player) {
-		CompoundTag tag = stack.getOrCreateTag();
-		if (tag.contains(SKILLET_INGREDIENT)) {
-			tag.remove(SKILLET_INGREDIENT);
-			tag.remove(COOKING_TIME_LENGTH);
-			tag.remove(SKILLET_FLIP_TIMESTAMP);
-			tag.remove(SKILLET_FLIPPED);
-		}
+	private void clearSkillet(CompoundTag tag) {
+		tag.remove(SKILLET_INGREDIENT);
+		tag.remove(COOKING_TIME_LENGTH);
+		tag.remove(SKILLET_FLIP_TIMESTAMP);
+		tag.remove(SKILLET_FLIPPED);
 	}
 
 	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-		if (entity instanceof Player player && !player.getUseItem().equals(stack)) {
-			this.clearSkillet(stack, player);
-		}
+		if (entity instanceof Player player && !player.getUseItem().equals(stack))
+			clearSkillet(stack.getOrCreateTag());
 	}
 
 	@Override
 	public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-		var tag = stack.getOrCreateTag();
-		if (entity instanceof Player player && tag.contains(SKILLET_INGREDIENT)) {
-			player.getInventory().placeItemBackInInventory(
-				ItemStack.of(stack.getOrCreateTag().getCompound(SKILLET_INGREDIENT)));
-			this.clearSkillet(stack, player);
-		}
+		clearSkillet(stack.getOrCreateTag());
 	}
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
 		if (entity instanceof Player player) {
+			InteractionHand hand = player.getUsedItemHand();
+			InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+			ItemStack ingredientStack = player.getItemInHand(otherHand);
 			CompoundTag tag = stack.getOrCreateTag();
 			if (tag.contains(SKILLET_INGREDIENT)) {
 				ItemStack cookingStack = ItemStack.of(tag.getCompound(SKILLET_INGREDIENT));
-				Optional<CampfireCookingRecipe> cookingRecipe = getCookingRecipe(cookingStack, level);
-
-				cookingRecipe.ifPresent((recipe) -> {
-					ItemStack resultStack = recipe.assemble(new SimpleContainer(cookingStack));
-					if (!player.getInventory().add(resultStack)) {
-						player.drop(resultStack, false);
+				if (!cookingStack.isEmpty()) {
+					// Should be safe to compare like this?
+					if (cookingStack.getItem().equals(ingredientStack.getItem())) {
+						RecipeUtils.finishCooking(ingredientStack, level, player);
 					}
-					if (player instanceof ServerPlayer) {
-						CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer) player, stack);
-					}
-				});
-				tag.remove(SKILLET_INGREDIENT);
-				tag.remove(COOKING_TIME_LENGTH);
-				tag.remove(SKILLET_FLIP_TIMESTAMP);
-				tag.remove(SKILLET_FLIPPED);
+				}
+				clearSkillet(tag);
 			}
 		}
-
 		return stack;
 	}
 

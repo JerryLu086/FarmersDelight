@@ -34,6 +34,13 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 
 		float animation = 0;
 
+		// TODO: Not so sure about this, think twice I guess?
+		if (mode == TransformType.THIRD_PERSON_LEFT_HAND || mode == TransformType.THIRD_PERSON_RIGHT_HAND) {
+			pose.translate(0.5, 1 / 16f, 1.5);
+			pose.mulPose(Vector3f.XN.rotationDegrees(30));
+			pose.translate(-0.5, -1 / 16f, -1.5);
+		}
+
 		if (!cookingStack.isEmpty()) {
 			pose.pushPose();
 			pose.translate(0.5, 1 / 16f, 0.5);
@@ -56,16 +63,15 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 			pose.mulPose(Vector3f.XP.rotationDegrees(90));
 			pose.scale(0.5F, 0.5F, 0.5F);
 
-			if (mode != TransformType.GUI)
-				mc.getItemRenderer()
-				  .renderStatic(
-					  cookingStack,
-					  TransformType.FIXED,
-					  packedLight,
-					  packedOverlay,
-					  pose,
-					  buffer,
-					  0);
+			mc.getItemRenderer()
+			  .renderStatic(
+				  cookingStack,
+				  TransformType.FIXED,
+				  packedLight,
+				  packedOverlay,
+				  pose,
+				  buffer,
+				  0);
 
 			pose.popPose();
 		}

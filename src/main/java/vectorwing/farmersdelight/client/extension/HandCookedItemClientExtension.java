@@ -17,6 +17,7 @@ import vectorwing.farmersdelight.common.item.HandCookedItem;
 import org.jetbrains.annotations.Nullable;
 
 public class HandCookedItemClientExtension {
+
 	public static boolean applyForgeHandTransform(PoseStack poseStack, AbstractClientPlayer player, HumanoidArm arm, ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
 		ItemInHandRenderer itemInHandRenderer = Minecraft.getInstance().gameRenderer.itemInHandRenderer;
 		HumanoidArm usingArm = player.getUsedItemHand() == InteractionHand.MAIN_HAND
