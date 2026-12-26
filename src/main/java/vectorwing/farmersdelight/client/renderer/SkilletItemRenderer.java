@@ -49,27 +49,25 @@ public class SkilletItemRenderer extends BlockEntityWithoutLevelRenderer
 			poseStack.translate(0.5, 1 / 16f, 0.5);
 
 			long gameTime = mc.level.getGameTime();
-			if (stack.has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) && displayContext != ItemDisplayContext.GUI) {
+			boolean flip = stack.getOrDefault(ModDataComponents.SKILLET_FLIPPED.get(), false);
+			boolean gui = displayContext == ItemDisplayContext.GUI;
+			if (stack.has(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) && !gui) {
 				long time = stack.get(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
 				float partialTicks = mc.getTimer().getGameTimeDeltaPartialTick(false);
 				animation = ((gameTime - time) + partialTicks) / SkilletItem.FLIP_TIME;
 				animation = Mth.clamp(animation, 0, 1);
 				float maxH = 0.4F;
 				poseStack.translate(0, maxH * Mth.sin(animation * Mth.PI), 0);
-				float rotationAnimation = stack.getOrDefault(ModDataComponents.SKILLET_FLIPPED.get(), false) ? animation + 1.0F : animation;
+				float rotationAnimation = flip ? animation + 1.0F : animation;
 				poseStack.mulPose(Axis.XP.rotationDegrees(180 * rotationAnimation));
 			} else {
-				poseStack.mulPose(Axis.XP.rotationDegrees(stack.getOrDefault(ModDataComponents.SKILLET_FLIPPED.get(), false) ? 180 : 0));
+				poseStack.mulPose(Axis.XP.rotationDegrees(flip && !gui ? 180 : 0));
 			}
 
 			poseStack.mulPose(Axis.XP.rotationDegrees(90));
 			poseStack.scale(0.5F, 0.5F, 0.5F);
 
-			if (displayContext != ItemDisplayContext.GUI) {
-				var itemRenderer = mc.getItemRenderer();
-				itemRenderer.renderStatic(ingredientStack, ItemDisplayContext.FIXED, packedLight,
-						packedOverlay, poseStack, buffer, null, 0);
-			}
+			mc.getItemRenderer().renderStatic(ingredientStack, ItemDisplayContext.FIXED, packedLight, packedOverlay, poseStack, buffer, null, 0);
 
 			poseStack.popPose();
 		}
