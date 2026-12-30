@@ -10,7 +10,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
-import jerrylu086.backporting_lib.networking.Packet;
 import jerrylu086.backporting_lib.networking.S2CPacket;
 
 import java.util.function.Function;
@@ -36,7 +35,7 @@ public record RichSoilBoostParticlesPacket(BlockPos pos) implements S2CPacket {
 		return buf;
 	}
 
-	public static class Decoder implements Packet.Decoder<RichSoilBoostParticlesPacket> {
+	public static class Decoder implements S2CPacket.Decoder<RichSoilBoostParticlesPacket> {
 
 		@Override
 		public Class<RichSoilBoostParticlesPacket> getType() {

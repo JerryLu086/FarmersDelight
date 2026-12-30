@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.block.model.ItemTransforms.TransformType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
@@ -12,11 +11,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.DynamicItemRenderer;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 
 public class SkilletItemRenderer implements DynamicItemRenderer {
@@ -46,6 +44,7 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 			pose.translate(0.5, 1 / 16f, 0.5);
 
 			long gameTime = mc.level.getGameTime();
+			// I feel like this might not be needed? It just checks getByte != 0, which just falls back to 0 by default if the key is not there.
 			boolean flip = tag.contains(SkilletItem.SKILLET_FLIPPED) && tag.getBoolean(SkilletItem.SKILLET_FLIPPED);
 			if (tag.contains(SkilletItem.SKILLET_FLIP_TIMESTAMP) && mode != TransformType.GUI) {
 				long time = tag.getLong(SkilletItem.SKILLET_FLIP_TIMESTAMP);
@@ -57,7 +56,7 @@ public class SkilletItemRenderer implements DynamicItemRenderer {
 				float rotationAnimation = flip ? animation + 1.0F : animation;
 				pose.mulPose(Vector3f.XP.rotationDegrees(180 * rotationAnimation));
 			} else {
-				pose.mulPose(Vector3f.XP.rotationDegrees(flip ? 180 : 0));
+				pose.mulPose(Vector3f.XP.rotationDegrees(flip && mode != TransformType.GUI ? 180 : 0));
 			}
 
 			pose.mulPose(Vector3f.XP.rotationDegrees(90));

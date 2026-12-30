@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.world.level.block.state.BlockState;

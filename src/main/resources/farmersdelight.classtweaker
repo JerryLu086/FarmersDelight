@@ -8,8 +8,6 @@ accessible method net/minecraft/world/level/material/Material$Builder destroyOnP
 
 accessible method net/minecraft/world/item/crafting/RecipeManager byType (Lnet/minecraft/world/item/crafting/RecipeType;)Ljava/util/Map;
 
-accessible class net/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentVisitor
-
 accessible field net/minecraft/world/level/block/entity/SignBlockEntity color Lnet/minecraft/world/item/DyeColor;
 
 accessible field net/minecraft/world/item/Item maxStackSize I
@@ -17,7 +15,7 @@ mutable field net/minecraft/world/item/Item maxStackSize I
 accessible field net/minecraft/world/item/Item foodProperties Lnet/minecraft/world/food/FoodProperties;
 mutable field net/minecraft/world/item/Item foodProperties Lnet/minecraft/world/food/FoodProperties;
 
-accessible field net/minecraft/world/entity/Mob goalSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
+accessible method net/minecraft/world/level/block/BaseEntityBlock createTickerHelper (Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityTicker;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;
 
 accessible field net/minecraft/world/entity/npc/Villager WANTED_ITEMS Ljava/util/Set;
 mutable field net/minecraft/world/entity/npc/Villager WANTED_ITEMS Ljava/util/Set;
@@ -29,13 +27,6 @@ accessible field net/minecraft/world/level/levelgen/structure/pools/StructureTem
 accessible field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool rawTemplates Ljava/util/List;
 mutable field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool rawTemplates Ljava/util/List;
 
-accessible field net/minecraft/world/level/block/DispenserBlock DISPENSER_REGISTRY Ljava/util/Map;
-extendable method net/minecraft/core/dispenser/DefaultDispenseItemBehavior dispense (Lnet/minecraft/core/BlockSource;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;
-
-accessible method net/minecraft/world/level/block/BaseEntityBlock createTickerHelper (Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityTicker;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;
-
-accessible method net/minecraft/world/item/enchantment/EnchantmentHelper runIterationOnItem (Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentVisitor;Lnet/minecraft/world/item/ItemStack;)V
-
 accessible field net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList list Ljava/util/List;
 mutable field net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessorList list Ljava/util/List;
 
@@ -45,6 +36,9 @@ mutable field net/minecraft/world/entity/npc/Villager FOOD_POINTS Ljava/util/Map
 
 accessible method net/minecraft/client/renderer/ItemInHandRenderer applyItemArmTransform (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V
 accessible class net/minecraft/client/renderer/ItemInHandRenderer$HandRenderSelection
+
+# Interface Injections
+transitive-inject-interface net/minecraft/world/entity/LivingEntity vectorwing/farmersdelight/common/extensions/LivingEntityExtension
 
 # Enum Extensions
 transitive-extend-enum net/minecraft/world/inventory/RecipeBookType FD_COOKING

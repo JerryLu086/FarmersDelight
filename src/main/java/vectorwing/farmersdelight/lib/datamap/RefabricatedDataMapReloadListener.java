@@ -8,7 +8,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import vectorwing.farmersdelight.common.registry.ModDataMaps;
+import vectorwing.farmersdelight.common.registry.LegacyModDataMaps;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -29,11 +29,11 @@ public class RefabricatedDataMapReloadListener extends SimpleJsonResourceReloadL
 
 	@Override
 	protected void apply(Map<ResourceLocation, JsonElement> preparations, ResourceManager resourceManager, ProfilerFiller profiler) {
-		ModDataMaps.MUSHROOM_COLONIES.map.clear();
+		LegacyModDataMaps.MUSHROOM_COLONIES.map.clear();
 		preparations.forEach((id, element) -> {
-			if (id.equals(ModDataMaps.MUSHROOM_COLONIES.id())) {
-				ModDataMaps.MUSHROOM_COLONIES.map.putAll(
-					ModDataMaps.MUSHROOM_COLONIES
+			if (id.equals(LegacyModDataMaps.MUSHROOM_COLONIES.id())) {
+				LegacyModDataMaps.MUSHROOM_COLONIES.map.putAll(
+					LegacyModDataMaps.MUSHROOM_COLONIES
 						.blockCodec()
 						.parse(JsonOps.INSTANCE, element)
 						.getOrThrow(false, IllegalStateException::new));

@@ -11,7 +11,6 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import vectorwing.farmersdelight.lib.FDRecipeBookTypes;
-import jerrylu086.backporting_lib.networking.Packet;
 import jerrylu086.backporting_lib.networking.S2CPacket;
 
 import java.util.function.Function;
@@ -40,7 +39,7 @@ public record SendRecipeBookValuesPacket(boolean open, boolean filtering) implem
 		return buf;
 	}
 
-	public static class Decoder implements Packet.Decoder<SendRecipeBookValuesPacket> {
+	public static class Decoder implements S2CPacket.Decoder<SendRecipeBookValuesPacket> {
 
 		@Override
 		public Class<SendRecipeBookValuesPacket> getType() {

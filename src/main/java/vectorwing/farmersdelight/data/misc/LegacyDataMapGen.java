@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import vectorwing.farmersdelight.common.datamap.CraftRemainderOverride;
 import vectorwing.farmersdelight.common.datamap.MushroomColony;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.registry.ModDataMaps;
+import vectorwing.farmersdelight.common.registry.LegacyModDataMaps;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -26,24 +26,25 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-public class DataMapGen implements DataProvider {
+@Deprecated
+public class LegacyDataMapGen implements DataProvider {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private final FabricDataGenerator generator;
 
-	public DataMapGen(FabricDataGenerator generator) {
+	public LegacyDataMapGen(FabricDataGenerator generator) {
 		this.generator = generator;
 	}
 
 	private static final List<Consumer<BiConsumer<String, JsonElement>>> SUBMITTERS = List.of(
-		DataMapGen::colonies,
-		DataMapGen::craftRemainderOverrides
+		LegacyDataMapGen::colonies,
+		LegacyDataMapGen::craftRemainderOverrides
 	);
 
 	private static void colonies(BiConsumer<String, JsonElement> consumer) {
 		var map = new LinkedHashMap<Holder<Block>, MushroomColony>();
 		map.put(block(Blocks.BROWN_MUSHROOM), new MushroomColony(ModBlocks.BROWN_MUSHROOM_COLONY.get()));
 		map.put(block(Blocks.RED_MUSHROOM), new MushroomColony(ModBlocks.RED_MUSHROOM_COLONY.get()));
-		consumer.accept("block/" + ModDataMaps.MUSHROOM_COLONIES.id().getPath(), ModDataMaps.MUSHROOM_COLONIES.blockCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow(false, IllegalStateException::new));
+		consumer.accept("block/" + LegacyModDataMaps.MUSHROOM_COLONIES.id().getPath(), LegacyModDataMaps.MUSHROOM_COLONIES.blockCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow(false, IllegalStateException::new));
 	}
 
 	private static void craftRemainderOverrides(BiConsumer<String, JsonElement> consumer) {
@@ -62,7 +63,7 @@ public class DataMapGen implements DataProvider {
 		map.put(item(Items.SPLASH_POTION), new CraftRemainderOverride(Items.GLASS_BOTTLE));
 		map.put(item(Items.SUSPICIOUS_STEW), new CraftRemainderOverride(Items.BOWL));
 		map.put(item(Items.TROPICAL_FISH_BUCKET), new CraftRemainderOverride(Items.BUCKET));
-		consumer.accept("item/" + ModDataMaps.CRAFT_REMAINDER_OVERRIDES.id().getPath(), ModDataMaps.CRAFT_REMAINDER_OVERRIDES.itemCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow(false, IllegalStateException::new));
+		consumer.accept("item/" + LegacyModDataMaps.CRAFT_REMAINDER_OVERRIDES.id().getPath(), LegacyModDataMaps.CRAFT_REMAINDER_OVERRIDES.itemCodec().encodeStart(JsonOps.INSTANCE, map).getOrThrow(false, IllegalStateException::new));
 	}
 
 	private static Holder<Item> item(Item item) {

@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;

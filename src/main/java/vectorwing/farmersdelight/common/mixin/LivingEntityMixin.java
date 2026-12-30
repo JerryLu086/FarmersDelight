@@ -1,16 +1,19 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import vectorwing.farmersdelight.common.extensions.LivingEntityExtension;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.item.enchantment.BackstabbingEnchantment;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin {
+public abstract class LivingEntityMixin implements LivingEntityExtension {
+	@Unique protected boolean fd$isCooking;
 
     @ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true)
     private float fd$onHurt(float original, DamageSource source) {
@@ -26,4 +29,14 @@ public abstract class LivingEntityMixin {
     private double fd$handleKnifeKnockback(double strength) {
         return KnifeItem.KnifeEvents.onKnifeKnockback(strength, (LivingEntity)(Object)this);
     }
+
+	@Override
+	public boolean fd$isCooking() {
+		return this.fd$isCooking;
+	}
+
+	@Override
+	public void fd$setCooking(boolean isCooking) {
+		this.fd$isCooking = isCooking;
+	}
 }

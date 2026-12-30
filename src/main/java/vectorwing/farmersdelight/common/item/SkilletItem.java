@@ -3,6 +3,7 @@ package vectorwing.farmersdelight.common.item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -68,9 +69,9 @@ public class SkilletItem extends BlockItem {
 	public boolean allowNbtUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
 		var oldTag = oldStack.getOrCreateTag();
 		var newTag = newStack.getOrCreateTag();
-		if (!compareTag(oldTag, newTag, SKILLET_FLIP_TIMESTAMP) ||
-			!compareTag(oldTag, newTag, COOKING_TIME_LENGTH) ||
-			!compareTag(oldTag, newTag, SKILLET_INGREDIENT)) {
+		if (!compareNbt(oldTag, newTag, SKILLET_FLIP_TIMESTAMP) ||
+			!compareNbt(oldTag, newTag, COOKING_TIME_LENGTH) ||
+			!compareNbt(oldTag, newTag, SKILLET_INGREDIENT)) {
 			return false;
 		}
 		return super.allowNbtUpdateAnimation(player, hand, oldStack, newStack);
@@ -78,7 +79,7 @@ public class SkilletItem extends BlockItem {
 
 	// Refabricated: Slightly more readable way of handling what FD does.
 	@SuppressWarnings("DataFlowIssue")
-	private static boolean compareTag(CompoundTag oldTag, CompoundTag newTag, String name) {
+	private static boolean compareNbt(CompoundTag oldTag, CompoundTag newTag, String name) {
 		if (!oldTag.contains(name) || !newTag.contains(name))
 			return false;
 
@@ -129,9 +130,22 @@ public class SkilletItem extends BlockItem {
 
 	@Override
 	public int getUseDuration(ItemStack stack) {
+		CompoundTag tag = stack.getOrCreateTag();
+		if (!tag.contains(COOKING_TIME_LENGTH)) {
+			Player player = ClientRenderUtils.getClientPlayerHack();
+			InteractionHand hand = player.getUsedItemHand();
+			InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+			ItemStack ingredientStack = player.getItemInHand(otherHand);
+			Optional<CampfireCookingRecipe> recipe = RecipeUtils.getCampfireCookingRecipe(ingredientStack, player.level);
+			if (recipe.isPresent()) {
+				ItemStack cookingStack = new ItemStack(ingredientStack.getItem());
+				tag.put(SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
+				tag.putInt(COOKING_TIME_LENGTH, recipe.get().getCookingTime());
+			}
+		}
+
 		int fireAspectLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
-		int cookingTime = stack.getOrCreateTag().getInt(COOKING_TIME_LENGTH);
-		return SkilletBlock.getSkilletCookingTime(cookingTime, fireAspectLevel);
+		return SkilletBlock.getSkilletCookingTime(tag.getInt(COOKING_TIME_LENGTH), fireAspectLevel);
 	}
 
 	@Override
@@ -198,10 +212,25 @@ public class SkilletItem extends BlockItem {
 		tag.remove(SKILLET_FLIPPED);
 	}
 
+	// FIXME: Does not work
 	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-		if (entity instanceof Player player && !player.getUseItem().equals(stack))
-			clearSkillet(stack.getOrCreateTag());
+		if (entity instanceof Player player) {
+			CompoundTag tag = stack.getOrCreateTag();
+			if (!player.getUseItem().equals(stack)) {
+				clearSkillet(tag);
+			} else if (!tag.contains(COOKING_TIME_LENGTH)) {
+				InteractionHand hand = player.getUsedItemHand();
+				InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+				ItemStack ingredientStack = player.getItemInHand(otherHand);
+				Optional<CampfireCookingRecipe> recipe = RecipeUtils.getCampfireCookingRecipe(ingredientStack, level);
+				if (recipe.isPresent()) {
+					ItemStack cookingStack = new ItemStack(ingredientStack.getItem());
+					tag.put(SKILLET_INGREDIENT, cookingStack.save(new CompoundTag()));
+					tag.putInt(COOKING_TIME_LENGTH, recipe.get().getCookingTime());
+				}
+			}
+		}
 	}
 
 	@Override
@@ -211,22 +240,19 @@ public class SkilletItem extends BlockItem {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-		if (entity instanceof Player player) {
-			InteractionHand hand = player.getUsedItemHand();
-			InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-			ItemStack ingredientStack = player.getItemInHand(otherHand);
-			CompoundTag tag = stack.getOrCreateTag();
-			if (tag.contains(SKILLET_INGREDIENT)) {
+		CompoundTag tag = stack.getOrCreateTag();
+		if (tag.contains(SKILLET_INGREDIENT)) {
+			if (entity instanceof ServerPlayer player) {
+				InteractionHand hand = player.getUsedItemHand();
+				InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+				ItemStack ingredientStack = player.getItemInHand(otherHand);
 				ItemStack cookingStack = ItemStack.of(tag.getCompound(SKILLET_INGREDIENT));
-				if (!cookingStack.isEmpty()) {
-					// Should be safe to compare like this?
-					if (cookingStack.getItem().equals(ingredientStack.getItem())) {
-						RecipeUtils.finishCooking(ingredientStack, level, player);
-					}
+				if (!cookingStack.isEmpty() && cookingStack.getItem().equals(ingredientStack.getItem())) {
+					RecipeUtils.finishCooking(ingredientStack, level, player);
 				}
-				clearSkillet(tag);
 			}
 		}
+		clearSkillet(tag);
 		return stack;
 	}
 

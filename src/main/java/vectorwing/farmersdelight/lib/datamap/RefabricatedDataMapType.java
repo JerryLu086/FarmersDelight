@@ -8,23 +8,28 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.Codec;
 
+import org.jetbrains.annotations.Nullable;
+import com.google.common.base.Preconditions;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
+@Deprecated
 public final class RefabricatedDataMapType<R, T> {
 	Map<Holder<Block>, T> map = new HashMap<>();
 	private final ResourceLocation id;
-	private final ResourceKey<Registry<R>> registry;
+	private final ResourceKey<Registry<R>> registryKey;
 	private final Codec<T> codec;
 	private final Codec<T> networkCodec;
 	private final boolean mandatorySync;
 
-	public RefabricatedDataMapType(ResourceLocation id, ResourceKey<Registry<R>> registry,
-								   Codec<T> codec, Codec<T> networkCodec, boolean mandatorySync) {
-		this.id = id;
-		this.registry = registry;
-		this.codec = codec;
+	public RefabricatedDataMapType(ResourceLocation id, ResourceKey<Registry<R>> registryKey,
+								   Codec<T> codec, @Nullable Codec<T> networkCodec, boolean mandatorySync) {
+		Preconditions.checkArgument(networkCodec != null || !mandatorySync, "Mandatory sync cannot be enabled when the attachment isn't synchronized");
+
+		this.registryKey = Objects.requireNonNull(registryKey, "registryKey must not be null");
+		this.id = Objects.requireNonNull(id, "id must not be null");
+		this.codec = Objects.requireNonNull(codec, "codec must not be null");
 		this.networkCodec = networkCodec;
 		this.mandatorySync = mandatorySync;
 	}
@@ -38,7 +43,7 @@ public final class RefabricatedDataMapType<R, T> {
 	}
 
 	public ResourceKey<Registry<R>> registry() {
-		return registry;
+		return registryKey;
 	}
 
 	public Codec<T> codec() {
@@ -67,7 +72,7 @@ public final class RefabricatedDataMapType<R, T> {
 		if (obj == null || obj.getClass() != this.getClass()) return false;
 		var that = (RefabricatedDataMapType) obj;
 		return Objects.equals(this.id, that.id) &&
-			Objects.equals(this.registry, that.registry) &&
+			Objects.equals(this.registryKey, that.registryKey) &&
 			Objects.equals(this.codec, that.codec) &&
 			Objects.equals(this.networkCodec, that.networkCodec) &&
 			this.mandatorySync == that.mandatorySync;
@@ -75,14 +80,14 @@ public final class RefabricatedDataMapType<R, T> {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, registry, codec, networkCodec, mandatorySync);
+		return Objects.hash(id, registryKey, codec, networkCodec, mandatorySync);
 	}
 
 	@Override
 	public String toString() {
 		return "RefabricatedDataMapType[" +
 			"id=" + id + ", " +
-			"registry=" + registry + ", " +
+			"registry=" + registryKey + ", " +
 			"codec=" + codec + ", " +
 			"networkCodec=" + networkCodec + ", " +
 			"mandatorySync=" + mandatorySync + ']';

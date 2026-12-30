@@ -338,8 +338,8 @@ public class CookingPotBlockEntity extends SyncedBlockEntity
 
 		for (int i = 0; i < MEAL_DISPLAY_SLOT; ++i) {
 			ItemStack slotStack = inventory.getStackInSlot(i);
-			// TODO: Check if this is even the right thing.
-			CraftRemainderOverride override = ModDataMaps.CRAFT_REMAINDER_OVERRIDES.getData(slotStack.getItem().builtInRegistryHolder());
+			// FIXME: Why is this needed?????
+			CraftRemainderOverride override = (CraftRemainderOverride) slotStack.getItem().builtInRegistryHolder().getData(ModDataMaps.CRAFT_REMAINDER_OVERRIDES);
 			if (override != null) {
 				ejectIngredientRemainder(override.remainderItem().getDefaultInstance());
 			} else if (!slotStack.getRecipeRemainder().isEmpty()) {

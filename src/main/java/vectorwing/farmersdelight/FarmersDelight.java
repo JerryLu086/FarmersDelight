@@ -30,7 +30,7 @@ import org.slf4j.LoggerFactory;
 public class FarmersDelight implements ModInitializer {
 
 	public static final String MOD_ID = "farmersdelight";
-	public static final String MOD_NAME = "Farmer' s Delight";
+	public static final String MOD_NAME = "Farmer's Delight";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);
 
 	public static final CreativeModeTab CREATIVE_TAB =

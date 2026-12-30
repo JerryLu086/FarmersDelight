@@ -3,7 +3,6 @@ package vectorwing.farmersdelight.common.utility;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -20,7 +19,7 @@ public class RecipeUtils {
 		return level.getRecipeManager().getRecipeFor(RecipeType.CAMPFIRE_COOKING, new SimpleContainer(stack), level);
 	}
 
-	public static void finishCooking(ItemStack ingredientStack, Level level, Player player) {
+	public static void finishCooking(ItemStack ingredientStack, Level level, ServerPlayer player) {
 		ItemStack cookingStack = ingredientStack.copyWithCount(1);
 		Optional<CampfireCookingRecipe> cookingRecipe = RecipeUtils.getCampfireCookingRecipe(cookingStack, level);
 
@@ -30,9 +29,7 @@ public class RecipeUtils {
 				player.drop(resultStack, false);
 			}
 			ingredientStack.shrink(1);
-			if (player instanceof ServerPlayer) {
-				CriteriaTriggers.CONSUME_ITEM.trigger((ServerPlayer) player, cookingStack);
-			}
+			CriteriaTriggers.CONSUME_ITEM.trigger(player, cookingStack);
 		});
 	}
 }

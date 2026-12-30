@@ -71,8 +71,11 @@ public class RichSoilBlock extends Block {
 		return false;
 	}
 
+	// FIXME
+	// Bummer, why the hell is getData always returning an object rather than the type it should be?
+	// Something to do with Interface Injection?
 	public boolean convertMushroomToColony(BlockState targetState, BlockPos targetPos, ServerLevel level) {
-		MushroomColony mushroomColony = ModDataMaps.MUSHROOM_COLONIES.getData(targetState.getBlock().builtInRegistryHolder());
+		MushroomColony mushroomColony = (MushroomColony) targetState.getBlock().builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES);
 		if (mushroomColony != null) {
 			level.setBlockAndUpdate(targetPos, mushroomColony.colonyBlock().defaultBlockState());
 			return true;

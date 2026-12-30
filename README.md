@@ -30,3 +30,5 @@ Nah you don't, get out.
 - Skillet changes & hide offhand item
 - Maybe datagen for worldgen features?
 - Continuous use item (possibly lib interface)
+- ClientExtension in lib
+- Try to fix the use time

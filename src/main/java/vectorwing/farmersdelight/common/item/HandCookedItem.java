@@ -1,9 +1,9 @@
 package vectorwing.farmersdelight.common.item;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -11,7 +11,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
 import vectorwing.farmersdelight.common.utility.GameplayUtils;
@@ -74,10 +73,10 @@ public class HandCookedItem extends Item {
 		if (!tag.contains(COOKING_TIME_LENGTH)) {
 			return super.finishUsingItem(stack, level, entity);
 		}
-		if (entity instanceof Player player) {
+		if (entity instanceof ServerPlayer player) {
 			RecipeUtils.finishCooking(stack, level, player);
-			tag.remove(COOKING_TIME_LENGTH);
 		}
+		tag.remove(COOKING_TIME_LENGTH);
 		return stack;
 	}
 

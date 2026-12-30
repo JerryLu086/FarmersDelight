@@ -4,7 +4,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.world.item.Item;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import vectorwing.farmersdelight.lib.CodecHelper;
+import jerrylu086.backporting_lib.serialization.PortedCodecs;
 
 /**
  * <p>Datamap for defining that an item should leave behind a container when used in crafting.</p>
@@ -23,7 +23,7 @@ import vectorwing.farmersdelight.lib.CodecHelper;
 public record CraftRemainderOverride(Item remainderItem) {
 	public static final Codec<CraftRemainderOverride> CRAFT_REMAINDER_CODEC = Registry.ITEM.byNameCodec()
 		.xmap(CraftRemainderOverride::new, CraftRemainderOverride::remainderItem);
-	public static final Codec<CraftRemainderOverride> CODEC = CodecHelper.withAlternative(
+	public static final Codec<CraftRemainderOverride> CODEC = PortedCodecs.withAlternative(
 		RecordCodecBuilder.create(in -> in.group(
 			Registry.ITEM.byNameCodec().fieldOf("remainder_item").forGetter(CraftRemainderOverride::remainderItem)).apply(in, CraftRemainderOverride::new)),
 		CRAFT_REMAINDER_CODEC);

@@ -42,7 +42,6 @@ import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.lib.inventory.ItemStackHandler;
 
 import org.jetbrains.annotations.Nullable;
-import java.util.Optional;
 import java.util.Random;
 
 public class CookingPotBlock extends Block implements SimpleWaterloggedBlock, EntityBlock {
@@ -213,10 +212,5 @@ public class CookingPotBlock extends Block implements SimpleWaterloggedBlock, En
 			return BaseEntityBlock.createTickerHelper(blockEntity, ModBlockEntityTypes.COOKING_POT.get(), CookingPotBlockEntity::animationTick);
 		}
 		return BaseEntityBlock.createTickerHelper(blockEntity, ModBlockEntityTypes.COOKING_POT.get(), CookingPotBlockEntity::cookingTick);
-	}
-
-	@Nullable
-	protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(BlockEntityType<A> serverType, BlockEntityType<E> clientType, BlockEntityTicker<? super E> ticker) {
-		return clientType == serverType ? (BlockEntityTicker<A>) ticker : null;
 	}
 }

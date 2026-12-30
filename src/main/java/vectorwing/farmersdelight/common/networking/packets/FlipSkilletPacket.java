@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import jerrylu086.backporting_lib.networking.C2SPacket;
-import jerrylu086.backporting_lib.networking.Packet;
 
 import java.util.function.Function;
 
@@ -35,7 +34,7 @@ public record FlipSkilletPacket() implements C2SPacket {
 		return PacketByteBufs.empty();
 	}
 
-	public static class Decoder implements Packet.Decoder<FlipSkilletPacket> {
+	public static class Decoder implements C2SPacket.Decoder<FlipSkilletPacket> {
 
 		@Override
 		public Class<FlipSkilletPacket> getType() {

@@ -36,18 +36,17 @@ public class ModArmPoses {
 			if (!(stack.getItem() instanceof SkilletItem))
 				return;
 
-			float xRot = -60;
+			float angle = -60;
 			ModelPart part = arm == HumanoidArm.LEFT ? model.leftArm : model.rightArm;
 			CompoundTag tag = stack.getOrCreateTag();
 			if (tag.contains(SkilletItem.SKILLET_FLIP_TIMESTAMP)) {
 				long time = tag.getLong(SkilletItem.SKILLET_FLIP_TIMESTAMP);
 				float partialTicks = Minecraft.getInstance().getFrameTime();
-				float animation = ((entity.level.getGameTime() - time) + partialTicks) / SkilletItem.FLIP_TIME;
-				animation = Mth.clamp(animation, 0, 1);
+				float animation = Mth.clamp(((entity.level.getGameTime() - time) + partialTicks) / SkilletItem.FLIP_TIME, 0, 1);
 
-				xRot -= Mth.sin(animation * Mth.TWO_PI) * 15;
+				angle += (Mth.cos(Mth.TWO_PI * ((8 * animation - 1) / 6)) - 0.5F) * 15;
 			}
-			part.xRot = xRot * (float) (Math.PI / 180.0);
+			part.xRot = angle * (float) (Math.PI / 180.0);
 		}
 	}
 }

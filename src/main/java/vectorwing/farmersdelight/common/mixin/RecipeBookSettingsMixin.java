@@ -1,4 +1,4 @@
-package vectorwing.farmersdelight.common.mixin.refabricated;
+package vectorwing.farmersdelight.common.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.datafixers.util.Pair;
@@ -35,12 +35,20 @@ public abstract class RecipeBookSettingsMixin {
             states.put(FDRecipeBookTypes.COOKING, new RecipeBookSettings.TypeSettings(false, false));
     }
 
-    @ModifyExpressionValue(method = "read(Lnet/minecraft/network/FriendlyByteBuf;)Lnet/minecraft/stats/RecipeBookSettings;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/RecipeBookType;values()[Lnet/minecraft/world/inventory/RecipeBookType;"))
+    @ModifyExpressionValue(
+		method = "read(Lnet/minecraft/network/FriendlyByteBuf;)Lnet/minecraft/stats/RecipeBookSettings;",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/inventory/RecipeBookType;values()[Lnet/minecraft/world/inventory/RecipeBookType;"))
     private static RecipeBookType[] fd$modifyReadFDRecipeBookSettingsToVanilla(RecipeBookType[] original) {
         return Arrays.stream(original).filter(recipeBookType -> recipeBookType != FDRecipeBookTypes.COOKING).toArray(RecipeBookType[]::new);
     }
 
-    @ModifyExpressionValue(method = "write(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/RecipeBookType;values()[Lnet/minecraft/world/inventory/RecipeBookType;"))
+    @ModifyExpressionValue(
+		method = "write(Lnet/minecraft/network/FriendlyByteBuf;)V",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/inventory/RecipeBookType;values()[Lnet/minecraft/world/inventory/RecipeBookType;"))
     private RecipeBookType[] fd$modifyWrittenFDRecipeBookSettingsToVanilla(RecipeBookType[] original) {
         return Arrays.stream(original).filter(recipeBookType -> recipeBookType != FDRecipeBookTypes.COOKING).toArray(RecipeBookType[]::new);
     }

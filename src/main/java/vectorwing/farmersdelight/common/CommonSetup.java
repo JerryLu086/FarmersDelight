@@ -8,8 +8,10 @@ import net.minecraft.world.item.Items;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import vectorwing.farmersdelight.common.registry.ModDataMaps;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.lib.ItemAbilityIngredient;
+import jerrylu086.backporting_lib.data.map.DataMapManager;
 import io.github.tropheusj.serialization_hooks.ingredient.IngredientDeserializer;
 
 import com.google.common.collect.ImmutableSet;
@@ -22,6 +24,7 @@ import static vectorwing.farmersdelight.lib.Mods.*;
 public class CommonSetup {
 
 	public static void init() {
+		registerDataMapTypes();
 		registerResourceConditions();
 		registerOverrides();
         registerItemSetAdditions();
@@ -29,6 +32,11 @@ public class CommonSetup {
 		registerCompostables();
 		// *cries*
 		Registry.register(IngredientDeserializer.REGISTRY, ItemAbilityIngredient.Deserializer.ID, ItemAbilityIngredient.Deserializer.INSTANCE);
+	}
+
+	public static void registerDataMapTypes() {
+		DataMapManager.registerDataMap(ModDataMaps.MUSHROOM_COLONIES);
+		DataMapManager.registerDataMap(ModDataMaps.CRAFT_REMAINDER_OVERRIDES);
 	}
 
 	public static void registerResourceConditions() {
