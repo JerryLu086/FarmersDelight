@@ -3,9 +3,12 @@ package vectorwing.farmersdelight.common.crafting.ingredient;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbility;
@@ -17,9 +20,11 @@ import vectorwing.farmersdelight.common.registry.ModIngredientTypes;
 
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -49,10 +54,19 @@ public class ItemAbilityIngredient implements ICustomIngredient
 
 	@Override
 	public Stream<ItemStack> getItems() {
-		return SHARED_CACHE.computeIfAbsent(this.itemAbility,
-			i -> BuiltInRegistries.ITEM.stream()
-					 .map(ItemStack::new)
-					 .filter(stack -> stack.canPerformAction(i)).toList()).stream();
+		return SHARED_CACHE.computeIfAbsent(this.itemAbility, i -> {
+			List<ItemStack> list = BuiltInRegistries.ITEM.stream()
+									   .map(ItemStack::new)
+									   .filter(stack -> stack.canPerformAction(i))
+									   .collect(Collectors.toCollection(ArrayList::new));
+			if (list.isEmpty()) {
+				ItemStack stack = new ItemStack(Blocks.BARRIER);
+				stack.set(DataComponents.CUSTOM_NAME, Component.literal("Items with Ability: " + i.name()));
+				list.add(stack);
+			}
+			return list;
+
+		}).stream();
 	}
 
 	@Override
